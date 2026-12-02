@@ -1,8 +1,8 @@
 # IE501 — Đồ án tốt nghiệp
 
-**Đề tài:** Nghiên cứu hệ thống dịch máy cho ngôn ngữ ít tài nguyên: Xây dựng bộ dữ liệu và phương pháp tăng cường dữ liệu cho tiếng Tày.
+**Đề tài:** Xây dựng bộ dữ liệu và phương pháp tăng cường dữ liệu cho hệ thống dịch máy tiếng Tày.
 
-**Research on Machine Translation Systems for Low-Resource Languages: A Dataset and Data Augmentation Methods for the Tay Language.**
+**Developing a dataset and data augmentation methods for a machine translation system for the Tay language.**
 
 Dự án nghiên cứu bộ dữ liệu, phương pháp tăng cường dữ liệu và hệ thống dịch máy **Việt ↔ Tày**, kèm ứng dụng minh họa.
 
@@ -149,7 +149,7 @@ Xem [kiểm kê dữ liệu](data/manifests/inventory.json), [danh mục nguồn
 
 ## Tài liệu tham khảo
 
-- [Đề cương chi tiết đồ án](docs/DeCuongDATN_25410304_25410313.pdf)
+- [Đề cương chi tiết đồ án – bản nội bộ](docs/DeCuongDATN_25410304_25410313.pdf)
 - [Bản Markdown để chỉnh đề cương](docs/DeCuongDATN_25410304_25410313.md)
 - [Các mục đã sửa và hướng dẫn xuất PDF](docs/REVIEW_DE_CUONG.md)
 - [Danh sách GVHD và thông tin](reference/Danh%20sách%20GVHD%20và%20thông%20tin.md)

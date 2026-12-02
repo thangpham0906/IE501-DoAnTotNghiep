@@ -184,7 +184,7 @@ def build(source: Path, output: Path, font_dir: Path):
         else: story.append(p(line))
     def footer(canvas,document):
         canvas.saveState(); canvas.setFont('Body',9); canvas.setFillColor(colors.HexColor('#56616b'))
-        canvas.drawString(50,28,'Đề cương Việt–Tày • Bản cập nhật 01/11/2026')
+        canvas.drawString(50,28,'Đề cương Việt–Tày • Bản nội bộ')
         canvas.drawRightString(A4[0]-50,28,f'Trang {document.page}')
         canvas.restoreState()
     output.parent.mkdir(parents=True,exist_ok=True)

@@ -1,10 +1,18 @@
 # Rà soát và cập nhật đề cương đồ án
 
-Cập nhật ngày **01/11/2026**, sau review lần 2. [PDF hiện tại](DeCuongDATN_25410304_25410313.pdf) và [bản Markdown](DeCuongDATN_25410304_25410313.md) đã được sửa theo yêu cầu người dùng. Bản mới có 8 trang A4, hai sơ đồ vector, sáu tài liệu tham khảo và kế hoạch 11 tuần từ 05/11/2026 đến 17/01/2027. Đã giữ [PDF gốc trước cập nhật](archive/DeCuongDATN_25410304_25410313_truoc_cap_nhat_2026-11-01.pdf) và [bản 6 trang trước sửa lần 2](archive/DeCuongDATN_25410304_25410313_truoc_review_lan_2_2026-11-01.pdf).
+## Đối chiếu hồ sơ đăng ký — 03/12/2026
 
-Đây là bản nội dung đã cập nhật theo yêu cầu người dùng, chưa phải xác nhận giảng viên đã duyệt các lựa chọn kỹ thuật. Ngày ký và chỗ ký để trống; không tự thêm lớp khi chưa có thông tin.
+Nguồn đối chiếu là [PDF đăng ký với trường](../.orca/drops/DeCuongDATN_25410304_PhamQuocThang_25410313_LeMinhThien.pdf) do người dùng cung cấp, lưu cục bộ trong thư mục `.orca/drops/`. Mã SHA-256 của tệp là `6711fd5f18aa28a51c3b70275fa62015b43b1836998800f8a90a7a75f4e0f219`.
 
-## Các mục đã cập nhật trong PDF
+- Đồng bộ tên đề tài tiếng Việt và tiếng Anh trong README, [bản Markdown](DeCuongDATN_25410304_25410313.md) và [PDF nội bộ](DeCuongDATN_25410304_25410313.pdf). Tên tiếng Việt cũng được dùng trong bối cảnh dự án và chân trang web.
+- Đồng bộ phân công ở mục 6.2 và mô tả mục tiêu trong [bối cảnh dự án](../PROJECT_CONTEXT.md). Mục 4.4 của bản nội bộ bám theo kế hoạch chấm trong hồ sơ. Chi tiết triển khai về người chấm thứ hai, mức nhất trí và xử lý bất đồng nằm trong [yêu cầu dự án](../PROJECT_REQUIREMENTS.md#các-ngưỡng-chưa-chốt).
+- PDF xuất từ Markdown mang nhãn bản nội bộ, để trống ngày ký và vị trí ký. [PDF nội bộ trước đồng bộ](archive/DeCuongDATN_25410304_25410313_truoc_dong_bo_2026-12-03.pdf) được lưu để đối chiếu.
+
+Đã kiểm tra PDF xuất lại gồm 8 trang A4. Tên Việt và Anh khớp hồ sơ đăng ký, 11 mốc tuần và 6 liên kết tham khảo có trong PDF, nội dung nằm trong lề. Đã xem bố cục các trang có thay đổi và xác nhận bản lưu khớp từng byte với PDF trước đồng bộ.
+
+## Các mục đã cập nhật trong PDF — 01/11/2026
+
+Bản sau review lần 2 có 8 trang A4, hai sơ đồ vector, sáu tài liệu tham khảo và kế hoạch 11 tuần từ 05/11/2026 đến 17/01/2027. Đã giữ [PDF gốc trước cập nhật](archive/DeCuongDATN_25410304_25410313_truoc_cap_nhat_2026-11-01.pdf) và [bản 6 trang trước sửa lần 2](archive/DeCuongDATN_25410304_25410313_truoc_review_lan_2_2026-11-01.pdf).
 
 | Vị trí bản mới | Nội dung đã sửa | Điểm cần tiếp tục xác minh khi triển khai |
 | --- | --- | --- |
@@ -49,7 +57,7 @@ python3 -m venv /tmp/ie501-docs-env
 
 Sau khi kiểm tra bố cục, cập nhật file chính bằng `--output docs/DeCuongDATN_25410304_25410313.pdf --overwrite`. Khi tạo bản sửa mới, lưu PDF hiện tại bằng tên riêng trong `archive/` trước khi ghi đè; không ghi đè các bản lưu đã có. Các dấu `<!-- pagebreak -->`, `<!-- diagram:... -->` và `<!-- signatures -->` trong Markdown là chỉ dẫn cho bộ xuất PDF. Liên kết Markdown dạng `[tên bài](https://...)` được xuất thành liên kết PDF.
 
-Đã xem bố cục 8 trang, đối chiếu nội dung trích xuất với Markdown, kiểm tra 11 khoảng tuần liên tiếp (74 ngày) khớp TASKS và 6 URL tham khảo bấm được trong PDF. Chữ trích xuất nằm trong lề và không chạm footer; bản lưu trước review lần 2 khớp byte với PDF đầu vào. Các kiểm tra này xác nhận tài liệu xuất đúng, không xác nhận chất lượng corpus hoặc mô hình.
+Ở lượt review lần 2 ngày 01/11/2026, đã xem bố cục 8 trang, đối chiếu nội dung trích xuất với Markdown, kiểm tra 11 khoảng tuần liên tiếp (74 ngày) khớp TASKS và 6 URL tham khảo trong PDF. Chữ trích xuất nằm trong lề và không chạm chân trang. Bản lưu trước review lần 2 khớp byte với PDF đầu vào.
 
 ## Nhận xét đối chiếu ban đầu
 

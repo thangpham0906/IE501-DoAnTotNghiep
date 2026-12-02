@@ -59,7 +59,7 @@ Những việc đã hoàn thành trước 05/11 (T01, T24–T26 và các phần 
 | Mã | Công việc / đầu ra cần có | Liên quan | Phụ thuộc | Trạng thái |
 | --- | --- | --- | --- | --- |
 | T01 | Tách tài liệu theo bối cảnh, kiến trúc, yêu cầu, công việc và hướng dẫn agent | F10 | — | Hoàn thành |
-| T27 | Cập nhật đề cương theo hai lượt review: lịch 11 tuần, sơ đồ tăng cường, E1-M/A1/A2, kế hoạch dữ liệu/chấm thủ công và tài liệu tham khảo; xuất PDF, lưu bản trước sửa | F10 | T01 | Hoàn thành |
+| T27 | Cập nhật đề cương theo hai lượt review, đồng bộ thông tin với hồ sơ đăng ký, xuất PDF và lưu bản trước sửa | F10 | T01 | Hoàn thành |
 | T02 | Kiểm tra mô hình/tokenizer và đo phần cứng; cuối tuần 2 chốt cấu hình, giới hạn bước/giờ cho 6 cấu hình hoặc ghi điều chỉnh | D01, F04 | — | Đang làm, đã có hồ sơ phần cứng và kiểm thử CPU |
 | T03 | Tuần 1 xác nhận nguồn, chuẩn tiếng Tày, người duyệt và lô rà thử; cuối tuần 2 chốt quy mô/lịch duyệt | D02, F01, Q01 | — | Đang làm, cần sửa CLI và xác nhận người duyệt |
 | T04 | Xác minh metric; cuối tuần 2 chốt số mẫu/người chấm, thang điểm 1–5, lấy mẫu/ẩn tên và xử lý bất đồng | D03, F07, Q04 | T02, T03 | Đang làm, đã có metric và công cụ chấm mù |
@@ -113,7 +113,7 @@ Có thể viết các chương tổng quan/phương pháp và chuẩn bị giao 
 | T24 | Snapshot `intake-2026-11-01-v1`: [inventory](data/manifests/inventory.json), [danh mục nguồn](data/manifests/source_registry.json), [kiểm tra cấu trúc](data/manifests/validation_report.json). Đã đối chiếu SHA-256 của 12 file; chưa xác minh chất lượng ngôn ngữ hoặc quyền sử dụng |
 | T25 | 23 unit tests đạt; [trích xuất tài liệu](data/manifests/replay-2026-11-01/documents.json) và [tách câu](data/manifests/replay-2026-11-01/sentences.json) khớp byte; [làm sạch](data/manifests/replay-2026-11-01/cleaning.json) trả `no_approved_data`; [audit](data/manifests/replay-2026-11-01/audit/validation_report.json) xác nhận 12 file đầu vào giữ nguyên |
 | T26 | [Quy trình xây dựng dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md): phân biệt bước đã chạy, đã kiểm thử và chưa triển khai, có đoạn tổng hợp tiến độ cho giảng viên |
-| T27 | [PDF cập nhật](docs/DeCuongDATN_25410304_25410313.pdf), [bản Markdown](docs/DeCuongDATN_25410304_25410313.md), [nhật ký sửa](docs/REVIEW_DE_CUONG.md) và [bản trước review lần 2](docs/archive/DeCuongDATN_25410304_25410313_truoc_review_lan_2_2026-11-01.pdf); đã xem bố cục 8 trang, đối chiếu nội dung với Markdown, 11 khoảng tuần liên tiếp và 6 URL tham khảo trong PDF; bản lưu khớp byte với PDF trước sửa |
+| T27 | Ngày 03/12 đã đồng bộ thông tin đăng ký và xuất [PDF nội bộ](docs/DeCuongDATN_25410304_25410313.pdf) từ [bản Markdown](docs/DeCuongDATN_25410304_25410313.md). Kết quả kiểm tra tên, bố cục, lịch, liên kết và bản lưu nằm tại [nhật ký đề cương](docs/REVIEW_DE_CUONG.md#đối-chiếu-hồ-sơ-đăng-ký--03122026). |
 | T19–T22 (phạm vi mock) | PR #4 (`b51aaf2`) và [báo cáo tích hợp web](.agents/reports/web-demo.md#tích-hợp-vào-master--02122026). Xem thêm [lượt nghiệm thu ngày 03/12](.agents/reports/web-demo.md#kiểm-tra-nghiệm-thu-ngày-03122026) cho kết quả ASR thật và phần dịch còn chờ |
 | T02–T04, T06–T18 (mã và fixture) | Đã tích hợp `865bf30`. Kết quả kiểm thử và việc còn mở nằm tại [báo cáo tích hợp pipeline](.agents/reports/translation-pipeline.md#tích-hợp-vào-master--02122026). |
 

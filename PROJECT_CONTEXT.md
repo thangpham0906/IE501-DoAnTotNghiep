@@ -2,19 +2,20 @@
 
 ## Bài toán
 
-Dự án phục vụ môn **Đồ án tốt nghiệp (IE501)**, nghiên cứu xây dựng dữ liệu và phương pháp tăng cường dữ liệu cho dịch máy **Việt ↔ Tày**. Bài toán đặt ra trong đề cương là thiếu dữ liệu số và dữ liệu song ngữ cho ngôn ngữ ít tài nguyên.
+Dự án phục vụ môn **Đồ án tốt nghiệp (IE501)** với tên đăng ký **“Xây dựng bộ dữ liệu và phương pháp tăng cường dữ liệu cho hệ thống dịch máy tiếng Tày”**. Bài toán đặt ra trong đề cương là thiếu dữ liệu số và dữ liệu song ngữ cho cặp **Việt ↔ Tày**. Xem [đối chiếu hồ sơ đăng ký](docs/REVIEW_DE_CUONG.md#đối-chiếu-hồ-sơ-đăng-ký--03122026).
 
-Hướng nghiên cứu gồm thu thập và kiểm định dữ liệu, xây dựng baseline, bổ sung dữ liệu bằng back-translation, lọc chất lượng và đo ảnh hưởng tới chất lượng dịch. Ứng dụng web phục vụ minh họa kết quả nghiên cứu.
+Mục tiêu tổng quát là xây dựng và đánh giá hệ thống dịch máy **Việt ↔ Tày** trên bộ dữ liệu do nhóm tổ chức và kiểm định, tập trung vào tác động của dịch ngược và các quy tắc kiểm soát chất lượng. Ứng dụng web phục vụ minh họa kết quả nghiên cứu.
 
 Thông tin thành viên và giảng viên nằm tại [README.md](README.md). Tiến độ được quản lý riêng tại [TASKS.md](TASKS.md).
 
 ## Mục tiêu
 
-1. Xây dựng bộ dữ liệu Việt–Tày có nguồn rõ ràng và quy trình xử lý có thể kiểm tra.
-2. Thiết lập baseline và thực nghiệm tăng cường dữ liệu có điều kiện so sánh nhất quán.
-3. Phân tích ảnh hưởng của lọc chất lượng bằng đối chứng cùng số mẫu, hai ablation được chọn và phân tích lỗi dịch.
-4. Minh họa dịch văn bản và thử nghiệm giọng nói theo phạm vi đã thống nhất.
-5. Hoàn thiện báo cáo, slide và tài liệu tái hiện thực nghiệm.
+1. Khảo sát mô hình dịch máy và tài nguyên triển khai, kiểm chứng khả năng xử lý Việt–Tày trước khi chọn cấu hình.
+2. Xây dựng bộ dữ liệu Việt–Tày có nguồn, cách tạo, trạng thái kiểm duyệt và phiên bản. Chuẩn hóa, căn chỉnh và chia tập để hạn chế rò rỉ dữ liệu.
+3. Thiết lập baseline, so sánh dữ liệu dịch ngược trước và sau lọc, đối chứng cùng số mẫu và phân tích tác động của hai quy tắc lọc đã chọn.
+4. Đánh giá tự động và thủ công theo từng chiều dịch, phân tích lỗi và lưu bằng chứng thực nghiệm.
+5. Minh họa dịch văn bản hai chiều và thử nghiệm giọng nói trong phạm vi đã kiểm chứng.
+6. Hoàn thiện báo cáo, slide và tài liệu tái hiện thực nghiệm.
 
 ## Phạm vi nghiên cứu
 
@@ -30,7 +31,7 @@ Thông tin thành viên và giảng viên nằm tại [README.md](README.md). Ti
 
 ## Đề cương và quyết định còn mở
 
-[Đề cương PDF](docs/DeCuongDATN_25410304_25410313.pdf) đã được cập nhật ngày 01/11/2026, nhấn mạnh dữ liệu và tăng cường dữ liệu. NLLB là hướng khảo sát ban đầu; mô hình/tokenizer/phương pháp fine-tune được chốt sau thử nghiệm khả thi. Whisper là hướng khảo sát ASR; PoC ưu tiên xem xét âm thanh Việt → transcript Việt → dịch Tày. Đánh giá dùng BLEU qua SacreBLEU và chrF; COMET chỉ dùng sau khi xác minh mức phù hợp. Đây là nội dung đề xuất trong bản sửa, không phải xác nhận công nghệ đã triển khai hoặc giảng viên đã duyệt.
+[Đề cương nội bộ](docs/DeCuongDATN_25410304_25410313.pdf) đã được đồng bộ với thông tin đăng ký ngày 03/12/2026. Theo hồ sơ, NLLB là hướng khảo sát ban đầu. Mô hình, tokenizer và phương pháp fine-tune được chốt sau thử nghiệm khả thi. Whisper là hướng khảo sát ASR. PoC ưu tiên âm thanh Việt → transcript Việt → dịch Tày. Đánh giá dùng BLEU qua SacreBLEU và chrF, còn COMET chỉ dùng sau khi xác minh mức phù hợp. Trạng thái triển khai được theo dõi theo D01–D04 dưới đây.
 
 | Mã | Nội dung cần xác định | Trạng thái |
 | --- | --- | --- |
