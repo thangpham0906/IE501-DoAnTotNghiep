@@ -10,6 +10,7 @@
 /models/
 /experiments/
 .venv/
+.venv-asr/
 venv/
 __pycache__/
 *.py[cod]

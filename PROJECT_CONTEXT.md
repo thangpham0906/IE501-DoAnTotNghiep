@@ -37,7 +37,7 @@ Thông tin thành viên và giảng viên nằm tại [README.md](README.md). Ti
 | D01 | Mô hình baseline, khả năng xử lý Việt–Tày, phương pháp fine-tune và tài nguyên tính toán | Chưa chốt họ mô hình hoặc ngân sách cho 6 cấu hình. Đã ghi cấu hình máy và chạy kiểm thử fixture trên CPU. Khả năng suy luận hoặc LoRA trên GPU 4 GB còn cần đo bằng checkpoint và cấu hình phù hợp. Xem [hồ sơ phần cứng](docs/HARDWARE_PROFILE.md). |
 | D02 | Nguồn dữ liệu đủ điều kiện, chuẩn biểu diễn tiếng Tày, người/quy trình kiểm duyệt và quy mô khả thi | Đã kiểm kê snapshot 527 bản ghi và có CLI duyệt. Còn lỗi kiểm định, chưa xác nhận nguồn và nội dung đủ điều kiện huấn luyện. Xem [báo cáo pipeline](.agents/reports/translation-pipeline.md). |
 | D03 | Cấu hình chỉ số đánh giá, mức phù hợp của COMET với Việt–Tày và cách đánh giá thủ công | Pipeline triển khai SacreBLEU 2.6.0 (`tok:13a`, `smooth:exp`), chrF/chrF++ và công cụ chấm mù. COMET chưa sử dụng. Số mẫu và người chấm cho lượt thực tế còn mở. |
-| D04 | Ngôn ngữ đầu vào âm thanh có thể minh họa, giới hạn Whisper và tập mẫu thử nghiệm | Chưa xác minh |
+| D04 | Ngôn ngữ đầu vào âm thanh có thể minh họa, giới hạn Whisper và tập mẫu thử nghiệm | Whisper Tiny đã chạy trên CPU với 5 mẫu FLEURS tiếng Việt. WER 62,7%, một mẫu nhiễu sinh transcript sai. Cần rà transcript trước khi dịch và kiểm tra micro vật lý. [Kết quả từng mẫu](docs/asr/fleurs-vi-tiny.json). |
 
 Khi có quyết định, cập nhật trạng thái kèm ngày, lý do và bằng chứng. Nếu điều chỉnh nội dung đăng ký, ghi rõ phần thay đổi và tình trạng thống nhất với giảng viên; không tự coi một đề xuất là quyết định đã duyệt.
 
@@ -67,9 +67,7 @@ Khung thời gian sử dụng cho dự án: **05/11/2026–17/01/2027**, đượ
 
 Lịch theo tuần, phân công và đầu ra nằm tại [TASKS.md](TASKS.md). Các việc đã thực hiện trước ngày 05/11 là công tác chuẩn bị; giữ nguyên ngày trong log/manifest và trạng thái hoàn thành, không chuyển thành công việc đã thực hiện trong kỳ mới.
 
-Ngày 01/11/2026, người dùng chốt 3 nhánh triển khai song song: `feat/translation-pipeline` cho dữ liệu, mô hình, tăng cường và đánh giá; `feat/web-demo` cho backend, frontend, ASR và tích hợp; `docs/report` cho báo cáo/slide/bảo vệ. Mỗi nhóm có worktree riêng, các mã Txx là checklist bên trong nhóm. Lịch 11 tuần giữ vai trò mốc bàn giao; không tạo nhánh riêng theo tuần. Quy tắc tại [AGENTS.md](AGENTS.md#nhánh-và-worktree), phân công và báo cáo tại [.agents](.agents/BRANCHES.md). Phạm vi nghiên cứu, lịch đăng ký và tiêu chí nghiệm thu giữ nguyên.
-
-Phương án 3 nhánh thay các phương án chia nhỏ trước đó. Pipeline và web thống nhất giao diện suy luận/cách nạp checkpoint để phát triển song song bằng fixture/mock; chạy thực nghiệm và nghiệm thu thật vẫn cần dữ liệu, mô hình và nhân lực đủ điều kiện. Có nhánh/worktree hoặc báo cáo khởi tạo không có nghĩa nhiệm vụ đã hoàn thành.
+Từ 03/12/2026, theo yêu cầu người dùng, cả ba nhóm làm trực tiếp trên `master` trong thư mục chính. Phân công theo Txx và lịch bàn giao tuần được duy trì. Phần dịch thật chờ nhóm pipeline bàn giao adapter, bundle và bằng chứng chọn checkpoint. Xem [quy trình](AGENTS.md#làm-việc-trực-tiếp-trên-master) và [phân công](.agents/GROUPS.md).
 
 PDF hiện tại đã sử dụng lịch này ở thông tin đầu đề và bảng kế hoạch. Đã lưu [bản trước cập nhật lần đầu](docs/archive/DeCuongDATN_25410304_25410313_truoc_cap_nhat_2026-11-01.pdf) và [bản trước sửa theo review lần 2](docs/archive/DeCuongDATN_25410304_25410313_truoc_review_lan_2_2026-11-01.pdf) để đối chiếu. [Bản Markdown](docs/DeCuongDATN_25410304_25410313.md) dùng để chỉnh nội dung; [nhật ký review](docs/REVIEW_DE_CUONG.md) ghi các mục đã sửa và cách xuất PDF. Các quyết định kỹ thuật còn mở tiếp tục theo dõi tại D01–D04.
 

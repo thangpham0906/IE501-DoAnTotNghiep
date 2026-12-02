@@ -4,11 +4,9 @@ Sao chép thành `.agents/reports/<nhom>.md` khi nhóm được giao triển kha
 
 ## Phân công
 
-- Nhánh / worktree: Điền giá trị thực tế.
 - Người phụ trách: Chưa nhận việc.
-- Base / đích merge: Ghi khi bắt đầu.
 - Commit đầu vào: Ghi hash thực tế.
-- Các Txx phụ trách: Theo [phương án nhánh](BRANCHES.md).
+- Các Txx phụ trách: Theo [phân công theo nhóm](GROUPS.md).
 - Phạm vi file/thành phần và giao tiếp: Ghi rõ.
 - Phụ thuộc/đầu vào còn thiếu: Đối chiếu [TASKS.md](../TASKS.md).
 
@@ -38,7 +36,6 @@ Khi sao chép vào thư mục `reports/`, chỉnh các liên kết tương đố
 - Kết luận review: Chưa review.
 - Người / ngày review: Chưa ghi nhận.
 - Điểm cần sửa / chưa đủ bằng chứng: Chưa review.
-- Commit/PR đã tích hợp: Chưa merge.
 - Txx đủ điều kiện cập nhật trong TASKS.md: Chưa có.
 
 ## Nhật ký

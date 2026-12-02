@@ -1,5 +1,25 @@
 # Báo cáo nhóm web-demo
 
+## Bàn giao trên master — 03/12/2026
+
+Worktree cũ đã được dọn. Codex khôi phục mã, cấu hình, weights và WAV trong thư mục chính, kiểm tra SHA-256 và chạy lại khảo sát offline. Kết quả [từng mẫu](../../docs/asr/fleurs-vi-tiny.json) được ghi lại trên `master`. HTTP Uvicorn trả 200 cho WAV → Whisper thật → dịch mock. Trên master, 152 kiểm thử backend, 111 UI/HTTP, 20 PNG và 1 ca tích hợp Whisper thật đều đạt. T19–T22 còn chờ bundle dịch đủ điều kiện.
+
+### Kiểm tra nghiệm thu ngày 03/12/2026
+
+- T05. Khởi động Uvicorn trong namespace chỉ có mạng loopback, chạy `python scripts/evaluate_web_asr.py` qua HTTP. Cả 5 transcript, số token và số lỗi từng mẫu khớp manifest. Tổng 94/150, WER 62,7%. Còn chờ nhóm nghe rà mẫu.
+- T20/T21. Chín hành trình Orca trên backend mock đạt. Sửa bộ test để dùng CLI của phiên đang chạy, đọc được đường dẫn ảnh Linux và xuất ảnh vào thư mục riêng qua `WEB_SCREENSHOT_DIR`. Ở lượt độc lập với Whisper thật, upload WAV FLEURS dòng 0 bằng trình duyệt, xác nhận chưa tự dịch, sửa transcript theo tham chiếu FLEURS rồi bấm dịch. Giao diện gửi đúng bản đã sửa và hiển thị nhãn mock ở bước dịch. Bản trước/sau và đầu ra có trong trường `browser_upload` của [manifest](../../docs/asr/fleurs-vi-tiny.json). Chưa xác minh micro vật lý.
+- T22. Tạo venv Python 3.12 sạch, cài torch 2.13.0+cpu và hai bộ requirements ML/dev theo README. `pip check` đạt. Tắt mạng qua `unshare -Urn`, ca tích hợp Whisper thật đạt. Chạy lại 152 test backend, 111 UI/HTTP, 20 helper PNG và 32 test dữ liệu stdlib, tất cả đạt.
+- T19/T22. Chạy `test_translation.py` với `TRANSLATION_ENGINE_TYPE=pipeline` và đường dẫn bundle dự kiến trong đặc tả. Test dừng tại health với trạng thái `failed`, chưa có model ID hoặc chiều sẵn sàng. Đối chiếu trực tiếp cả hai chiều trả 503 `MODEL_NOT_READY`, danh sách models rỗng. Nhánh mã dịch thật trong factory vẫn trả `UnavailableTranslationEngine`. Phần triển khai và nghiệm thu cần adapter/bundle cùng bằng chứng validation từ pipeline theo §7.1. Giữ đặc tả tại `docs/` trong thời gian chờ.
+
+## Tiếp tục T05/T21/T22 — 02/12/2026
+
+Codex mở lại worktree `web-demo`, nhánh `feat/web-demo` từ `master` tại `31a6e81`. Kiểm tra cài đặt sạch và triển khai ASR cục bộ. Nhóm chưa bàn giao bundle dịch được chọn bằng validation hoặc WAV/transcript đã duyệt.
+
+- T05/T21. Thay engine ASR giữ chỗ bằng Whisper đa ngôn ngữ, tải weights từ đường dẫn tuyệt đối sau khi kiểm tra SHA-256. API nhận waveform float32 và trả model/version thật. Thử CPU với 5 bản ghi đầu của FLEURS validation vi_vn (Google, CC BY 4.0); đã đối chiếu từng transcript nguồn với dev.tsv. Nhóm chưa nghe duyệt bộ mẫu. [Manifest và kết quả](../../docs/asr/fleurs-vi-tiny.json).
+- WER theo token chữ/số, tách theo khoảng trắng và dấu câu, giữ dấu tiếng Việt: 94/150 = 62,7%. Có lỗi thay thanh, nhận sai cụm từ. Một mẫu im lặng trả 400; một mẫu nhiễu sinh lặp “Bây giờ”. Trên năm request TestClient tuần tự, tổng thời gian p50 984 ms, p95 2938 ms (nearest-rank), khởi động 3205 ms. Kết quả riêng cho ASR Tiny trên CPU, chưa đo dịch hoặc GPU.
+- T22. Cài mới web-dev bằng Python 3.12, `pip check` đạt, `pytest -q src/tests/web_app` đạt 152 ca, `npm test --prefix src/web_app/ui` đạt 111 ca, `node --test scripts/screenshot_png.test.mjs` đạt 20 ca. Môi trường ASR riêng dùng PyTorch sẵn có, `pip check` đạt. Đặt các biến theo README và chạy `unshare -Urn .venv-asr/bin/python -m pytest src/tests/web_app_integration/ -q`, một ca chạy thật đạt trong namespace ngắt mạng. Uvicorn trên loopback trả 200 cho UI, WAV → transcript Whisper và transcript → bản dịch mock; đã xác nhận hai cờ `is_mock` độc lập.
+- T19/T20/T21/T22 còn chờ bundle dịch, thông tin tokenizer/checksum, kết quả chọn checkpoint và nghiệm thu offline toàn luồng trên máy demo. Micro vật lý chưa thử. Giữ đặc tả hoạt động đến khi đủ điều kiện lưu trữ. Nhánh chưa merge.
+
 ## Phân công
 
 - Nhánh: `feat/web-demo`; workspace Orca: `web-demo`.
@@ -9,7 +29,7 @@
 - Đầu vào review mã: `226ee43c761b81112e0216d4b5f8dd7608322685` cùng thay đổi chưa commit trong worktree `web-demo`; đã đọc cả file untracked.
 - Ngày khởi tạo báo cáo: 01/11/2026.
 - Phạm vi: Ứng dụng demo văn bản và giọng nói.
-- Đọc [phân công chung](../BRANCHES.md), [quy định báo cáo](../README.md), [TASKS.md](../../TASKS.md) và [yêu cầu dự án](../../PROJECT_REQUIREMENTS.md).
+- Đọc [phân công chung](../GROUPS.md), [quy định báo cáo](../README.md), [TASKS.md](../../TASKS.md) và [yêu cầu dự án](../../PROJECT_REQUIREMENTS.md).
 
 ## Tích hợp vào master — 02/12/2026
 

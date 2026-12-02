@@ -1,0 +1,45 @@
+"""Kiểm tra giao tiếp của cả hai chiều dịch khi bật bundle thật."""
+
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from src.web_app.core.config import WebSettings
+from src.web_app.main import create_app
+
+
+def test_local_translation_bundle():
+    settings = WebSettings()
+    if settings.TRANSLATION_ENGINE_TYPE != "pipeline":
+        pytest.skip("Chưa chọn engine dịch pipeline.")
+    with TestClient(create_app(settings)) as client:
+        deadline = time.monotonic() + 60
+        while True:
+            health = client.get("/api/health").json()["translation"]
+            if health["state"] != "loading" or time.monotonic() >= deadline:
+                break
+            time.sleep(0.1)
+
+        assert health["state"] == "ready", f"Bundle dịch chưa sẵn sàng: {health}"
+        assert health["engine_type"] == "pipeline" and health["is_mock"] is False
+        assert set(health["supported_directions"]) == {"vi-tay", "tay-vi"}
+        model_id = health["active_model_id"]
+        models = client.get("/api/models").json()["models"]
+        assert any(m["id"] == model_id and m["is_mock"] is False for m in models)
+
+        text = "Hôm nay trời đẹp."
+        for direction, source, target in (("vi-tay", "vi", "tyz"), ("tay-vi", "tyz", "vi")):
+            response = client.post("/api/translate", json={
+                "text": text, "direction": direction, "model_id": model_id,
+            })
+            assert response.status_code == 200, response.text
+            result = response.json()
+            assert (result["direction"], result["source_lang"], result["target_lang"]) == (
+                direction, source, target,
+            )
+            meta = result["model_metadata"]
+            assert meta["is_mock"] is False and meta["model_id"] == model_id
+            assert all(meta[k] for k in ("artifact_id", "checkpoint_version", "tokenizer_version"))
+            text = result["translation"].strip()
+            assert text and not text.startswith("[MOCK")

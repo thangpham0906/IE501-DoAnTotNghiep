@@ -20,6 +20,7 @@ class WebSettings(BaseSettings):
     # Engine ASR
     ASR_ENGINE_TYPE: Literal["mock", "whisper", "disabled"] = "mock"
     WHISPER_MODEL_PATH: str | None = None
+    WHISPER_MODEL_SHA256: str | None = Field(default=None, pattern=r"^[a-fA-F0-9]{64}$")
     ASR_DEVICE: Literal["cpu", "cuda"] = "cpu"
 
     # Giới hạn dữ liệu đầu vào

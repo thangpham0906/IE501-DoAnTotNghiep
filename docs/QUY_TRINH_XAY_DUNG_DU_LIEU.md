@@ -188,3 +188,16 @@ Script tạo mới `inventory.json`, `source_registry.json`, `validation_report.
 > Nhóm đã tổ chức 527 bản ghi đầu vào, gồm 106 bài thuộc mục Tày–Nùng của VOV4 và 421 bản ghi ứng viên có hai phía văn bản. Nhóm đã tái hiện được quy trình trích xuất từ 106 bài thành 97 ứng viên tài liệu, sau đó thành 174 câu đơn ngữ; kết quả khớp checksum với các file đối chiếu. Nhóm đã bổ sung kiểm kê nguồn, kiểm tra cấu trúc và cách ly 100 bản dịch tổng hợp bị loại. Hiện chưa xác nhận dữ liệu đủ điều kiện huấn luyện, nên chưa công bố corpus song ngữ chuẩn, số lượng train/test hoặc kết quả cải thiện chất lượng dịch. Công việc tiếp theo là xác minh nguồn, kiểm duyệt ngôn ngữ/bản dịch, hoàn thiện dữ liệu rồi mới huấn luyện và đánh giá.
 
 Không dùng tên “Gold Standard”, con số cặp song ngữ chuẩn hoặc kết quả BLEU để thay cho bằng chứng chưa có. Tiến độ chi tiết và các việc còn lại được quản lý tại [TASKS.md](../TASKS.md).
+
+## Mẫu âm thanh khảo sát web
+
+T05 dùng riêng 5 bản ghi đầu của split validation FLEURS `vi_vn`. Tên file, phiên bản nguồn, quyền dùng, phép đổi float WAV sang PCM 16-bit, SHA-256 hai phiên bản, transcript công bố và kết quả nhận dạng nằm trong [manifest khảo sát ASR](asr/fleurs-vi-tiny.json). Audio cục bộ ở `data/interim/asr-fleurs-vi/`; các mẫu chỉ phục vụ khảo sát tiếng Việt, tách khỏi corpus dịch Việt–Tày.
+
+Để chuẩn bị lại bộ mẫu, chọn 5 dòng 0–4 ở split `validation` của [FLEURS tiếng Việt](https://huggingface.co/datasets/google/fleurs/viewer/vi_vn/validation). Đối chiếu tên WAV, phiên bản nguồn và SHA-256 file gốc trong manifest trước khi chuyển đổi. Từ gốc repo, với `file` là tên WAV trong manifest:
+
+```bash
+mkdir -p data/interim/asr-fleurs-vi/pcm
+ffmpeg -nostdin -i "data/interim/asr-fleurs-vi/$file" -map_metadata -1 -bitexact -ar 16000 -ac 1 -c:a pcm_s16le "data/interim/asr-fleurs-vi/pcm/$file"
+```
+
+Khởi động Whisper theo README, rồi chạy `python scripts/evaluate_web_asr.py`. Ngày 03/12/2026, cả 5 transcript và số lỗi từng file khớp manifest khi khởi động server và chạy lại phép đo trong namespace chỉ có mạng loopback.

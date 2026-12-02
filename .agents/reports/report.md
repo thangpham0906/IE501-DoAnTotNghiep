@@ -2,13 +2,11 @@
 
 ## Phân công
 
-- Nhánh: `docs/report`; workspace Orca: `report`.
-- Base / đích merge: `master` / `master`.
 - Người/agent nhận việc: Chưa ghi nhận.
 - Commit đầu vào: Ghi hash thực tế khi bắt đầu.
 - Ngày khởi tạo báo cáo: 01/11/2026.
 - Phạm vi: Báo cáo, slide và kịch bản bảo vệ.
-- Đọc [phân công chung](../BRANCHES.md), [quy định báo cáo](../README.md), [TASKS.md](../../TASKS.md) và [yêu cầu dự án](../../PROJECT_REQUIREMENTS.md).
+- Đọc [phân công chung](../GROUPS.md), [quy định báo cáo](../README.md), [TASKS.md](../../TASKS.md) và [yêu cầu dự án](../../PROJECT_REQUIREMENTS.md).
 
 ## Nhiệm vụ và ranh giới
 
@@ -64,7 +62,6 @@ Chưa có kết quả triển khai mới của nhóm trong đợt này. Khởi t
 - Kết luận review: **Chưa review**.
 - Người / ngày review: Chưa ghi nhận.
 - Điểm cần sửa / chưa đủ bằng chứng: Chưa review.
-- Commit/PR triển khai đã tích hợp: **Chưa merge**.
 - Txx đủ điều kiện cập nhật trong `TASKS.md`: Chưa có kết luận mới.
 
 ## Nhật ký

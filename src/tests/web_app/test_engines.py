@@ -11,9 +11,9 @@ from src.web_app.core.exceptions import (
 )
 from src.web_app.services.asr.base import AudioInput
 from src.web_app.services.asr.factory import (
-    UnavailableASREngine,
     create_asr_engine,
 )
+from src.web_app.services.asr.whisper_engine import WhisperASREngine
 from src.web_app.services.asr.mock import MockASREngine
 from src.web_app.services.translation.factory import (
     UnavailableTranslationEngine,
@@ -113,7 +113,7 @@ class TestTranslationEngines:
 
 
 class TestASREngines:
-    """Kiểm thử MockASREngine, UnavailableASREngine và factory."""
+    """Kiểm thử MockASREngine, WhisperASREngine và factory."""
 
     @pytest.fixture
     def sample_audio(self) -> AudioInput:
@@ -168,7 +168,7 @@ class TestASREngines:
         assert elapsed >= 0.025
 
     def test_unavailable_asr_engine(self, sample_audio: AudioInput) -> None:
-        engine = UnavailableASREngine()
+        engine = WhisperASREngine("cpu", None)
         assert not engine.is_ready()
         assert engine.get_metadata().engine_type == "whisper"
         assert engine.get_metadata().is_mock is False
@@ -178,6 +178,14 @@ class TestASREngines:
 
         with pytest.raises(ModelNotReadyError):
             engine.transcribe(sample_audio, language="vi")
+
+    def test_whisper_rejects_wrong_checksum_before_loading(self, tmp_path) -> None:
+        weights = tmp_path / "tiny.pt"
+        weights.write_bytes(b"wrong model")
+        engine = WhisperASREngine("cpu", "0" * 64)
+        with pytest.raises(ModelNotReadyError, match="Checksum"):
+            engine.load(weights)
+        assert not engine.is_ready()
 
     def test_create_asr_engine_factory(self) -> None:
         # ASR disabled
@@ -193,4 +201,4 @@ class TestASREngines:
         # ASR whisper
         settings_whisper = WebSettings(ASR_ENGINE_TYPE="whisper")
         engine_whisper = create_asr_engine(settings_whisper)
-        assert isinstance(engine_whisper, UnavailableASREngine)
+        assert isinstance(engine_whisper, WhisperASREngine)

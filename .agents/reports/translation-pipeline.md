@@ -21,7 +21,7 @@ Xem [chỉ mục commit và bằng chứng kiểm tra 08/11](../reviews/2026-11-
 - Commit đầu vào: `8a8f032` (Tích hợp phân công 3 nhánh triển khai).
 - Ngày khởi tạo báo cáo: 01/11/2026 | Cập nhật mới nhất: 06/11/2026.
 - Phạm vi: Pipeline nghiên cứu dịch Việt–Tày (Dữ liệu, Mô hình, Tăng cường, Đánh giá, Kiểm thử).
-- Đọc [phân công chung](../BRANCHES.md), [quy định báo cáo](../README.md), [TASKS.md](../../TASKS.md) và [yêu cầu dự án](../../PROJECT_REQUIREMENTS.md).
+- Đọc [phân công chung](../GROUPS.md), [quy định báo cáo](../README.md), [TASKS.md](../../TASKS.md) và [yêu cầu dự án](../../PROJECT_REQUIREMENTS.md).
 
 ## Nhiệm vụ và ranh giới
 

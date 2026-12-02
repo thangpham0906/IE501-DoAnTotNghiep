@@ -24,7 +24,7 @@ Hệ đào tạo: Đào tạo từ xa — Trường Đại học Công nghệ Th
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Thành phần hệ thống, luồng dữ liệu và cấu trúc mã nguồn dự kiến |
 | [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) | Yêu cầu chức năng, chất lượng và tiêu chí nghiệm thu |
 | [TASKS.md](TASKS.md) | Trạng thái hiện tại, công việc, phụ thuộc và bằng chứng hoàn thành |
-| [.agents/README.md](.agents/README.md) | Quy định báo cáo/review theo nhóm; [phân công 3 nhánh và báo cáo](.agents/BRANCHES.md) |
+| [.agents/README.md](.agents/README.md) | Quy định báo cáo/review theo nhóm; [phân công theo nhóm và báo cáo](.agents/GROUPS.md) |
 | [Quy trình xây dựng dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md) | Từng bước tạo file trong `data/`, lệnh đã chạy, kết quả và nội dung báo cáo tiến độ |
 | [AGENTS.md](AGENTS.md) | Hướng dẫn dành cho agent làm việc với repo |
 
@@ -56,11 +56,9 @@ Pipeline còn lỗi phân loại kết quả kiểm thử, bảo vệ dữ liệ
 
 Ứng dụng web phục vụ dịch máy hai chiều Việt - Tày và thử nghiệm giọng nói tiếng Việt với engine giả lập (Mock), tuân thủ đặc tả [SPECS_WEB_DEMO.md](docs/SPECS_WEB_DEMO.md) và hợp đồng [ARCHITECTURE.md](ARCHITECTURE.md). Giao diện người dùng chạy cùng origin với backend, phục vụ tĩnh không phụ thuộc CDN bên ngoài.
 
-**Trạng thái review ngày 06/11/2026: Đạt phạm vi demo mock.** Codex đã đối chiếu mã, log kiểm thử và mở kiểm tra ảnh mobile/giọng nói; các phát hiện C01–C24 đã được xử lý. Kết quả chi tiết, bằng chứng 97 unit, 14 HTTP, 151 backend, 23 pipeline, 20 hồi quy PNG và 9 hành trình browser nằm trong [báo cáo nhóm](.agents/reports/web-demo.md). Chưa kiểm chứng cài mới trong môi trường sạch hoặc nghiệm thu tích hợp mô hình thật.
+**Trạng thái review ngày 06/11/2026: Đạt phạm vi demo mock.** Codex đã đối chiếu mã, log kiểm thử và mở kiểm tra ảnh mobile/giọng nói; các phát hiện C01–C24 đã được xử lý. Kết quả chi tiết, bằng chứng 97 unit, 14 HTTP, 151 backend, 23 pipeline, 20 hồi quy PNG và 9 hành trình browser nằm trong [báo cáo nhóm](.agents/reports/web-demo.md).
 
-Web demo hiện dùng engine mock. Tích hợp adapter và checkpoint thật còn chờ bộ artifact đủ điều kiện theo [quyết định điều phối](PROJECT_CONTEXT.md#thứ-tự-tích-hợp-mô-hình-vào-web--06112026).
-
-> **Lưu ý nghiên cứu:** Ứng dụng hiện chạy hoàn toàn ở chế độ mô phỏng (Mock MVP), phục vụ kiểm chứng luồng tương tác, độ an toàn giao tiếp và trải nghiệm người dùng; **chưa tích hợp checkpoint mô hình ML thật** (không yêu cầu GPU, PyTorch, Transformers hay Whisper); **chưa xác minh micro vật lý hoặc nhận dạng ASR thật trên tiếng Việt** (nhận dạng giọng nói tiếng Tày nằm ngoài khả năng và phạm vi đề tài, hệ thống không hỗ trợ).
+Web mặc định dùng mock. Có thể bật riêng Whisper cho đầu vào tiếng Việt. Phần dịch Việt ↔ Tày chờ checkpoint được chọn bằng validation. Micro vật lý còn chờ kiểm tra.
 
 #### 1. Yêu cầu môi trường
 - Python >= 3.11 (đã kiểm chứng trên Python 3.12.3)
@@ -79,6 +77,24 @@ export TRANSLATION_ENGINE_TYPE=mock
 export ASR_ENGINE_TYPE=mock
 python -m uvicorn src.web_app.main:app --host 127.0.0.1 --port 8000
 ```
+
+**Chạy Whisper trên CPU.** Chuẩn bị weights Tiny đa ngôn ngữ từ [OpenAI Whisper](https://github.com/openai/whisper/blob/v20250625/whisper/__init__.py) tại `models/asr/tiny.pt`. Đã kiểm tra trong venv sạch trên Linux x86-64, Python 3.12. Từ gốc repo, kích hoạt venv rồi chạy:
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
+python -m pip install -r requirements-web-ml.txt -r requirements-web-dev.txt
+export ASR_ENGINE_TYPE=whisper TRANSLATION_ENGINE_TYPE=mock ASR_DEVICE=cpu
+export WHISPER_MODEL_PATH=models/asr/tiny.pt
+export WHISPER_MODEL_SHA256=65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python -m uvicorn src.web_app.main:app --host 127.0.0.1 --port 8000
+```
+
+API kiểm tra checksum khi nạp. Trong tab giọng nói, chọn WAV PCM 16-bit, mono, 16 kHz và rà transcript trước khi dịch. Để kiểm tra API với một WAV tiếng Việt có lời nói, đặt `ASR_TEST_WAV` bằng đường dẫn file và chạy `python -m pytest src/tests/web_app_integration/test_whisper.py` trong môi trường có bộ phụ thuộc web-dev và ML. [Kết quả khảo sát ASR](docs/asr/fleurs-vi-tiny.json).
+
+Khi server Whisper đang chạy và 5 WAV đã chuẩn bị theo [quy trình dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md#mẫu-âm-thanh-khảo-sát-web), chạy `python scripts/evaluate_web_asr.py` từ gốc repo để tái tính WER theo manifest. Lệnh kiểm tra SHA-256 từng WAV, phiên bản weights và nhãn engine, sau đó xuất transcript, số lỗi và mẫu số.
+
+Kiểm tra giao tiếp của bundle dịch qua `python -m pytest src/tests/web_app_integration/test_translation.py` khi đặt `TRANSLATION_ENGINE_TYPE=pipeline` và `MODEL_BUNDLE_PATH`. Test gửi yêu cầu ở cả hai chiều, kiểm tra metadata và trạng thái sẵn sàng. Hiện engine dịch báo thiếu bundle. Nghiệm thu chất lượng còn cần kết quả validation của pipeline.
 
 #### 3. Sử dụng ứng dụng trên trình duyệt
 Mở trình duyệt và truy cập: **`http://127.0.0.1:8000/`**
@@ -113,7 +129,7 @@ npm run test:unit --prefix src/web_app/ui
 # 4. Bộ kiểm thử tích hợp HTTP (static, REST API mock, upload WAV trên cổng test riêng)
 npm run test:http --prefix src/web_app/ui
 
-# 5. Kiểm thử trình duyệt nhúng Orca (cần Orca đang chạy và CLI orca-ide; ảnh lưu tại docs/screenshots/)
+# 5. Kiểm thử trình duyệt nhúng Orca (dùng CLI theo ORCA_CLI_COMMAND trong phiên Orca; WEB_SCREENSHOT_DIR đổi thư mục ảnh)
 npm run test:browser --prefix src/web_app/ui
 
 # 6. Hồi quy helper PNG và kiểm chứng 9 ảnh browser hiện hành

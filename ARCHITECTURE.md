@@ -168,7 +168,7 @@ Các endpoint dưới đây đã kiểm thử với engine mock. Chi tiết sche
 
 Chiều `vi-tay` ánh xạ `vi` → `tyz`, `tay-vi` ánh xạ ngược lại ở tầng API. Token/ngôn ngữ của mô hình lấy từ cấu hình pipeline đã kiểm chứng, không mặc định một token Tày. Pipeline sở hữu loader, tokenizer và generation dùng chung; web nối qua `InferenceEngine` và quản lý runner hữu hạn. Một bundle có thể chứa một model hai chiều hoặc hai model theo chiều tùy D01; `model_id` không đồng nghĩa chỉ có một checkpoint.
 
-Bundle thật cần manifest có phiên bản schema, định danh model/tokenizer, checksum, cấu hình ngôn ngữ/giải mã và ánh xạ theo chiều. Thiếu hoặc sai trường bắt buộc thì engine không ready; không lấy tên thư mục hoặc điểm mặc định để thay metadata. Bằng chứng chọn checkpoint bằng validation là điều kiện bàn giao T22. Thời điểm triển khai adapter/checkpoint tuân theo [quyết định điều phối ngày 06/11/2026](PROJECT_CONTEXT.md#thứ-tự-tích-hợp-mô-hình-vào-web--06112026): làm sau khi nhánh `feat/translation-pipeline` hoàn tất.
+Bundle thật cần manifest có phiên bản schema, định danh model/tokenizer, checksum, cấu hình ngôn ngữ/giải mã và ánh xạ theo chiều. Thiếu hoặc sai trường bắt buộc thì engine không ready; không lấy tên thư mục hoặc điểm mặc định để thay metadata. Bằng chứng chọn checkpoint bằng validation là điều kiện bàn giao T22. Thời điểm triển khai adapter/checkpoint tuân theo [quyết định điều phối ngày 06/11/2026](PROJECT_CONTEXT.md#thứ-tự-tích-hợp-mô-hình-vào-web--06112026): làm khi nhóm pipeline hoàn tất và bàn giao bundle đủ điều kiện.
 
 Chỉ bật chiều dịch/ngôn ngữ âm thanh đã kiểm chứng. Backend cần xử lý đầu vào rỗng, chiều không hỗ trợ, quá giới hạn, mô hình chưa sẵn sàng và lỗi suy luận; giới hạn cụ thể dựa trên thử nghiệm tài nguyên.
 

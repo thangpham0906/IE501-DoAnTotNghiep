@@ -7,10 +7,8 @@ from src.web_app.services.asr.base import (
     ASRResult,
     AudioInput,
 )
-from src.web_app.services.asr.factory import (
-    UnavailableASREngine,
-    create_asr_engine,
-)
+from src.web_app.services.asr.factory import create_asr_engine
+from src.web_app.services.asr.whisper_engine import WhisperASREngine
 from src.web_app.services.asr.mock import MockASREngine
 
 __all__ = [
@@ -19,7 +17,7 @@ __all__ = [
     "ASRResult",
     "AudioInput",
     "MockASREngine",
-    "UnavailableASREngine",
+    "WhisperASREngine",
     "create_asr_engine",
     "validate_wav",
 ]

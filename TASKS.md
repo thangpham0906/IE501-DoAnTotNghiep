@@ -1,6 +1,6 @@
 # Công việc và tiến độ
 
-Cập nhật ngày **02/12/2026**.
+Cập nhật ngày **03/12/2026**.
 
 **Thời gian thực hiện:** 05/11/2026–17/01/2027. Lịch dưới đây là mục tiêu triển khai; trạng thái thực tế vẫn được theo dõi riêng bằng các mã T01–T27.
 
@@ -11,28 +11,28 @@ Cập nhật ngày **02/12/2026**.
 - Đã có 97 ứng viên tài liệu, 174 câu đơn ngữ ở `interim/`, log crawl và 100 bản dịch ngược bị loại ở `quarantine/`. Không cộng các tầng này thành số mẫu độc lập.
 - Đã có pipeline dữ liệu dùng Python standard library. Mã mô hình, tăng cường và đánh giá đã được tích hợp, với 172/173 ca pipeline đạt trên fixture. Chưa có train/validation/test chính thức hoặc checkpoint nghiên cứu đủ điều kiện.
 - Đã có hướng dẫn từng bước với lệnh, đầu vào/đầu ra và bằng chứng để báo cáo giảng viên. Hai file tái tạo tại `interim/replay-2026-11-01/` là bản kiểm tra, không làm tăng số mẫu độc lập.
-- Web demo đã kiểm thử ở chế độ mock. Thực nghiệm trên corpus đủ điều kiện và suy luận bằng mô hình thật còn chờ bàn giao.
+- Web demo đã kiểm thử dịch mock và ASR Whisper Tiny thật trên CPU. Dịch thật còn chờ bundle được chọn bằng validation.
 
 Đọc phạm vi và các quyết định D01–D04 tại [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), tiêu chí F/Q tại [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md), thiết kế tại [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Đã chốt T02–T23 vào [3 nhóm/nhánh](.agents/BRANCHES.md): `translation-pipeline`, `web-demo` và `report`. Mỗi nhóm dùng báo cáo `.agents/reports/<nhom>.md` đã khởi tạo, theo dõi từng Txx bên trong; xem [cách cập nhật/review](.agents/README.md). Khởi tạo nhánh/báo cáo không thay đổi trạng thái triển khai dưới đây.
+T02–T23 được [phân công theo nhóm](.agents/GROUPS.md). Các nhóm làm trực tiếp trên `master` và ghi bằng chứng theo [quy định báo cáo](.agents/README.md).
 
 ## Cách theo dõi
 
 - Trạng thái: **Chưa làm**, **Đang làm**, **Bị chặn**, **Hoàn thành**.
 - Chỉ đánh dấu hoàn thành khi có đầu ra và bằng chứng đáp ứng yêu cầu liên quan. Có code hoặc có tài liệu chưa đồng nghĩa đã chạy thành công.
-- Khi bắt đầu một việc, ghi người thực hiện, mã Txx, phạm vi file/thành phần, đầu vào/đầu ra, nhánh/worktree thực tế, base/đích merge và mốc tuần dự kiến vào báo cáo `.agents/reports/<nhom>.md`. Khi bị chặn, ghi nguyên nhân và điều kiện tiếp tục; khi bàn giao, thêm liên kết file, kết quả kiểm tra hoặc run ID. Người tích hợp cập nhật trạng thái trong file này theo từng Txx sau review/merge hoặc mốc tổng hợp.
-- Khi bàn giao tuần, ghi mã việc đã hoàn thành/chưa hoàn thành, nhánh, kiểm tra và giới hạn. Ghi commit merge hoặc liên kết PR khi đã tích hợp; nếu chưa thì ghi **Chưa merge**. Việc chuyển tuần giữ mã Txx và trạng thái thực tế, bổ sung phần còn lại và tuần tiếp tục. Có thể ghi tại dòng công việc hoặc phần bằng chứng bên dưới, không cần lặp lại toàn bộ kế hoạch.
+- Khi nhận việc, ghi người phụ trách, mã Txx, phạm vi, đầu vào/đầu ra và mốc dự kiến vào báo cáo nhóm. Khi bàn giao, cập nhật kết quả kiểm tra, phụ thuộc và trạng thái thực tế.
+- Khi bàn giao tuần, ghi mã việc hoàn thành, phần còn lại, kết quả kiểm tra và giới hạn.
 - Cột phụ thuộc xác định điều kiện hoàn tất trước khi nghiệm thu. Các nhiệm vụ ở nhiều tuần có thể phát triển song song: viết khung và kiểm thử bằng fixture/mock được ghi rõ trong lúc chờ đầu vào thật; không dùng kết quả giả thay cho phụ thuộc còn thiếu. Ghi riêng phần đã kiểm thử độc lập và phần còn chờ tích hợp.
 - Tách công việc thành dòng mới khi quá lớn; giữ mã hiện có để các tài liệu vẫn tham chiếu đúng.
 
-Mỗi nhóm có worktree và báo cáo riêng; pipeline, web demo và báo cáo có thể làm song song. Thứ tự chạy thực nghiệm thật/merge phần phụ thuộc do điều kiện đầu vào quyết định. Quy tắc chi tiết tại [AGENTS.md](AGENTS.md#nhánh-và-worktree).
+Áp dụng [quy trình làm việc trên master](AGENTS.md#làm-việc-trực-tiếp-trên-master).
 
 ## Kế hoạch theo tuần
 
 Khung ngày đã được người dùng thống nhất. Phân bổ công việc dưới đây dùng phạm vi Việt–Tày và phân công của nhóm; các đầu ra là mục tiêu, không phải kết quả đã đạt. Đây là mốc tổng hợp/bàn giao; có thể triển khai sớm và song song các nhiệm vụ thuộc nhiều tuần. Tuần 11 chỉ có 4 ngày.
 
-Lịch dưới đây chỉ theo dõi mốc bàn giao, không quy định thêm nhánh theo tuần. Công việc thực hiện trong 3 nhánh đã chốt, cùng đích tích hợp `master`; trạng thái nghiệm thu vẫn theo từng Txx.
+Lịch tuần là mốc bàn giao. Nghiệm thu theo từng Txx.
 
 | Tuần | Thời gian | Phạm Quốc Thắng | Lê Minh Thiện | Kết quả mong đợi / công việc liên quan |
 | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Những việc đã hoàn thành trước 05/11 (T01, T24–T26 và các phần 
 | T02 | Kiểm tra mô hình/tokenizer và đo phần cứng; cuối tuần 2 chốt cấu hình, giới hạn bước/giờ cho 6 cấu hình hoặc ghi điều chỉnh | D01, F04 | — | Đang làm, đã có hồ sơ phần cứng và kiểm thử CPU |
 | T03 | Tuần 1 xác nhận nguồn, chuẩn tiếng Tày, người duyệt và lô rà thử; cuối tuần 2 chốt quy mô/lịch duyệt | D02, F01, Q01 | — | Đang làm, cần sửa CLI và xác nhận người duyệt |
 | T04 | Xác minh metric; cuối tuần 2 chốt số mẫu/người chấm, thang điểm 1–5, lấy mẫu/ẩn tên và xử lý bất đồng | D03, F07, Q04 | T02, T03 | Đang làm, đã có metric và công cụ chấm mù |
-| T05 | Chốt phạm vi âm thanh và khả năng ASR bằng mẫu thử | D04, F09 | — | Chưa làm |
+| T05 | Chốt phạm vi âm thanh và khả năng ASR bằng mẫu thử | D04, F09 | — | Đang làm, đã khảo sát Whisper Tiny trên 5 mẫu FLEURS; còn chờ nhóm rà soát mẫu |
 | T06 | Tổ chức mã nguồn, phụ thuộc, cấu hình, `.gitignore` và kiểm thử nền | Q05, Q07 | T02 | Đang làm, đã tích hợp phụ thuộc mô hình và fixture |
 
 ## 2. Dữ liệu
@@ -97,10 +97,10 @@ T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của
 
 | Mã | Công việc / đầu ra cần có | Liên quan | Phụ thuộc | Trạng thái |
 | --- | --- | --- | --- | --- |
-| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Đang làm, backend mock đã tích hợp |
-| T20 | Giao diện dịch văn bản và kiểm tra tích hợp với backend | F08, Q06 | T19 | Đang làm, giao diện và HTTP mock đã kiểm thử |
-| T21 | Tích hợp âm thanh → transcript → bản dịch; ghi phạm vi và mẫu demo | F09, Q06 | T05, T19, T20 | Đang làm, luồng WAV và transcript mock đã kiểm thử |
-| T22 | Chọn checkpoint theo validation, hoàn thiện demo và hướng dẫn vận hành/tái hiện | F08, F09, F10, Q05 | T16, T17, T20, T21 | Đang làm, đã bàn giao demo mock và hướng dẫn chạy |
+| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Bị chặn ở tích hợp dịch thật sau T11/T12; backend mock đã đạt |
+| T20 | Giao diện dịch văn bản và kiểm tra tích hợp với backend | F08, Q06 | T19 | Bị chặn ở nghiệm thu với T19; giao diện và HTTP mock đã đạt |
+| T21 | Tích hợp âm thanh → transcript → bản dịch; ghi phạm vi và mẫu demo | F09, Q06 | T05, T19, T20 | Bị chặn ở nghiệm thu toàn luồng; đã thử WAV → sửa transcript Whisper → dịch mock trên trình duyệt, còn thiếu dịch thật và kiểm tra micro |
+| T22 | Chọn checkpoint theo validation, hoàn thiện demo và hướng dẫn vận hành/tái hiện | F08, F09, F10, Q05 | T16, T17, T20, T21 | Bị chặn ở bundle dịch được chọn bằng validation; đã kiểm tra cài sạch CPU và ASR offline |
 | T23 | Hoàn thiện báo cáo, bảng kết quả, trích dẫn, slide và kịch bản bảo vệ | F10, Q04 | T18, T22 | Chưa làm |
 
 Có thể viết các chương tổng quan/phương pháp và chuẩn bị giao diện trong lúc chờ thực nghiệm; bảng kết quả và kết luận chỉ hoàn thiện khi có bằng chứng tương ứng.
@@ -114,7 +114,7 @@ Có thể viết các chương tổng quan/phương pháp và chuẩn bị giao 
 | T25 | 23 unit tests đạt; [trích xuất tài liệu](data/manifests/replay-2026-11-01/documents.json) và [tách câu](data/manifests/replay-2026-11-01/sentences.json) khớp byte; [làm sạch](data/manifests/replay-2026-11-01/cleaning.json) trả `no_approved_data`; [audit](data/manifests/replay-2026-11-01/audit/validation_report.json) xác nhận 12 file đầu vào giữ nguyên |
 | T26 | [Quy trình xây dựng dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md): phân biệt bước đã chạy, đã kiểm thử và chưa triển khai, có đoạn tổng hợp tiến độ cho giảng viên |
 | T27 | [PDF cập nhật](docs/DeCuongDATN_25410304_25410313.pdf), [bản Markdown](docs/DeCuongDATN_25410304_25410313.md), [nhật ký sửa](docs/REVIEW_DE_CUONG.md) và [bản trước review lần 2](docs/archive/DeCuongDATN_25410304_25410313_truoc_review_lan_2_2026-11-01.pdf); đã xem bố cục 8 trang, đối chiếu nội dung với Markdown, 11 khoảng tuần liên tiếp và 6 URL tham khảo trong PDF; bản lưu khớp byte với PDF trước sửa |
-| T19–T22 (phạm vi mock) | PR #4 (`b51aaf2`) và [báo cáo tích hợp web](.agents/reports/web-demo.md#tích-hợp-vào-master--02122026). Nghiệm thu còn phụ thuộc adapter, checkpoint dịch và ASR thật |
+| T19–T22 (phạm vi mock) | PR #4 (`b51aaf2`) và [báo cáo tích hợp web](.agents/reports/web-demo.md#tích-hợp-vào-master--02122026). Xem thêm [lượt nghiệm thu ngày 03/12](.agents/reports/web-demo.md#kiểm-tra-nghiệm-thu-ngày-03122026) cho kết quả ASR thật và phần dịch còn chờ |
 | T02–T04, T06–T18 (mã và fixture) | Đã tích hợp `865bf30`. Kết quả kiểm thử và việc còn mở nằm tại [báo cáo tích hợp pipeline](.agents/reports/translation-pipeline.md#tích-hợp-vào-master--02122026). |
 
 Ưu tiên tiếp theo: T03 và phần kiểm định còn lại của T07/T08; T02 và T05 có thể khảo sát song song. Theo dõi chênh lệch tiến độ so với bảng kế hoạch 05/11/2026–17/01/2027 và cập nhật bằng chứng khi hoàn thành.

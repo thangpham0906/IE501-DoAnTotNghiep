@@ -33,7 +33,8 @@ import { validateScreenshot } from './screenshot_png.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
-const SCREENSHOT_DIR = path.join(REPO_ROOT, 'docs/screenshots');
+const SCREENSHOT_DIR = process.env.WEB_SCREENSHOT_DIR || path.join(REPO_ROOT, 'docs/screenshots');
+const orcaCli = process.env.ORCA_CLI_COMMAND || 'orca-ide';
 
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
@@ -56,11 +57,11 @@ async function findFreePort() {
  */
 function runOrca(args) {
   try {
-    const out = execFileSync('orca-ide', args, { encoding: 'utf-8', timeout: 30000 });
+    const out = execFileSync(orcaCli, args, { encoding: 'utf-8', timeout: 30000 });
     return out.trim();
   } catch (err) {
     const detail = err.stderr || err.stdout || err.message;
-    throw new Error(`orca-ide ${args.join(' ')} thất bại: ${detail}`);
+    throw new Error(`${orcaCli} ${args[0]} thất bại: ${detail}`);
   }
 }
 
@@ -99,9 +100,10 @@ async function captureScreenshot(pageId, filename) {
       const out = runOrca(['screenshot', '--page', pageId, '--format', 'png']);
       const match = out.match(/Screenshot saved to (.*) \(png\)/);
       if (match && match[1]) {
-        const winPath = match[1].trim();
-        const wslPath = execFileSync('wslpath', [winPath], { encoding: 'utf-8' }).trim();
-        fs.copyFileSync(wslPath, dest);
+        const screenshot = match[1].trim();
+        const source = fs.existsSync(screenshot) ? screenshot
+          : execFileSync('wslpath', [screenshot], { encoding: 'utf-8' }).trim();
+        fs.copyFileSync(source, dest);
         const meta = validateScreenshot(dest);
         console.log(
           `📸 Đã lưu & xác thực ảnh: ${filename} (${meta.size} bytes, ${meta.width}x${meta.height}, ${meta.colorsCount} màu pixel lấy mẫu)`

@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-03",
+  "dataset": "FLEURS (Conneau et al.), vi_vn, validation, rows 0–4",
+  "source": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/vi_vn",
+  "license": "CC BY 4.0",
+  "source_review": "Codex đối chiếu raw_transcription với dev.tsv theo tên file. Chưa có người của nhóm nghe duyệt.",
+  "preparation": "WAV float mono 16 kHz từ dataset viewer, chuyển thành PCM signed 16-bit bằng ffmpeg -map_metadata -1 -bitexact -ar 16000 -ac 1 -c:a pcm_s16le.",
+  "model": "OpenAI Whisper tiny multilingual",
+  "sha256": "65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9",
+  "runtime": "openai-whisper 20250625, torch 2.13.0+cu130, numpy 2.5.2, CPU i7-9750H, WSL2 Linux 6.18.58.1, Python 3.12",
+  "parameters": "vi, transcribe, float32, temperature=0, 2 CPU threads, 1 worker",
+  "protocol": "TestClient FastAPI trong unshare -Urn, 5 request tuần tự, không warm-up. Cold start từ tạo app đến health ready. total_ms đo quanh client.post.",
+  "scoring": "Unicode NFC, lowercase, chuỗi chữ hoặc số liên tiếp (không gồm dấu gạch dưới) là token. Tổng khoảng cách Levenshtein chia tổng token tham chiếu. Hai mẫu đối chứng 2 giây (im lặng, nhiễu PCM ngẫu nhiên đều [-3000,3000], seed 42) tính riêng.",
+  "wer": 0.6266666666666667,
+  "health": {
+    "status": "ready",
+    "api_version": "1",
+    "translation": {
+      "state": "ready",
+      "engine_type": "mock",
+      "is_mock": true,
+      "active_model_id": "mock-demo",
+      "supported_directions": [
+        "vi-tay",
+        "tay-vi"
+      ]
+    },
+    "asr": {
+      "state": "ready",
+      "engine_type": "whisper",
+      "is_mock": false,
+      "model_id": "tiny",
+      "supported_languages": [
+        "vi"
+      ]
+    },
+    "limits": {
+      "max_text_length": 1000,
+      "max_audio_file_bytes": 10485760,
+      "max_audio_duration_sec": 30,
+      "queue_timeout_sec": 5.0,
+      "translation_timeout_sec": 15.0,
+      "asr_timeout_sec": 60.0,
+      "audio_format": "wav_pcm_s16le",
+      "audio_sample_rate_hz": 16000,
+      "audio_channels": 1
+    }
+  },
+  "cold_start_ms": 5351,
+  "samples": [
+    {
+      "id": 1594,
+      "row": 0,
+      "file": "10056093347220194289.wav",
+      "original_sha256": "c32afc1cf9eb6b33753fc979edcb64426dcf677a85958ece9671ea8f78dabfe3",
+      "pcm_wav_sha256": "691e16814e0792c27bc4962a34fda06c11a678c9942ebd87bd78972dc84bc5b8",
+      "reference": "Một số loài động vật như voi và hươu cao cổ thường hay lại gần xe và chỉ với các dụng cụ bình thường chúng ta cũng sẽ quan sát một cách dễ dàng.",
+      "transcript": "Mọc xấu, lời đầm vọc như vôi và hỗ cấu cấu. Thường hay là dàng xe và chỉ với cách nhận cầu bên thường. Chúng ta cũng sẽ quên xe, mọc cách gì dành.",
+      "reference_tokens": 34,
+      "edits": 20,
+      "duration_sec": 14.94,
+      "queue_ms": 0.58,
+      "inference_ms": 2478.78,
+      "total_ms": 2489.57
+    },
+    {
+      "id": 1573,
+      "row": 1,
+      "file": "10096143719994033924.wav",
+      "original_sha256": "8209cb4d4ffa8d8950e1a8e77f84d8256cc8ba2e82c72ff199ff636f4114b196",
+      "pcm_wav_sha256": "c4f69a88f329b5f52d312940ef6b137e0a366f5e3ffc7512535c43c97a1be1ac",
+      "reference": "Điện thoại vệ tinh nói chung không phải là sự thay thế cho điện thoại di động, vì bạn phải ở ngoài trời và phải có tầm nhìn thông thoáng thẳng đến vệ tinh thì mới sử dụng được.",
+      "transcript": "Điện thoại vytin nói chung không phải là sự thay thay cho đện thoại gì đóng, vì bằng phải áng ngoài trài và có tầm nhìn thống tháng tháng đến vytin thêm mấy xí dụng được.",
+      "reference_tokens": 39,
+      "edits": 18,
+      "duration_sec": 10.2,
+      "queue_ms": 0.54,
+      "inference_ms": 1002.8,
+      "total_ms": 1007.63
+    },
+    {
+      "id": 1628,
+      "row": 2,
+      "file": "10282809127467658620.wav",
+      "original_sha256": "4cbca4c1e19617f726b957dd31209f2e522e20a5c04533668ab8ca7620394dfb",
+      "pcm_wav_sha256": "3d529aa83aec396f44b29f053058e83fafba846b826315083a4995ac5cefcb7c",
+      "reference": "Các sản phẩm thủ công có thể được coi là đồ cổ, mặc dù tuổi đời của chúng trẻ hơn rất nhiều các sản phẩm tương tự được sản xuất hàng loạt.",
+      "transcript": "Các bạn sẽ phẩm tụi khâm có thể được có đồ cộng một nhiều tụi đại cơ chung Chị á hơi rất nhiều các bạn sẽ phẩm tướng tụi được sản xuất hẹn lại",
+      "reference_tokens": 32,
+      "edits": 22,
+      "duration_sec": 8.88,
+      "queue_ms": 0.23,
+      "inference_ms": 992.87,
+      "total_ms": 997.67
+    },
+    {
+      "id": 1578,
+      "row": 3,
+      "file": "10330493063020763016.wav",
+      "original_sha256": "76abe463bf978ffb40a636489ddb92e110f3185886febd9c3a97676d3132860a",
+      "pcm_wav_sha256": "f30fa84e6fa7451fbc690f8621f51f00e4b3e9e6a1d66bd10983017863a9e1ba",
+      "reference": "Sau đó, Lakkha Singh giữ vai trò chính khi hát các bài hát bhajan.",
+      "transcript": "xào đỏ là khai sinh giữ với trời trình phía hét kết bại hét hà dân",
+      "reference_tokens": 14,
+      "edits": 15,
+      "duration_sec": 8.52,
+      "queue_ms": 0.47,
+      "inference_ms": 652.29,
+      "total_ms": 656.7
+    },
+    {
+      "id": 1564,
+      "row": 4,
+      "file": "10345338034048705315.wav",
+      "original_sha256": "dbfc36727508cb9671087809a46a04ef22d24ef94c54ec7f5e8b28d505ae481b",
+      "pcm_wav_sha256": "b11b7e6f702e35385eee31b2f1bea5c71a2ce08ae532fd2ff6ac2a2bb38f63d9",
+      "reference": "Bác sĩ Moll nghĩ rằng một số bệnh nhân có thể đã bị lây rệp ở bệnh viện và ít nhất hai người là nhân viên y tế trong bệnh viện.",
+      "transcript": "Bác xí mòn nghĩa ngon, một số bánh nhàng có thể đã bẩy lay gẹp, á bánh vĩn, và ở nhất 2 người là nhận viên ít ấy trong bánh vĩn.",
+      "reference_tokens": 31,
+      "edits": 19,
+      "duration_sec": 10.08,
+      "queue_ms": 0.39,
+      "inference_ms": 919.65,
+      "total_ms": 924.0
+    }
+  ],
+  "controls": {
+    "silence": {
+      "http": 400,
+      "transcript": null,
+      "error_code": "NO_SPEECH_DETECTED"
+    },
+    "noise": {
+      "http": 200,
+      "transcript": "Bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ",
+      "error_code": null
+    }
+  },
+  "browser_upload": {
+    "browser": "Orca",
+    "file": "10056093347220194289.wav",
+    "transcript_before_edit": "Mọc xấu, lời đầm vọc như vôi và hỗ cấu cấu. Thường hay là dàng xe và chỉ với cách nhận cầu bên thường. Chúng ta cũng sẽ quên xe, mọc cách gì dành.",
+    "transcript_after_edit": "Một số loài động vật như voi và hươu cao cổ thường hay lại gần xe và chỉ với các dụng cụ bình thường chúng ta cũng sẽ quan sát một cách dễ dàng.",
+    "translation": "[MOCK vi->tyz] Một số loài động vật như voi và hươu cao cổ thường hay lại gần xe và chỉ với các dụng cụ bình thường chúng ta cũng sẽ quan sát một cách dễ dàng.",
+    "asr_is_mock": false,
+    "translation_is_mock": true
+  }
+}
