@@ -1,10 +1,18 @@
-# Local corpora remain outside Git while provenance and usage are under review.
-/data/raw/
-/data/interim/
-/data/quarantine/
-/data/processed/
-/data/augmented/
-/data/manifests/*.log
+# Nguồn và bản dẫn xuất còn chờ xác nhận quyền chia sẻ công khai.
+/data/raw/vov4/
+/data/raw/glosbe/
+/data/raw/scripture/
+/data/raw/textbook/
+/data/raw/jw/
+/data/raw/local_news/
+/data/raw/folk_songs/
+/data/raw/dictionary/
+/data/interim/**/vov4_*_candidates.jsonl
+/data/quarantine/e1_backtranslation_rejected.jsonl
+/data/raw/huggingface/Thanhdat3010/**/*.parquet
+/data/interim/hf-tay-vi-*/Thanhdat3010/
+/data/interim/hf-tay-vi-*/pairs.csv
+/data/interim/hf-tay-vi-*/pairs.jsonl
 
 # Model artifacts, environments and secrets.
 /models/
@@ -20,6 +28,7 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 *.log
+!/data/manifests/vov4_crawl.log
 .env
 .env.*
 !.env.example
@@ -35,3 +44,4 @@ Thumbs.db
 # Temporary audio files
 *.wav
 !src/tests/fixtures/**/*.wav
+!/data/interim/asr-fleurs-vi/**/*.wav

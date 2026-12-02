@@ -1,0 +1,40 @@
+{
+  "input_manifest": "hf-tay-vi-6797450-45da252-v1.json",
+  "source_splits": [
+    {
+      "input": "raw/huggingface/HeyDunaX/tay-vietnamese-nmt/6797450bddb4838a2ab64ee52b005ed046f11f5e/data/train-00000-of-00001.parquet",
+      "path": "interim/hf-tay-vi-6797450-45da252-v1/HeyDunaX/train.jsonl",
+      "rows": 20554,
+      "sha256": "5bfd0576d7b6303ec1f5d36c387bb323d11c14a8260bc740d90faf9c6016b011"
+    },
+    {
+      "input": "raw/huggingface/HeyDunaX/tay-vietnamese-nmt/6797450bddb4838a2ab64ee52b005ed046f11f5e/data/val-00000-of-00001.parquet",
+      "path": "interim/hf-tay-vi-6797450-45da252-v1/HeyDunaX/val.jsonl",
+      "rows": 2295,
+      "sha256": "497c2c8adfe3f4768d72c7e4a813cdbad40c2298bced944be2e1cdc4972635a4"
+    },
+    {
+      "input": "raw/huggingface/Thanhdat3010/tay-vi-datasets/45da252cc1dbc03d2fbb81b0d3a006f5c0b527ca/data/test-00000-of-00001-32b4dbb3645b15c8.parquet",
+      "path": "interim/hf-tay-vi-6797450-45da252-v1/Thanhdat3010/test.jsonl",
+      "rows": 1926,
+      "sha256": "183ce14f08bc5c69d33f90883987f5c253d6b63acaf4abe1a3b8b7504eda33a0"
+    },
+    {
+      "input": "raw/huggingface/Thanhdat3010/tay-vi-datasets/45da252cc1dbc03d2fbb81b0d3a006f5c0b527ca/data/train-00000-of-00001-be9e3ac32a30d15c.parquet",
+      "path": "interim/hf-tay-vi-6797450-45da252-v1/Thanhdat3010/train.jsonl",
+      "rows": 15407,
+      "sha256": "8819e1af917eedee7652f24e625e5dc0dbba8d63688a61e85651f85b92d56ff4"
+    },
+    {
+      "input": "raw/huggingface/Thanhdat3010/tay-vi-datasets/45da252cc1dbc03d2fbb81b0d3a006f5c0b527ca/data/validation-00000-of-00001-155963f332ee1fef.parquet",
+      "path": "interim/hf-tay-vi-6797450-45da252-v1/Thanhdat3010/validation.jsonl",
+      "rows": 1926,
+      "sha256": "da791fdce1faf46ac19daf818f17ee80277cb436a9078e3646981723d800ee61"
+    }
+  ],
+  "deduplicated": {
+    "path": "interim/hf-tay-vi-6797450-45da252-v1/pairs.jsonl",
+    "rows": 27496,
+    "sha256": "1499a34fcb32b58c008b0807147648cbdcfdc46066a6cadcaff51184e663756a"
+  }
+}
