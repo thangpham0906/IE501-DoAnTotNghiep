@@ -97,10 +97,10 @@ T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của
 
 | Mã | Công việc / đầu ra cần có | Liên quan | Phụ thuộc | Trạng thái |
 | --- | --- | --- | --- | --- |
-| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Chưa làm |
-| T20 | Giao diện dịch văn bản và kiểm tra tích hợp với backend | F08, Q06 | T19 | Chưa làm |
-| T21 | Tích hợp âm thanh → transcript → bản dịch; ghi phạm vi và mẫu demo | F09, Q06 | T05, T19, T20 | Chưa làm |
-| T22 | Chọn checkpoint theo validation, hoàn thiện demo và hướng dẫn vận hành/tái hiện | F08, F09, F10, Q05 | T16, T17, T20, T21 | Chưa làm |
+| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Đang làm, backend mock đã tích hợp |
+| T20 | Giao diện dịch văn bản và kiểm tra tích hợp với backend | F08, Q06 | T19 | Đang làm, giao diện và HTTP mock đã kiểm thử |
+| T21 | Tích hợp âm thanh → transcript → bản dịch; ghi phạm vi và mẫu demo | F09, Q06 | T05, T19, T20 | Đang làm, luồng WAV và transcript mock đã kiểm thử |
+| T22 | Chọn checkpoint theo validation, hoàn thiện demo và hướng dẫn vận hành/tái hiện | F08, F09, F10, Q05 | T16, T17, T20, T21 | Đang làm, đã bàn giao demo mock và hướng dẫn chạy |
 | T23 | Hoàn thiện báo cáo, bảng kết quả, trích dẫn, slide và kịch bản bảo vệ | F10, Q04 | T18, T22 | Chưa làm |
 
 Có thể viết các chương tổng quan/phương pháp và chuẩn bị giao diện trong lúc chờ thực nghiệm; bảng kết quả và kết luận chỉ hoàn thiện khi có bằng chứng tương ứng.
@@ -114,5 +114,6 @@ Có thể viết các chương tổng quan/phương pháp và chuẩn bị giao 
 | T25 | 23 unit tests đạt; [trích xuất tài liệu](data/manifests/replay-2026-11-01/documents.json) và [tách câu](data/manifests/replay-2026-11-01/sentences.json) khớp byte; [làm sạch](data/manifests/replay-2026-11-01/cleaning.json) trả `no_approved_data`; [audit](data/manifests/replay-2026-11-01/audit/validation_report.json) xác nhận 12 file đầu vào giữ nguyên |
 | T26 | [Quy trình xây dựng dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md): phân biệt bước đã chạy, đã kiểm thử và chưa triển khai, có đoạn tổng hợp tiến độ cho giảng viên |
 | T27 | [PDF cập nhật](docs/DeCuongDATN_25410304_25410313.pdf), [bản Markdown](docs/DeCuongDATN_25410304_25410313.md), [nhật ký sửa](docs/REVIEW_DE_CUONG.md) và [bản trước review lần 2](docs/archive/DeCuongDATN_25410304_25410313_truoc_review_lan_2_2026-11-01.pdf); đã xem bố cục 8 trang, đối chiếu nội dung với Markdown, 11 khoảng tuần liên tiếp và 6 URL tham khảo trong PDF; bản lưu khớp byte với PDF trước sửa |
+| T19–T22 (phạm vi mock) | PR #4 (`b51aaf2`) và [báo cáo tích hợp web](.agents/reports/web-demo.md#tích-hợp-vào-master--02122026). Nghiệm thu còn phụ thuộc adapter, checkpoint dịch và ASR thật |
 
 Ưu tiên tiếp theo: T03 và phần kiểm định còn lại của T07/T08; T02 và T05 có thể khảo sát song song. Theo dõi chênh lệch tiến độ so với bảng kế hoạch 05/11/2026–17/01/2027 và cập nhật bằng chứng khi hoàn thành.
