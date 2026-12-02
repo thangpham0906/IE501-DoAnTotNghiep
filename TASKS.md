@@ -1,6 +1,6 @@
 # Công việc và tiến độ
 
-Cập nhật: **01/11/2026**.
+Cập nhật ngày **02/12/2026**.
 
 **Thời gian thực hiện:** 05/11/2026–17/01/2027. Lịch dưới đây là mục tiêu triển khai; trạng thái thực tế vẫn được theo dõi riêng bằng các mã T01–T27.
 
@@ -9,9 +9,9 @@ Cập nhật: **01/11/2026**.
 - Đã có đề cương PDF, tài liệu tham khảo về giảng viên và bộ tài liệu quản lý dự án tại thư mục gốc.
 - Đã nhập 8 file dữ liệu thô: 106 bài VOV4 và 421 bản ghi ứng viên song ngữ (mục từ/câu), tổng 527 bản ghi. Chưa xác nhận bản ghi nào đủ điều kiện huấn luyện.
 - Đã có 97 ứng viên tài liệu, 174 câu đơn ngữ ở `interim/`, log crawl và 100 bản dịch ngược bị loại ở `quarantine/`. Không cộng các tầng này thành số mẫu độc lập.
-- Đã có pipeline dữ liệu dùng Python standard library, 23 kiểm thử đạt; đã chạy lại trích xuất và kiểm kê. Chưa có dữ liệu `processed/`, train/validation/test, checkpoint hoặc môi trường huấn luyện.
+- Đã có pipeline dữ liệu dùng Python standard library. Mã mô hình, tăng cường và đánh giá đã được tích hợp, với 172/173 ca pipeline đạt trên fixture. Chưa có train/validation/test chính thức hoặc checkpoint nghiên cứu đủ điều kiện.
 - Đã có hướng dẫn từng bước với lệnh, đầu vào/đầu ra và bằng chứng để báo cáo giảng viên. Hai file tái tạo tại `interim/replay-2026-11-01/` là bản kiểm tra, không làm tăng số mẫu độc lập.
-- Chưa có thực nghiệm hoặc ứng dụng demo được xác minh.
+- Web demo đã kiểm thử ở chế độ mock. Thực nghiệm trên corpus đủ điều kiện và suy luận bằng mô hình thật còn chờ bàn giao.
 
 Đọc phạm vi và các quyết định D01–D04 tại [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), tiêu chí F/Q tại [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md), thiết kế tại [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -60,11 +60,11 @@ Những việc đã hoàn thành trước 05/11 (T01, T24–T26 và các phần 
 | --- | --- | --- | --- | --- |
 | T01 | Tách tài liệu theo bối cảnh, kiến trúc, yêu cầu, công việc và hướng dẫn agent | F10 | — | Hoàn thành |
 | T27 | Cập nhật đề cương theo hai lượt review: lịch 11 tuần, sơ đồ tăng cường, E1-M/A1/A2, kế hoạch dữ liệu/chấm thủ công và tài liệu tham khảo; xuất PDF, lưu bản trước sửa | F10 | T01 | Hoàn thành |
-| T02 | Kiểm tra mô hình/tokenizer và đo phần cứng; cuối tuần 2 chốt cấu hình, giới hạn bước/giờ cho 6 cấu hình hoặc ghi điều chỉnh | D01, F04 | — | Chưa làm |
-| T03 | Tuần 1 xác nhận nguồn, chuẩn tiếng Tày, người duyệt và lô rà thử; cuối tuần 2 chốt quy mô/lịch duyệt | D02, F01, Q01 | — | Chưa làm |
-| T04 | Xác minh metric; cuối tuần 2 chốt số mẫu/người chấm, thang điểm 1–5, lấy mẫu/ẩn tên và xử lý bất đồng | D03, F07, Q04 | T02, T03 | Chưa làm |
+| T02 | Kiểm tra mô hình/tokenizer và đo phần cứng; cuối tuần 2 chốt cấu hình, giới hạn bước/giờ cho 6 cấu hình hoặc ghi điều chỉnh | D01, F04 | — | Đang làm, đã có hồ sơ phần cứng và kiểm thử CPU |
+| T03 | Tuần 1 xác nhận nguồn, chuẩn tiếng Tày, người duyệt và lô rà thử; cuối tuần 2 chốt quy mô/lịch duyệt | D02, F01, Q01 | — | Đang làm, cần sửa CLI và xác nhận người duyệt |
+| T04 | Xác minh metric; cuối tuần 2 chốt số mẫu/người chấm, thang điểm 1–5, lấy mẫu/ẩn tên và xử lý bất đồng | D03, F07, Q04 | T02, T03 | Đang làm, đã có metric và công cụ chấm mù |
 | T05 | Chốt phạm vi âm thanh và khả năng ASR bằng mẫu thử | D04, F09 | — | Chưa làm |
-| T06 | Tổ chức mã nguồn, phụ thuộc, cấu hình, `.gitignore` và kiểm thử nền; đã có phần dữ liệu, còn phần mô hình | Q05, Q07 | T02 | Đang làm |
+| T06 | Tổ chức mã nguồn, phụ thuộc, cấu hình, `.gitignore` và kiểm thử nền | Q05, Q07 | T02 | Đang làm, đã tích hợp phụ thuộc mô hình và fixture |
 
 ## 2. Dữ liệu
 
@@ -74,9 +74,9 @@ Những việc đã hoàn thành trước 05/11 (T01, T24–T26 và các phần 
 | T25 | Hoàn thiện công cụ dữ liệu, kiểm thử điều kiện duyệt/chia tập và tái hiện ứng viên VOV4 có manifest | F02, F03, Q02, Q05 | T24 | Hoàn thành |
 | T26 | Ghi quy trình từng bước, nguồn đầu vào, lệnh đã chạy, kết quả và giới hạn để báo cáo giảng viên | F10, Q04 | T25 | Hoàn thành |
 | T07 | Hoàn thiện thu thập/nhập dữ liệu, metadata và danh mục nguồn; bổ sung bằng chứng còn thiếu sau kiểm kê | F01, Q01 | T03, T06, T24 | Đang làm |
-| T08 | Audit nguồn, phân loại cách tạo và kiểm duyệt ngôn ngữ/bản dịch; đã kiểm tra cấu trúc và cách ly đầu ra bị loại | F02, Q01 | T07 | Đang làm |
-| T09 | Chuẩn hóa, căn chỉnh, khử trùng lặp; xuất thống kê và mẫu kiểm duyệt | F02, Q07 | T08 | Chưa làm |
-| T10 | Chia tập theo tài liệu, kiểm tra rò rỉ và cố định manifest | F03, Q02 | T09 | Chưa làm |
+| T08 | Audit nguồn, phân loại cách tạo và kiểm duyệt ngôn ngữ/bản dịch; đã kiểm tra cấu trúc và cách ly đầu ra bị loại | F02, Q01 | T07 | Đang làm, cần sửa điều kiện duyệt và bảo vệ raw |
+| T09 | Chuẩn hóa, căn chỉnh, khử trùng lặp; xuất thống kê và mẫu kiểm duyệt | F02, Q07 | T08 | Bị chặn ở corpus chính thức, đã kiểm thử trên fixture |
+| T10 | Chia tập theo tài liệu, kiểm tra rò rỉ và cố định manifest | F03, Q02 | T09 | Bị chặn ở corpus chính thức, đã có công cụ chia tập |
 
 T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của T07/T08 do Codex thực hiện theo yêu cầu người dùng. Người kiểm duyệt ngôn ngữ và bản dịch chưa được phân công. T07/T08 chưa hoàn thành vì cần bằng chứng nguồn và kiểm duyệt nội dung; T09/T10 chỉ thực hiện trên dữ liệu đủ điều kiện. T25 hoàn thành ở mức công cụ và kiểm thử, không có nghĩa đã tạo corpus sạch hoặc chia tập chính thức.
 
@@ -84,14 +84,14 @@ T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của
 
 | Mã | Công việc / đầu ra cần có | Liên quan | Phụ thuộc | Trạng thái |
 | --- | --- | --- | --- | --- |
-| T11 | Hoàn thiện tokenizer, loader, huấn luyện và suy luận hai chiều; kiểm thử bằng dữ liệu nhỏ | F04, Q05 | T06, T10 | Chưa làm |
-| T12 | Chạy baseline E0, lưu cấu hình/log/checkpoint và kết quả validation | F04, Q03 | T11 | Chưa làm |
-| T13 | Hoàn thiện bộ đánh giá tự động, xuất bản dịch và xác minh cách tính metric | F07, Q04 | T04, T12 | Chưa làm |
-| T14 | Chuẩn bị đơn ngữ tách khỏi validation/test; cố định checkpoint E0 chiều ngược để sinh tập U dùng chung | F05, Q02 | T10, T12 | Chưa làm |
-| T15 | Chốt ngưỡng QC bằng validation, tạo E1/E2/E1-M, chọn R1/R2; lưu seed/ID mẫu và báo cáo lọc | F05, Q01 | T14 | Chưa làm |
-| T16 | Huấn luyện E1/E2/E1-M cùng điều kiện; lưu validation và chi phí, đối chứng E2/E1-M cùng N | F06, Q03 | T12, T15 | Chưa làm |
-| T17 | Chạy A1/A2 cùng N; ưu tiên lặp E2/E1-M nếu đủ ngân sách; ghi cấu hình/chi phí và giới hạn số seed | F06, Q03 | T16 | Chưa làm |
-| T18 | Đánh giá test cố định; chấm ẩn tên E0/E1/E2/E1-M trên cùng mẫu, lưu điểm gốc và phân tích lỗi | F06, F07, Q04 | T13, T17 | Chưa làm |
+| T11 | Hoàn thiện tokenizer, loader, huấn luyện và suy luận hai chiều; kiểm thử bằng dữ liệu nhỏ | F04, Q05 | T06, T10 | Đang làm, đã tích hợp mã và adapter kiểm thử |
+| T12 | Chạy baseline E0, lưu cấu hình/log/checkpoint và kết quả validation | F04, Q03 | T11 | Bị chặn ở thực nghiệm, đã chạy fixture |
+| T13 | Hoàn thiện bộ đánh giá tự động, xuất bản dịch và xác minh cách tính metric | F07, Q04 | T04, T12 | Đang làm, còn lỗi phân loại kết quả |
+| T14 | Chuẩn bị đơn ngữ tách khỏi validation/test; cố định checkpoint E0 chiều ngược để sinh tập U dùng chung | F05, Q02 | T10, T12 | Bị chặn ở thực nghiệm, còn lỗi rò rỉ theo tài liệu |
+| T15 | Chốt ngưỡng QC bằng validation, tạo E1/E2/E1-M, chọn R1/R2; lưu seed/ID mẫu và báo cáo lọc | F05, Q01 | T14 | Đang làm, đã kiểm thử lọc và lấy mẫu trên fixture |
+| T16 | Huấn luyện E1/E2/E1-M cùng điều kiện; lưu validation và chi phí, đối chứng E2/E1-M cùng N | F06, Q03 | T12, T15 | Bị chặn ở thực nghiệm, đã kiểm thử chu trình mock |
+| T17 | Chạy A1/A2 cùng N; ưu tiên lặp E2/E1-M nếu đủ ngân sách; ghi cấu hình/chi phí và giới hạn số seed | F06, Q03 | T16 | Bị chặn ở thực nghiệm, đã kiểm thử chu trình mock |
+| T18 | Đánh giá test cố định; chấm ẩn tên E0/E1/E2/E1-M trên cùng mẫu, lưu điểm gốc và phân tích lỗi | F06, F07, Q04 | T13, T17 | Bị chặn ở đánh giá thật, đã có công cụ |
 
 ## 4. Ứng dụng và bàn giao
 
@@ -115,5 +115,6 @@ Có thể viết các chương tổng quan/phương pháp và chuẩn bị giao 
 | T26 | [Quy trình xây dựng dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md): phân biệt bước đã chạy, đã kiểm thử và chưa triển khai, có đoạn tổng hợp tiến độ cho giảng viên |
 | T27 | [PDF cập nhật](docs/DeCuongDATN_25410304_25410313.pdf), [bản Markdown](docs/DeCuongDATN_25410304_25410313.md), [nhật ký sửa](docs/REVIEW_DE_CUONG.md) và [bản trước review lần 2](docs/archive/DeCuongDATN_25410304_25410313_truoc_review_lan_2_2026-11-01.pdf); đã xem bố cục 8 trang, đối chiếu nội dung với Markdown, 11 khoảng tuần liên tiếp và 6 URL tham khảo trong PDF; bản lưu khớp byte với PDF trước sửa |
 | T19–T22 (phạm vi mock) | PR #4 (`b51aaf2`) và [báo cáo tích hợp web](.agents/reports/web-demo.md#tích-hợp-vào-master--02122026). Nghiệm thu còn phụ thuộc adapter, checkpoint dịch và ASR thật |
+| T02–T04, T06–T18 (mã và fixture) | Đã tích hợp `865bf30`. Kết quả kiểm thử và việc còn mở nằm tại [báo cáo tích hợp pipeline](.agents/reports/translation-pipeline.md#tích-hợp-vào-master--02122026). |
 
 Ưu tiên tiếp theo: T03 và phần kiểm định còn lại của T07/T08; T02 và T05 có thể khảo sát song song. Theo dõi chênh lệch tiến độ so với bảng kế hoạch 05/11/2026–17/01/2027 và cập nhật bằng chứng khi hoàn thành.

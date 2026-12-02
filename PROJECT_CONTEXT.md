@@ -34,9 +34,9 @@ Thông tin thành viên và giảng viên nằm tại [README.md](README.md). Ti
 
 | Mã | Nội dung cần xác định | Trạng thái |
 | --- | --- | --- |
-| D01 | Mô hình baseline, khả năng xử lý Việt–Tày, phương pháp fine-tune và tài nguyên tính toán | Chưa chốt; tuần 2 đo chi phí cho kế hoạch 6 cấu hình, 6 hoặc 12 lượt huấn luyện ban đầu tùy cách tổ chức hai chiều |
-| D02 | Nguồn dữ liệu đủ điều kiện, chuẩn biểu diễn tiếng Tày, người/quy trình kiểm duyệt và quy mô khả thi | Đã kiểm kê cấu trúc; nguồn, ngôn ngữ và bản dịch còn chờ kiểm định |
-| D03 | Cấu hình chỉ số đánh giá, mức phù hợp của COMET với Việt–Tày và cách đánh giá thủ công | Đã có phương án chấm thủ công đề xuất; cấu hình, số mẫu chính thức và nhân sự chưa chốt |
+| D01 | Mô hình baseline, khả năng xử lý Việt–Tày, phương pháp fine-tune và tài nguyên tính toán | Chưa chốt họ mô hình hoặc ngân sách cho 6 cấu hình. Đã ghi cấu hình máy và chạy kiểm thử fixture trên CPU. Khả năng suy luận hoặc LoRA trên GPU 4 GB còn cần đo bằng checkpoint và cấu hình phù hợp. Xem [hồ sơ phần cứng](docs/HARDWARE_PROFILE.md). |
+| D02 | Nguồn dữ liệu đủ điều kiện, chuẩn biểu diễn tiếng Tày, người/quy trình kiểm duyệt và quy mô khả thi | Đã kiểm kê snapshot 527 bản ghi và có CLI duyệt. Còn lỗi kiểm định, chưa xác nhận nguồn và nội dung đủ điều kiện huấn luyện. Xem [báo cáo pipeline](.agents/reports/translation-pipeline.md). |
+| D03 | Cấu hình chỉ số đánh giá, mức phù hợp của COMET với Việt–Tày và cách đánh giá thủ công | Pipeline triển khai SacreBLEU 2.6.0 (`tok:13a`, `smooth:exp`), chrF/chrF++ và công cụ chấm mù. COMET chưa sử dụng. Số mẫu và người chấm cho lượt thực tế còn mở. |
 | D04 | Ngôn ngữ đầu vào âm thanh có thể minh họa, giới hạn Whisper và tập mẫu thử nghiệm | Chưa xác minh |
 
 Khi có quyết định, cập nhật trạng thái kèm ngày, lý do và bằng chứng. Nếu điều chỉnh nội dung đăng ký, ghi rõ phần thay đổi và tình trạng thống nhất với giảng viên; không tự coi một đề xuất là quyết định đã duyệt.
@@ -58,6 +58,8 @@ D01 và D04 giữ trạng thái còn mở. Web nhận adapter/bundle từ pipeli
 Theo yêu cầu người dùng, **để phần adapter/checkpoint làm sau khi nhánh `feat/translation-pipeline` hoàn tất**. Nhánh `feat/web-demo` hiện bàn giao phạm vi mock đã review; chưa triển khai hoặc bật suy luận bằng mô hình thật trong đợt này. Quyết định này thay lịch tích hợp sớm ngay khi có baseline T11/T12 trong kế hoạch web trước đó.
 
 Điều kiện tiếp tục là nhóm pipeline xác nhận hoàn tất bằng báo cáo/commit và bàn giao adapter cùng bundle đủ điều kiện theo [hợp đồng kiến trúc](ARCHITECTURE.md#ứng-dụng-minh-họa) và [đặc tả §7](docs/SPECS_WEB_DEMO.md#7-hợp-đồng-bàn-giao-với-pipeline). Sau đó mới đối chiếu tương thích và chạy kiểm thử tích hợp thật; nhánh hoàn tất không tự thay thế kiểm tra checkpoint/tokenizer hoặc bằng chứng chọn mô hình. Các T19–T22 chưa được nghiệm thu toàn diện chỉ vì phần mock đạt.
+
+Ngày 02/12/2026, theo yêu cầu người dùng, mã pipeline tại `865bf30` được merge vào `master` với trạng thái đang làm. Điều kiện bàn giao bundle đủ tiêu chuẩn vẫn áp dụng. Web hiện phục vụ bằng engine mock. Xem [báo cáo tích hợp](.agents/reports/translation-pipeline.md#tích-hợp-vào-master--02122026).
 
 ## Thời gian thực hiện
 

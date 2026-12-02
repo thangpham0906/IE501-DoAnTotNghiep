@@ -38,7 +38,19 @@ Hệ đào tạo: Đào tạo từ xa — Trường Đại học Công nghệ Th
 python3 -m unittest discover -s src/tests/data_pipeline -t . -p 'test_*.py'
 ```
 
-Đã chạy lại luồng VOV4 106 bài → 97 ứng viên tài liệu → 174 câu đơn ngữ và đối chiếu khớp byte. Các bước xử lý, lệnh chạy lại và điều kiện đưa dữ liệu vào `processed/` nằm trong [hướng dẫn dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md). Chưa có dữ liệu được duyệt để huấn luyện và chưa có checkpoint mô hình thật. Backend và giao diện demo mức mock đã review đạt với bằng chứng kiểm thử và ảnh bàn giao. Chưa tích hợp mô hình ML thật (T11/T12/T16/T17).
+Đã chạy lại luồng VOV4 106 bài → 97 ứng viên tài liệu → 174 câu đơn ngữ và đối chiếu khớp byte. Các bước xử lý, lệnh chạy lại và điều kiện đưa dữ liệu vào `processed/` nằm trong [hướng dẫn dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md).
+
+### Pipeline mô hình, tăng cường và đánh giá
+
+Mã huấn luyện, suy luận, dịch ngược và đánh giá đã được đưa vào `master`. Các bài kiểm thử mô hình dùng fixture và chạy trên CPU. Cài nhóm phụ thuộc riêng cho pipeline rồi chạy từ thư mục gốc:
+
+```bash
+python -m pip install -r requirements-models.txt
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  python -m unittest discover -s src/tests -t . -p 'test_*.py'
+```
+
+Pipeline còn lỗi phân loại kết quả kiểm thử, bảo vệ dữ liệu thô và kiểm tra điều kiện duyệt/rò rỉ. Trạng thái tích hợp và các giới hạn đã ghi tại [báo cáo pipeline](.agents/reports/translation-pipeline.md). Việc huấn luyện và đánh giá thực nghiệm còn chờ corpus đủ điều kiện. Thông tin môi trường đã đo nằm tại [hồ sơ phần cứng](docs/HARDWARE_PROFILE.md).
 
 ### Web Demo (Mock MVP — Tích hợp Backend & Giao diện Người dùng)
 
@@ -46,7 +58,7 @@ python3 -m unittest discover -s src/tests/data_pipeline -t . -p 'test_*.py'
 
 **Trạng thái review ngày 06/11/2026: Đạt phạm vi demo mock.** Codex đã đối chiếu mã, log kiểm thử và mở kiểm tra ảnh mobile/giọng nói; các phát hiện C01–C24 đã được xử lý. Kết quả chi tiết, bằng chứng 97 unit, 14 HTTP, 151 backend, 23 pipeline, 20 hồi quy PNG và 9 hành trình browser nằm trong [báo cáo nhóm](.agents/reports/web-demo.md). Chưa kiểm chứng cài mới trong môi trường sạch hoặc nghiệm thu tích hợp mô hình thật.
 
-**Adapter/checkpoint làm sau khi nhánh `feat/translation-pipeline` hoàn tất**, theo [quyết định điều phối](PROJECT_CONTEXT.md#thứ-tự-tích-hợp-mô-hình-vào-web--06112026). Hiện dùng cấu hình mock để chạy demo.
+Web demo hiện dùng engine mock. Tích hợp adapter và checkpoint thật còn chờ bộ artifact đủ điều kiện theo [quyết định điều phối](PROJECT_CONTEXT.md#thứ-tự-tích-hợp-mô-hình-vào-web--06112026).
 
 > **Lưu ý nghiên cứu:** Ứng dụng hiện chạy hoàn toàn ở chế độ mô phỏng (Mock MVP), phục vụ kiểm chứng luồng tương tác, độ an toàn giao tiếp và trải nghiệm người dùng; **chưa tích hợp checkpoint mô hình ML thật** (không yêu cầu GPU, PyTorch, Transformers hay Whisper); **chưa xác minh micro vật lý hoặc nhận dạng ASR thật trên tiếng Việt** (nhận dạng giọng nói tiếng Tày nằm ngoài khả năng và phạm vi đề tài, hệ thống không hỗ trợ).
 

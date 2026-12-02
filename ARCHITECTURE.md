@@ -2,7 +2,7 @@
 
 ## Trạng thái thiết kế
 
-Đã có phần lưu trữ, kiểm kê, trích xuất và công cụ làm sạch/chia dữ liệu trong `src/data_pipeline/`. Kiến trúc mô hình, tăng cường dữ liệu và ứng dụng bên dưới vẫn là **thiết kế dự kiến**. Pipeline huấn luyện và ứng dụng chưa triển khai.
+Đã có công cụ dữ liệu, mã huấn luyện, suy luận, tăng cường và đánh giá. Ứng dụng web phục vụ luồng dịch văn bản và giọng nói ở chế độ mock. Thực nghiệm trên corpus đủ điều kiện và tích hợp mô hình thật vẫn đang chờ các đầu vào và kiểm định trong [TASKS.md](TASKS.md).
 
 Phạm vi và lựa chọn công nghệ còn mở nằm tại [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Các điều kiện nghiệm thu nằm tại [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md).
 
@@ -155,11 +155,11 @@ flowchart LR
 
 React, FastAPI, PyTorch và Whisper là các công nghệ được nêu trong đề cương; phiên bản và cấu hình triển khai chưa chốt. Phương án web ngày 02/11/2026 đề xuất HTML/CSS/Vanilla JavaScript cùng FastAPI; lý do và trạng thái đề xuất nằm tại [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Backend gọi thành phần suy luận dùng chung với đánh giá, không huấn luyện mô hình trong yêu cầu dịch.
 
-### Giao tiếp web đề xuất — 02/11/2026
+### Giao tiếp HTTP của web demo
 
-Hợp đồng dưới đây phục vụ phối hợp T06/T11/T19 và cần được hai nhóm xác nhận trước khi tích hợp thật. Chi tiết schema, lỗi, cấu hình và kiểm thử nằm trong [SPECS_WEB_DEMO.md](docs/SPECS_WEB_DEMO.md); chưa có endpoint hoặc adapter đã chạy để nghiệm thu.
+Các endpoint dưới đây đã kiểm thử với engine mock. Chi tiết schema, lỗi, cấu hình và điều kiện tích hợp engine thật nằm trong [SPECS_WEB_DEMO.md](docs/SPECS_WEB_DEMO.md).
 
-| Giao tiếp | Hợp đồng đề xuất |
+| Giao tiếp | Hợp đồng |
 | --- | --- |
 | `POST /api/translate` | Nhận `text`, `direction`, `model_id` tùy chọn; trả bản dịch, chiều, mã ngôn ngữ, metadata artifact, nhãn mock và thời gian chờ/chạy |
 | `POST /api/asr/transcribe` | Nhận một WAV PCM 16 kHz/mono/16-bit và `language=vi`; trả transcript, metadata ASR, nhãn mock và giới hạn PoC; không tự gọi dịch |
@@ -171,6 +171,14 @@ Chiều `vi-tay` ánh xạ `vi` → `tyz`, `tay-vi` ánh xạ ngược lại ở
 Bundle thật cần manifest có phiên bản schema, định danh model/tokenizer, checksum, cấu hình ngôn ngữ/giải mã và ánh xạ theo chiều. Thiếu hoặc sai trường bắt buộc thì engine không ready; không lấy tên thư mục hoặc điểm mặc định để thay metadata. Bằng chứng chọn checkpoint bằng validation là điều kiện bàn giao T22. Thời điểm triển khai adapter/checkpoint tuân theo [quyết định điều phối ngày 06/11/2026](PROJECT_CONTEXT.md#thứ-tự-tích-hợp-mô-hình-vào-web--06112026): làm sau khi nhánh `feat/translation-pipeline` hoàn tất.
 
 Chỉ bật chiều dịch/ngôn ngữ âm thanh đã kiểm chứng. Backend cần xử lý đầu vào rỗng, chiều không hỗ trợ, quá giới hạn, mô hình chưa sẵn sàng và lỗi suy luận; giới hạn cụ thể dựa trên thử nghiệm tài nguyên.
+
+### Giao diện suy luận của pipeline
+
+`TranslationInferenceAdapter` (alias `InferenceAdapter` trong `src/models/inference_adapter.py`) được dùng trong pipeline. Adapter cung cấp `translate(text, direction) -> TranslationResult` và `translate_batch(texts, direction) -> list[TranslationResult]`. `Direction.normalize` nhận `vi-tay` và `tay-vi` từ API và chuẩn hóa thành `vi-tyz` và `tyz-vi` cho pipeline.
+
+Kết quả pipeline gồm `src_text`, `tgt_text`, `direction`, `model_version`, `latency_ms`, `status` và `error_message`. Adapter cung cấp `get_metadata()` và có thể báo lỗi đầu vào rỗng, quá dài, sai chiều hoặc mô hình chưa sẵn sàng. Giới hạn hiện tại của adapter là 2.000 ký tự. Giới hạn ở HTTP do `WebSettings` quản lý.
+
+Để dùng adapter trong web, `InferenceEngine` cần ánh xạ kết quả và lỗi của pipeline sang schema HTTP và kiểm tra bundle trước khi chuyển sang `ready`. Factory của web hiện đánh dấu cấu hình `pipeline` chưa sẵn sàng. Luồng đang phục vụ chạy với `MockTranslationEngine`.
 
 ### Phân tách frontend để triển khai song song — 03/11/2026
 
