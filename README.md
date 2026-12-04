@@ -63,10 +63,10 @@ Pipeline còn lỗi phân loại kết quả kiểm thử, bảo vệ dữ liệ
 ```bash
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
 python -m pip install -r requirements-web-ml.txt
-export TRANSLATION_ENGINE_TYPE=pipeline MODEL_BUNDLE_PATH=models/vitay-e0 MODEL_DEVICE=cpu
-export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
-python -m uvicorn src.web_app.main:app --host 127.0.0.1 --port 8000
+make start-web
 ```
+
+Sau khi cài xong, chạy `make start-web` (hoặc `make start web`) rồi mở `http://127.0.0.1:8000`. Script dùng môi trường Python đang kích hoạt, hoặc tìm `.venv-asr` rồi `.venv` trong repo. Để chọn cổng khác, chạy `./bin/start-web.sh --port 8080`. Nhấn Ctrl+C để dừng.
 
 Trong lúc tải và nạp model, `/api/health` trả `translation.state=loading`. Khi trạng thái chuyển sang `ready`, web đã kiểm tra tệp theo [manifest E0](configs/vitay_e0.json) và có thể nhận yêu cầu dịch. Nếu tải lỗi, xem log máy chủ và khởi động lại để thử tiếp. Mô hình E0 tháng 8 có thể trả câu lặp hoặc chỉ có dấu câu. Whisper cho đầu vào giọng nói có cấu hình riêng.
 
