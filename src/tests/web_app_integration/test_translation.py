@@ -14,7 +14,8 @@ def test_local_translation_bundle():
     if settings.TRANSLATION_ENGINE_TYPE != "pipeline":
         pytest.skip("Chưa chọn engine dịch pipeline.")
     with TestClient(create_app(settings)) as client:
-        deadline = time.monotonic() + 60
+        # Lần khởi động đầu có thể cần tải toàn bộ bản phát hành E0.
+        deadline = time.monotonic() + 600
         while True:
             health = client.get("/api/health").json()["translation"]
             if health["state"] != "loading" or time.monotonic() >= deadline:

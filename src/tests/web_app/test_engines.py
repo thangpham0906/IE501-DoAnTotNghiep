@@ -1,6 +1,9 @@
 """Unit tests cho các engine dịch, ASR và factory."""
 
+import hashlib
+import subprocess
 import time
+from unittest.mock import patch
 import pytest
 
 from src.web_app.core.config import WebSettings
@@ -20,6 +23,7 @@ from src.web_app.services.translation.factory import (
     create_translation_engine,
 )
 from src.web_app.services.translation.mock import MockTranslationEngine
+from src.web_app.services.translation.vitay import ViTayTranslationEngine
 
 
 class TestTranslationEngines:
@@ -109,6 +113,36 @@ class TestTranslationEngines:
             engine.load(tmp_path)
         assert not engine.is_ready()
         assert engine.get_bundle_info() is None
+
+    def test_vitay_downloads_partial_bundle_then_reuses_it(self, tmp_path) -> None:
+        engine = ViTayTranslationEngine("cpu")
+        files = {"config.json": b"config", "spm.model": b"tokenizer", "best_model.bin": b"weights"}
+        engine.manifest["sha256"] = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
+        (tmp_path / "config.json").write_bytes(files["config.json"])
+
+        def fake_download(args, *, check):
+            assert check
+            assert args == ["hf", "download", engine.manifest["model_id"], "--revision",
+                            engine.manifest["revision"], "--local-dir", str(tmp_path)]
+            for name, data in files.items():
+                (tmp_path / name).write_bytes(data)
+
+        with patch("src.web_app.services.translation.vitay.subprocess.run", side_effect=fake_download) as hf:
+            engine._ensure_bundle(tmp_path)
+            engine._ensure_bundle(tmp_path)
+        hf.assert_called_once()
+
+    @pytest.mark.parametrize(("error", "message"), [
+        (FileNotFoundError(), "Thiếu lệnh hf"),
+        (subprocess.CalledProcessError(1, ["hf"]), "hf download thất bại"),
+        (None, "chưa đủ tệp"),
+    ])
+    def test_vitay_download_failure(self, tmp_path, error, message) -> None:
+        engine = ViTayTranslationEngine("cpu")
+        with patch("src.web_app.services.translation.vitay.subprocess.run", side_effect=error):
+            with pytest.raises(ModelNotReadyError, match=message):
+                engine.load(tmp_path)
+        assert not engine.is_ready()
 
     def test_create_translation_engine_factory(self) -> None:
         settings_mock = WebSettings(TRANSLATION_ENGINE_TYPE="mock")

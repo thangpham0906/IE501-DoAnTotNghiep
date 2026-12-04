@@ -2,7 +2,9 @@
 
 import hashlib
 import json
+import logging
 from pathlib import Path
+import subprocess
 
 from src.web_app.core.config import REPO_ROOT
 from src.web_app.core.exceptions import (
@@ -19,14 +21,42 @@ class ViTayTranslationEngine:
         self.tokenizer = None
         self.manifest = json.loads((REPO_ROOT / "configs/vitay_e0.json").read_text(encoding="utf-8"))
 
+    def _missing_files(self, root: Path) -> list[str]:
+        missing = []
+        for name, expected in self.manifest["sha256"].items():
+            path = root / name
+            if not path.exists():
+                missing.append(name)
+                continue
+            with path.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+                    raise ModelNotReadyError(f"Checksum ViTày E0 sai ở {name}.")
+        return missing
+
+    def _ensure_bundle(self, root: Path) -> None:
+        missing = self._missing_files(root)
+        if not missing:
+            return
+        logging.getLogger(__name__).info("Thiếu %s. Đang tải ViTày E0 vào %s.", ", ".join(missing), root)
+        try:
+            subprocess.run(
+                ["hf", "download", self.manifest["model_id"], "--revision", self.manifest["revision"],
+                 "--local-dir", str(root)],
+                check=True,
+            )
+        except FileNotFoundError as exc:
+            raise ModelNotReadyError("Thiếu lệnh hf. Hãy kích hoạt môi trường đã cài requirements-web-ml.txt.") from exc
+        except subprocess.CalledProcessError as exc:
+            raise ModelNotReadyError(f"hf download thất bại (mã {exc.returncode}). Xem log máy chủ.") from exc
+        missing = self._missing_files(root)
+        if missing:
+            raise ModelNotReadyError(f"Tải ViTày E0 chưa đủ tệp: {', '.join(missing)}.")
+
     def load(self, bundle_path: str | Path | None = None) -> None:
         if not bundle_path:
             raise ModelNotReadyError("Thiếu đường dẫn bộ tệp ViTày E0.")
         root = Path(bundle_path)
-        for name, expected in self.manifest["sha256"].items():
-            with (root / name).open("rb") as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
-                    raise ModelNotReadyError(f"Checksum ViTày E0 sai ở {name}.")
+        self._ensure_bundle(root)
         import sentencepiece
         import torch
         from src.models.vitay_e0 import ModelConfig, Seq2SeqTransformer

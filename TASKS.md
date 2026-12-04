@@ -97,7 +97,7 @@ T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của
 
 | Mã | Công việc / đầu ra cần có | Liên quan | Phụ thuộc | Trạng thái |
 | --- | --- | --- | --- | --- |
-| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Đã tích hợp checkpoint E0 lịch sử; còn chờ mô hình IE501 từ T11/T12 |
+| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Đã tích hợp checkpoint E0 lịch sử và tự tải khi thiếu tệp suy luận. Mô hình IE501 còn chờ T11/T12 |
 | T20 | Giao diện dịch văn bản và kiểm tra tích hợp với backend | F08, Q06 | T19 | Bị chặn ở nghiệm thu với T19; giao diện và HTTP mock đã đạt |
 | T21 | Tích hợp âm thanh → transcript → bản dịch; ghi phạm vi và mẫu demo | F09, Q06 | T05, T19, T20 | Bị chặn ở nghiệm thu toàn luồng; đã thử WAV → sửa transcript Whisper → dịch mock trên trình duyệt, còn thiếu dịch thật và kiểm tra micro |
 | T22 | Chọn checkpoint theo validation, hoàn thiện demo và hướng dẫn vận hành/tái hiện | F08, F09, F10, Q05 | T16, T17, T20, T21 | Bị chặn ở bundle dịch được chọn bằng validation; đã kiểm tra cài sạch CPU và ASR offline |

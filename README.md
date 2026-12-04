@@ -58,21 +58,17 @@ Pipeline còn lỗi phân loại kết quả kiểm thử, bảo vệ dữ liệ
 
 **Trạng thái review ngày 06/11/2026: Đạt phạm vi demo mock.** Codex đã đối chiếu mã, log kiểm thử và mở kiểm tra ảnh mobile/giọng nói; các phát hiện C01–C24 đã được xử lý. Kết quả chi tiết, bằng chứng 97 unit, 14 HTTP, 151 backend, 23 pipeline, 20 hồi quy PNG và 9 hành trình browser nằm trong [báo cáo nhóm](.agents/reports/web-demo.md).
 
-**Chạy checkpoint E0 của nhóm.** Tại gốc repo, kích hoạt môi trường Python 3.12 (trên máy demo dùng `source .venv-asr/bin/activate`). Lệnh `hf download` tải toàn bộ bản phát hành E0 (khoảng 1,44 GB) vào `models/vitay-e0/`, gồm cả checkpoint của 10 epoch. Khi dịch trên CPU, web dùng `best_model.bin` cùng `config.json` và `spm.model` trong thư mục này.
+**Chạy checkpoint E0 của nhóm.** Tại gốc repo, kích hoạt môi trường Python 3.12 (trên máy demo dùng `source .venv-asr/bin/activate`). Khi khởi động ở chế độ `pipeline`, nếu thiếu `best_model.bin`, `config.json` hoặc `spm.model` trong `MODEL_BUNDLE_PATH`, web tự gọi `hf download` để lấy toàn bộ bản phát hành E0 (khoảng 1,44 GB, gồm checkpoint của 10 epoch). Khi đã có đủ ba tệp và chúng khớp SHA-256, web nạp model từ máy và có thể chạy offline.
 
 ```bash
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
 python -m pip install -r requirements-web-ml.txt
-python -m pip install huggingface_hub==1.28.0
-hf download victorpham0906/ViTay-translation \
-  --revision ec2a2940086eb9e4a0cc57fcc0ca5fe6b1e8e5eb \
-  --local-dir models/vitay-e0
 export TRANSLATION_ENGINE_TYPE=pipeline MODEL_BUNDLE_PATH=models/vitay-e0 MODEL_DEVICE=cpu
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 python -m uvicorn src.web_app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Các lần chạy sau dùng lại tệp cục bộ. Khi khởi động, web đối chiếu [SHA-256 bản phát hành](configs/vitay_e0.json). Mở `/api/health` để xem `active_model_id` và `is_mock`. Mô hình E0 tháng 8 có thể trả câu lặp hoặc chỉ có dấu câu. Whisper cho đầu vào giọng nói có cấu hình riêng. Chế độ mock dùng cho kiểm thử giao diện được mô tả bên dưới.
+Trong lúc tải và nạp model, `/api/health` trả `translation.state=loading`. Khi trạng thái chuyển sang `ready`, web đã kiểm tra tệp theo [manifest E0](configs/vitay_e0.json) và có thể nhận yêu cầu dịch. Nếu tải lỗi, xem log máy chủ và khởi động lại để thử tiếp. Mô hình E0 tháng 8 có thể trả câu lặp hoặc chỉ có dấu câu. Whisper cho đầu vào giọng nói có cấu hình riêng.
 
 #### 1. Yêu cầu môi trường
 - Python >= 3.11 (đã kiểm chứng trên Python 3.12.3)
