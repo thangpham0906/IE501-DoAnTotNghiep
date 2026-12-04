@@ -18,8 +18,14 @@ Hệ đào tạo: Đào tạo từ xa — Trường Đại học Công nghệ Th
 
 ## Tài liệu dự án
 
+Trọng tâm báo cáo là bộ dữ liệu Việt ↔ Tày và tác động của dịch ngược sau kiểm soát chất lượng. Nhóm đã chia bộ ứng viên thành train, validation và test để rà soát. Việc chọn mô hình nền và đánh giá tác động của tăng cường dữ liệu còn chờ corpus đã duyệt.
+
 | Tài liệu | Nội dung |
 | --- | --- |
+| [Đề cương đã đăng ký](docs/DeCuongDATN_25410304_25410313.pdf) | Tên đề tài, mục tiêu, nội dung đề xuất và kế hoạch với trường |
+| [Danh mục dữ liệu](data/README.md) | Nguồn, bản gộp và ba tập ứng viên Việt–Tày kèm kết quả kiểm tra trùng |
+| [Web demo dịch Việt ↔ Tày](#web-demo-dịch-việt--tày) | Cách chạy và so sánh hai checkpoint ViTày trên cùng câu |
+| [Báo cáo tiến độ](docs/bao-cao-tien-do/) | Slide và bảng mẫu dành cho giảng viên, lưu theo ngày báo cáo |
 | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Bối cảnh, phạm vi và các quyết định cần thống nhất |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Thành phần hệ thống, luồng dữ liệu và cấu trúc mã nguồn dự kiến |
 | [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) | Yêu cầu chức năng, chất lượng và tiêu chí nghiệm thu |

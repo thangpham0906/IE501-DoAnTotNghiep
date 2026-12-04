@@ -1,5 +1,15 @@
 # Báo cáo nhóm translation-pipeline
 
+## T08/T09 · Rà bảy nguồn ban đầu
+
+Codex rà dữ liệu trên master từ `d48313b`, dùng registry và bản chia HF v1 trong workspace. Đã đối chiếu 421 dòng với ba JSONL, kiểm tra các lần lặp nội bộ và giữ vị trí nguồn theo dòng. Có 30 trong 409 cặp riêng biệt đã xuất hiện trong HF. Hồ sơ duyệt và xác minh điều kiện sử dụng vẫn mở cho bảy nguồn. [Bảng rà từng dòng](../../data/manifests/review-legacy-421-v1/records.csv) · [Lệnh và quy tắc rà](../../docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md#rà-421-bản-ghi-song-ngữ-với-ba-tập-hf-v1)
+
+T09/T10 bổ sung nguồn độc lập TNU-JST-837 vào HF v1. Hai mục từ ở trang 198 và hai dòng validation liên quan cùng nằm trong train v2. [Manifest lần gộp và kết quả kiểm tra](../../data/interim/vitay-candidates-v2/manifest.json).
+
+## T10 · Chia tập ứng viên ngày 04/12/2026
+
+Codex thực hiện trên `master` từ `d48313b`. Đầu vào là snapshot JSONL 27.496 cặp của T07/T09. Ba tập xuất tại [data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1](../../data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/). Lệnh tái hiện và quy tắc so khớp ghi trong [quy trình dữ liệu](../../docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md#chia-27496-cặp-ứng-viên-ngày-04122026). Checksum và kết quả kiểm tra từng phía nằm trong [manifest](../../data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/manifest.json). T08 và xác minh tài liệu gốc còn mở.
+
 ## T07–T09 · Nhập và lọc trùng hai nguồn Hugging Face ngày 03/12/2026
 
 Codex thực hiện trên `master` từ `914e727`. Đầu vào gồm toàn bộ 5 Parquet ở hai revision cố định của HeyDunaX và Thanhdat3010. Bảng CSV trong `interim/` giữ 27.496 cặp ứng viên. Đã đối chiếu khóa văn bản và vị trí cho đủ 42.108 lượt xuất hiện, kiểm tra tính duy nhất của từng cặp đầu ra và chạy nhập lần hai cho cùng checksum. Bộ kiểm thử dữ liệu stdlib đạt 32/32. T08 còn chờ kiểm duyệt hai phía và xác minh quyền sử dụng của Thanhdat3010. [Quy trình và lệnh tái hiện](../../docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md#nhập-toàn-bộ-thanhdat3010-và-heydunax-ngày-03122026) · [Manifest](../../data/manifests/hf-tay-vi-6797450-45da252-v1.json)

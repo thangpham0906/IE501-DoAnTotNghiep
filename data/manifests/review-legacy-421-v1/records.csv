@@ -1,0 +1,422 @@
+﻿source,record_number,source_doc_id,tay_text,vi_text,status,first_legacy_occurrence,repeat_in_legacy,exact_pair_in_hf,either_side_in_hf,near_side_in_hf,identical_sides,literal_list_match,meaning_corroborated,exact_hf_records,hf_splits_matching_either_side,hf_splits_near_either_side,meaning_reference,source_url,origin,permission,language_review,translation_review
+glosbe,1,glosbe_dict_001,cháo,chào,pending_evidence,glosbe:1,False,False,True,False,False,True,False,,test train,,,,unverified,not_confirmed,pending,pending
+glosbe,2,glosbe_dict_002,kin,ăn,pending_evidence,glosbe:2,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,3,glosbe_dict_003,pay,đi,pending_evidence,glosbe:3,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,4,glosbe_dict_004,rườn,nhà,pending_evidence,glosbe:4,False,True,True,False,False,True,False,validation:1972,validation,,,,unverified,not_confirmed,pending,pending
+glosbe,5,glosbe_dict_005,nặm,nước,pending_evidence,glosbe:5,False,True,True,False,False,True,True,train:12182,train,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,6,glosbe_dict_006,cần,người,pending_evidence,glosbe:6,False,True,True,False,False,True,False,train:3643,train,,,,unverified,not_confirmed,pending,pending
+glosbe,7,glosbe_dict_007,lục,con,pending_evidence,glosbe:7,False,True,True,False,False,True,False,train:8715,train,,,,unverified,not_confirmed,pending,pending
+glosbe,8,glosbe_dict_008,vai,trâu,pending_evidence,glosbe:8,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,9,glosbe_dict_009,ngừu,bò,pending_evidence,glosbe:9,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,10,glosbe_dict_010,khẩu,lúa / cơm / gạo,pending_evidence,glosbe:10,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,11,glosbe_dict_011,nà,ruộng,pending_evidence,glosbe:11,False,True,True,False,False,True,False,train:11523,train,,,,unverified,not_confirmed,pending,pending
+glosbe,12,glosbe_dict_012,bản,làng,pending_evidence,glosbe:12,False,True,True,False,False,True,False,test:91,test,,,,unverified,not_confirmed,pending,pending
+glosbe,13,glosbe_dict_013,tẩư,đường / đi,pending_evidence,glosbe:13,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,14,glosbe_dict_014,chảm,hỏi,pending_evidence,glosbe:14,False,False,True,False,False,True,False,,test validation,,,,unverified,not_confirmed,pending,pending
+glosbe,15,glosbe_dict_015,hết,làm,pending_evidence,glosbe:15,False,True,True,False,False,True,False,train:5931,train,,,,unverified,not_confirmed,pending,pending
+glosbe,16,glosbe_dict_016,pụ,ông,pending_evidence,glosbe:16,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,17,glosbe_dict_017,nhạ,bà,pending_evidence,glosbe:17,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,18,glosbe_dict_018,pỉ,anh / chị,pending_evidence,glosbe:18,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,19,glosbe_dict_019,noọng,em,pending_evidence,glosbe:19,False,True,True,False,False,True,False,train:11343,train,,,,unverified,not_confirmed,pending,pending
+glosbe,20,glosbe_dict_020,fả,trời,pending_evidence,glosbe:20,False,False,True,False,False,True,False,,validation,,,,unverified,not_confirmed,pending,pending
+glosbe,21,glosbe_dict_021,đin,đất,pending_evidence,glosbe:21,False,True,True,False,False,True,True,validation:2639,validation,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,22,glosbe_dict_022,phja,núi,pending_evidence,glosbe:22,False,False,True,False,False,True,True,,validation,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,23,glosbe_dict_023,mốc,mưa,pending_evidence,glosbe:23,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,24,glosbe_dict_024,lủm,gió,pending_evidence,glosbe:24,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+glosbe,25,glosbe_dict_025,bjooc,hoa,pending_evidence,glosbe:25,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,26,glosbe_dict_026,nhả,cỏ,pending_evidence,glosbe:26,False,True,True,False,False,True,False,train:11119,train,,,,unverified,not_confirmed,pending,pending
+glosbe,27,glosbe_dict_027,mu,lợn,pending_evidence,glosbe:27,False,True,True,False,False,True,False,test:1090,test,,,,unverified,not_confirmed,pending,pending
+glosbe,28,glosbe_dict_028,gà,gà,pending_evidence,glosbe:28,False,False,True,False,True,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,29,glosbe_dict_029,nựa,thịt,pending_evidence,glosbe:29,False,True,True,False,False,True,False,train:12436,train,,,,unverified,not_confirmed,pending,pending
+glosbe,30,glosbe_dict_030,mác,quả,pending_evidence,glosbe:30,False,True,True,False,False,True,False,validation:1201,validation,,,,unverified,not_confirmed,pending,pending
+glosbe,31,glosbe_dict_031,slao,ngày,pending_evidence,glosbe:31,False,False,True,False,False,True,False,,train validation,,,,unverified,not_confirmed,pending,pending
+glosbe,32,glosbe_dict_032,cằm,đêm,pending_evidence,glosbe:32,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,33,glosbe_dict_033,sáng,sáng,pending_evidence,glosbe:33,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,34,glosbe_dict_034,slống,muốn,pending_evidence,glosbe:34,False,False,True,False,False,True,False,,test train,,,,unverified,not_confirmed,pending,pending
+glosbe,35,glosbe_dict_035,hăn,thấy,pending_evidence,glosbe:35,False,True,True,False,False,True,False,train:5698,train,,,,unverified,not_confirmed,pending,pending
+glosbe,36,glosbe_dict_036,ngần,tốt / ngon / đẹp,pending_evidence,glosbe:36,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,37,glosbe_dict_037,thẩu,giá / già,pending_evidence,glosbe:37,False,False,True,False,False,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,38,glosbe_dict_038,noọng,nhỏ / trẻ,pending_evidence,glosbe:38,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,39,glosbe_dict_039,slủng,cao,pending_evidence,glosbe:39,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,40,glosbe_dict_040,tạ,thấp,pending_evidence,glosbe:40,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,41,glosbe_dict_041,dầư,dài,pending_evidence,glosbe:41,False,False,True,False,False,True,False,,test train,,,,unverified,not_confirmed,pending,pending
+glosbe,42,glosbe_dict_042,sẻn,ngắn,pending_evidence,glosbe:42,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,43,glosbe_dict_043,khoai,nhanh,pending_evidence,glosbe:43,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,44,glosbe_dict_044,chá,chậm,pending_evidence,glosbe:44,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,45,glosbe_dict_045,đeng,đỏ,pending_evidence,glosbe:45,False,True,True,False,False,True,False,train:21010,train,,,,unverified,not_confirmed,pending,pending
+glosbe,46,glosbe_dict_046,khao,trắng,pending_evidence,glosbe:46,False,True,True,False,False,True,False,train:6376,train,,,,unverified,not_confirmed,pending,pending
+glosbe,47,glosbe_dict_047,đăm,đen,pending_evidence,glosbe:47,False,True,True,False,False,True,False,train:21431,train,,,,unverified,not_confirmed,pending,pending
+glosbe,48,glosbe_dict_048,lương,vàng,pending_evidence,glosbe:48,False,True,True,False,False,True,False,train:8294,train,,,,unverified,not_confirmed,pending,pending
+glosbe,49,glosbe_dict_049,fấu,xanh,pending_evidence,glosbe:49,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,50,glosbe_dict_050,nưng,một,pending_evidence,glosbe:50,False,False,True,False,False,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,51,glosbe_dict_051,slỏng,hai,pending_evidence,glosbe:51,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,52,glosbe_dict_052,slam,ba,pending_evidence,glosbe:52,False,True,True,False,False,True,False,train:15756,train,,,,unverified,not_confirmed,pending,pending
+glosbe,53,glosbe_dict_053,slí,bốn,pending_evidence,glosbe:53,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,54,glosbe_dict_054,hả,năm,pending_evidence,glosbe:54,False,True,True,False,False,True,False,train:5786,train,,,,unverified,not_confirmed,pending,pending
+glosbe,55,glosbe_dict_055,hốc,sáu,pending_evidence,glosbe:55,False,True,True,False,False,True,False,train:6155,train,,,,unverified,not_confirmed,pending,pending
+glosbe,56,glosbe_dict_056,chất,bảy,pending_evidence,glosbe:56,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,57,glosbe_dict_057,pét,tám,pending_evidence,glosbe:57,False,True,True,False,False,True,False,test:1819,test,,,,unverified,not_confirmed,pending,pending
+glosbe,58,glosbe_dict_058,cẩu,chín,pending_evidence,glosbe:58,False,True,True,False,False,True,False,train:3912,train,,,,unverified,not_confirmed,pending,pending
+glosbe,59,glosbe_dict_059,slíp,mười,pending_evidence,glosbe:59,False,True,True,False,False,True,False,train:16272,train,,,,unverified,not_confirmed,pending,pending
+glosbe,60,glosbe_dict_060,pác,trăm,pending_evidence,glosbe:60,False,True,True,False,False,True,False,train:13933,train,,,,unverified,not_confirmed,pending,pending
+glosbe,61,glosbe_dict_061,hiến,ngàn,pending_evidence,glosbe:61,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,62,glosbe_dict_062,mạn,vạn,pending_evidence,glosbe:62,False,False,True,False,False,True,False,,train validation,,,,unverified,not_confirmed,pending,pending
+glosbe,63,glosbe_dict_063,bố,bố,pending_evidence,glosbe:63,False,False,True,False,True,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,64,glosbe_dict_064,mẻ,mẹ,pending_evidence,glosbe:64,False,False,True,False,False,True,True,,train,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,65,glosbe_dict_065,êm,mẹ,pending_evidence,glosbe:65,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,66,glosbe_dict_066,cơ,bố,pending_evidence,glosbe:66,False,False,True,False,False,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,67,glosbe_dict_067,ỉ,em trai / chị,pending_evidence,glosbe:67,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,68,glosbe_dict_068,đong,trai,pending_evidence,glosbe:68,False,False,True,False,False,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,69,glosbe_dict_069,slao,gái,pending_evidence,glosbe:69,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,70,glosbe_dict_070,kẻ,ông cụ,pending_evidence,glosbe:70,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,71,glosbe_dict_071,ké,bà cụ,pending_evidence,glosbe:71,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,72,glosbe_dict_072,chải,trai,pending_evidence,glosbe:72,False,False,True,False,False,True,False,,test train,,,,unverified,not_confirmed,pending,pending
+glosbe,73,glosbe_dict_073,mò,thầy tào / bệnh,pending_evidence,glosbe:73,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,74,glosbe_dict_074,mất,mắt,pending_evidence,glosbe:74,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,75,glosbe_dict_075,hủ,tai,pending_evidence,glosbe:75,False,False,True,False,False,True,False,,train validation,,,,unverified,not_confirmed,pending,pending
+glosbe,76,glosbe_dict_076,pác,miệng,pending_evidence,glosbe:76,False,False,True,False,False,False,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,77,glosbe_dict_077,khỉn,răng,pending_evidence,glosbe:77,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,78,glosbe_dict_078,tay,tay,pending_evidence,glosbe:78,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,79,glosbe_dict_079,khao,chân,pending_evidence,glosbe:79,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,80,glosbe_dict_080,hủ,đầu,pending_evidence,glosbe:80,False,False,True,False,False,False,False,,train validation,,,,unverified,not_confirmed,pending,pending
+glosbe,81,glosbe_dict_081,nhăm,tóc,pending_evidence,glosbe:81,False,False,True,False,False,True,False,,test train,,,,unverified,not_confirmed,pending,pending
+glosbe,82,glosbe_dict_082,tối,bụng,pending_evidence,glosbe:82,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,83,glosbe_dict_083,slam,tim / lòng,pending_evidence,glosbe:83,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,84,glosbe_dict_084,mẻ,mẹ,pending_evidence,glosbe:64,True,False,True,False,False,True,True,,train,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,85,glosbe_dict_085,pỏ,cha,pending_evidence,glosbe:85,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+glosbe,86,glosbe_dict_086,nộc,chim,pending_evidence,glosbe:86,False,True,True,False,False,True,True,train:12396,train,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,87,glosbe_dict_087,pla,cá,pending_evidence,glosbe:87,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,88,glosbe_dict_088,mạ,ngựa,pending_evidence,glosbe:88,False,True,True,False,False,True,True,train:9829,train,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,89,glosbe_dict_089,chó,chó,pending_evidence,glosbe:89,False,False,True,False,True,True,False,,train validation,,,,unverified,not_confirmed,pending,pending
+glosbe,90,glosbe_dict_090,mèo,mèo,pending_evidence,glosbe:90,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,91,glosbe_dict_091,dịt,vịt,pending_evidence,glosbe:91,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,92,glosbe_dict_092,hản,ngỗng,pending_evidence,glosbe:92,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,93,glosbe_dict_093,nố,chuột,pending_evidence,glosbe:93,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,94,glosbe_dict_094,thỏ,thỏ,pending_evidence,glosbe:94,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,95,glosbe_dict_095,xỉn,hổ,pending_evidence,glosbe:95,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+glosbe,96,glosbe_dict_096,mung,vượn,pending_evidence,glosbe:96,False,False,True,False,False,True,False,,test train,,,,unverified,not_confirmed,pending,pending
+glosbe,97,glosbe_dict_097,ngu,rắn,pending_evidence,glosbe:97,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+glosbe,98,glosbe_dict_098,kè,ếch,pending_evidence,glosbe:98,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,99,glosbe_dict_099,khéc,khách,pending_evidence,glosbe:99,False,True,True,False,False,True,False,train:6662,train,,,,unverified,not_confirmed,pending,pending
+glosbe,100,glosbe_dict_100,bản,bản,pending_evidence,glosbe:100,False,False,True,False,True,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,101,glosbe_dict_101,mường,mường,pending_evidence,glosbe:101,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,102,glosbe_dict_102,chợ,chợ,pending_evidence,glosbe:102,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,103,glosbe_dict_103,nà,ruộng,pending_evidence,glosbe:11,True,True,True,False,False,True,False,train:11523,train,,,,unverified,not_confirmed,pending,pending
+glosbe,104,glosbe_dict_104,phạc,vườn,pending_evidence,glosbe:104,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,105,glosbe_dict_105,phja,núi,pending_evidence,glosbe:22,True,False,True,False,False,True,True,,validation,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,106,glosbe_dict_106,tố,suối,pending_evidence,glosbe:106,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,107,glosbe_dict_107,khỏi,sông / biển,pending_evidence,glosbe:107,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,108,glosbe_dict_108,cống,cầu,pending_evidence,glosbe:108,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,109,glosbe_dict_109,đường,đường,pending_evidence,glosbe:109,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,110,glosbe_dict_110,rườn,nhà,pending_evidence,glosbe:4,True,True,True,False,False,True,False,validation:1972,validation,,,,unverified,not_confirmed,pending,pending
+glosbe,111,glosbe_dict_111,thung,cánh đồng,pending_evidence,glosbe:111,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,112,glosbe_dict_112,cơ,cây,pending_evidence,glosbe:112,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,113,glosbe_dict_113,mác,quả,pending_evidence,glosbe:30,True,True,True,False,False,True,False,validation:1201,validation,,,,unverified,not_confirmed,pending,pending
+glosbe,114,glosbe_dict_114,bjooc,hoa,pending_evidence,glosbe:25,True,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,115,glosbe_dict_115,nhả,cỏ,pending_evidence,glosbe:26,True,True,True,False,False,True,False,train:11119,train,,,,unverified,not_confirmed,pending,pending
+glosbe,116,glosbe_dict_116,mốc,mưa,pending_evidence,glosbe:23,True,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,117,glosbe_dict_117,nắng,nắng,pending_evidence,glosbe:117,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,118,glosbe_dict_118,lủm,gió,pending_evidence,glosbe:24,True,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+glosbe,119,glosbe_dict_119,hăn,mây,pending_evidence,glosbe:119,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,120,glosbe_dict_120,sương,sương,pending_evidence,glosbe:120,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,121,glosbe_dict_121,fả,trời,pending_evidence,glosbe:20,True,False,True,False,False,True,False,,validation,,,,unverified,not_confirmed,pending,pending
+glosbe,122,glosbe_dict_122,đin,đất,pending_evidence,glosbe:21,True,True,True,False,False,True,True,validation:2639,validation,,https://jst.tnu.edu.vn/jst/article/download/837/pdf,,unverified,not_confirmed,pending,pending
+glosbe,123,glosbe_dict_123,trăng,trăng,pending_evidence,glosbe:123,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,124,glosbe_dict_124,sao,sao,pending_evidence,glosbe:124,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,125,glosbe_dict_125,cằm,đêm,pending_evidence,glosbe:32,True,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,126,glosbe_dict_126,vằn,ngày,pending_evidence,glosbe:126,False,True,True,False,False,True,False,validation:2531,validation,,,,unverified,not_confirmed,pending,pending
+glosbe,127,glosbe_dict_127,mùa,mùa,pending_evidence,glosbe:127,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,128,glosbe_dict_128,xuân,xuân,pending_evidence,glosbe:128,False,True,True,False,True,True,False,train:20330,train,,,,unverified,not_confirmed,pending,pending
+glosbe,129,glosbe_dict_129,hạ,hạ,pending_evidence,glosbe:129,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,130,glosbe_dict_130,thu,thu,pending_evidence,glosbe:130,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,131,glosbe_dict_131,đông,đông,pending_evidence,glosbe:131,False,False,True,False,True,True,False,,train validation,,,,unverified,not_confirmed,pending,pending
+glosbe,132,glosbe_dict_132,nhiệt,nóng,pending_evidence,glosbe:132,False,False,True,False,False,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,133,glosbe_dict_133,cát,lạnh,pending_evidence,glosbe:133,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,134,glosbe_dict_134,ấm,ấm,pending_evidence,glosbe:134,False,False,True,False,True,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,135,glosbe_dict_135,mát,mát,pending_evidence,glosbe:135,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,136,glosbe_dict_136,tốt,tốt,pending_evidence,glosbe:136,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,137,glosbe_dict_137,xấu,xấu,pending_evidence,glosbe:137,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,138,glosbe_dict_138,vui,vui,pending_evidence,glosbe:138,False,False,True,False,True,True,False,,test,,,,unverified,not_confirmed,pending,pending
+glosbe,139,glosbe_dict_139,buồn,buồn,pending_evidence,glosbe:139,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,140,glosbe_dict_140,khỏe,khỏe,pending_evidence,glosbe:140,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,141,glosbe_dict_141,phẩy,ốm,pending_evidence,glosbe:141,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,142,glosbe_dict_142,giàu,giàu,pending_evidence,glosbe:142,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,143,glosbe_dict_143,nghèo,nghèo,pending_evidence,glosbe:143,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,144,glosbe_dict_144,lớn,lớn,pending_evidence,glosbe:144,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,145,glosbe_dict_145,noọng,nhỏ,pending_evidence,glosbe:145,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,146,glosbe_dict_146,nặng,nặng,pending_evidence,glosbe:146,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,147,glosbe_dict_147,nhẻ,nhẹ,pending_evidence,glosbe:147,False,False,True,False,False,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,148,glosbe_dict_148,đầy,đầy,pending_evidence,glosbe:148,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,149,glosbe_dict_149,vắng,vắng,pending_evidence,glosbe:149,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+glosbe,150,glosbe_dict_150,sạch,sạch,pending_evidence,glosbe:150,False,False,True,False,True,True,False,,train,,,,unverified,not_confirmed,pending,pending
+scripture,1,scripture_doc_001,"Tẩư slương, Thẻn hết fả hết đin.","Ban đầu, Chúa tạo ra trời và đất.",pending_evidence,scripture:1,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,2,scripture_doc_002,"Đin cáp bấu mì hình, cáp bấu mì bóng.","Đất chưa có hình dạng, chưa có bóng dáng.",pending_evidence,scripture:2,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,3,scripture_doc_003,Thẻn tặt: Kha mì fả sáng!,Chúa phán: Hãy có ánh sáng!,pending_evidence,scripture:3,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,4,scripture_doc_004,Cáp mì fả sáng lẹo.,Vậy là có ánh sáng.,pending_evidence,scripture:4,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,5,scripture_doc_005,Thẻn hăn fả sáng ngần năng.,Chúa thấy ánh sáng tốt đẹp.,pending_evidence,scripture:5,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,6,scripture_doc_006,Thẻn phân fả sáng cáp bóng mừt.,Chúa phân chia ánh sáng và bóng tối.,pending_evidence,scripture:6,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,7,scripture_doc_007,"Thẻn tặt fả sáng slí vằn, bóng mừt slí cằm.","Chúa gọi ánh sáng là ngày, bóng tối là đêm.",pending_evidence,scripture:7,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,8,scripture_doc_008,"Mì cằm mì vằn, nẩy slí vằn tẩư slương.","Có đêm có ngày, đó là ngày thứ nhất.",pending_evidence,scripture:8,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,9,scripture_doc_009,Thẻn tặt: Kha mì khửn khang klang nặm.,Chúa phán: Hãy có bầu trời giữa nước.,pending_evidence,scripture:9,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,10,scripture_doc_010,Thẻn hết khửn khang phân nặm.,Chúa tạo bầu trời để phân chia nước.,pending_evidence,scripture:10,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,11,scripture_doc_011,Nặm tẩư tâng khửn khang cáp nặm tẩư tâng đin.,Nước ở trên bầu trời và nước ở dưới đất.,pending_evidence,scripture:11,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,12,scripture_doc_012,Thẻn tặt khửn khang slí fả.,Chúa gọi bầu trời là trời.,pending_evidence,scripture:12,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,13,scripture_doc_013,"Mì cằm mì vằn, nẩy slí vằn tẩư slỏng.","Có đêm có ngày, đó là ngày thứ hai.",pending_evidence,scripture:13,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,14,scripture_doc_014,"Thẻn tặt: Nặm tẩư tâng fả kha rủm khửn, kha mì đin khẻng.","Chúa phán: Nước dưới trời hãy gom lại, hãy có đất khô.",pending_evidence,scripture:14,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,15,scripture_doc_015,"Thẻn tặt đin khẻng slí đin, nặm rủm slí khỏi.","Chúa gọi đất khô là đất, nước gom là biển.",pending_evidence,scripture:15,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,16,scripture_doc_016,Thẻn hăn ngần năng.,Chúa thấy tốt đẹp.,pending_evidence,scripture:16,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,17,scripture_doc_017,Thẻn tặt: Đin kha pjóoc nhả tooc.,Chúa phán: Đất hãy mọc cây cỏ.,pending_evidence,scripture:17,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,18,scripture_doc_018,"Đin pjóoc nhả cáp mác, pủ cáp mjạc.","Đất mọc cây ra quả, hạt ra mầm.",pending_evidence,scripture:18,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,19,scripture_doc_019,"Mì cằm mì vằn, nẩy slí vằn tẩư slam.","Có đêm có ngày, đó là ngày thứ ba.",pending_evidence,scripture:19,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,20,scripture_doc_020,Thẻn tặt: Kha mì đèn sáng tẩư khửn fả.,Chúa phán: Hãy có nguồn sáng trên bầu trời.,pending_evidence,scripture:20,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,21,scripture_doc_021,Thẻn hết slỏng đèn sáng slủng năng.,Chúa tạo hai đèn sáng lớn.,pending_evidence,scripture:21,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,22,scripture_doc_022,"Đèn sáng slủng khoang vằn, đèn sáng noọng khoang cằm.","Đèn lớn cai quản ngày, đèn nhỏ cai quản đêm.",pending_evidence,scripture:22,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,23,scripture_doc_023,"Hết lẹo, Thẻn tặt đèn sáng tẩư khửn fả.","Xong, Chúa đặt đèn sáng trên bầu trời.",pending_evidence,scripture:23,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,24,scripture_doc_024,"Mì cằm mì vằn, nẩy slí vằn slí.","Có đêm có ngày, đó là ngày thứ tư.",pending_evidence,scripture:24,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,25,scripture_doc_025,Thẻn tặt: Nặm kha pjóoc sắc cần mjằn.,Chúa phán: Nước hãy sinh vật sống.,pending_evidence,scripture:25,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,26,scripture_doc_026,Thẻn hết cá tâng khỏi lớn cáp nộc bính tâng fả.,Chúa tạo cá trong biển lớn và chim bay trên trời.,pending_evidence,scripture:26,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,27,scripture_doc_027,"Thẻn hăn cáp ngần năng, Thẻn chúc lẹo.","Chúa thấy tốt đẹp, Chúa ban phước.",pending_evidence,scripture:27,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,28,scripture_doc_028,"Mì cằm mì vằn, nẩy slí vằn hả.","Có đêm có ngày, đó là ngày thứ năm.",pending_evidence,scripture:28,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,29,scripture_doc_029,Thẻn tặt: Đin kha pjóoc sắc cần mjằn tẩư tẩư.,Chúa phán: Đất hãy sinh muôn loài sống.,pending_evidence,scripture:29,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,30,scripture_doc_030,Thẻn hết sắc cần tẩư tẩư tẩư loại.,Chúa tạo muôn loài theo từng loại.,pending_evidence,scripture:30,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,31,scripture_doc_031,Thẻn tặt: Kha hết cần theo hình khỏi.,Chúa phán: Hãy tạo người theo hình ta.,pending_evidence,scripture:31,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,32,scripture_doc_032,Thẻn hết cần slỏng cần: bó cáp ỉ.,Chúa tạo hai người: đàn ông và đàn bà.,pending_evidence,scripture:32,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,33,scripture_doc_033,"Thẻn chúc cáp tặt: Pjóoc lục đông, cháp đin.","Chúa ban phước và phán: Sinh sản, đầy dẫy đất.",pending_evidence,scripture:33,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,34,scripture_doc_034,"Mì cằm mì vằn, nẩy slí vằn hốc.","Có đêm có ngày, đó là ngày thứ sáu.",pending_evidence,scripture:34,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,35,scripture_doc_035,"Hết fả đin hết lẹo, Thẻn nghỉ vằn chất.","Dựng trời đất xong, Chúa nghỉ ngày thứ bảy.",pending_evidence,scripture:35,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,36,scripture_doc_036,Thẻn chúc vằn chất cáp hết mì thánh.,Chúa ban phước ngày bảy và làm cho thánh.,pending_evidence,scripture:36,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,37,scripture_doc_037,Cần khỏe cần kin ngần.,Người khỏe người ăn tốt.,pending_evidence,scripture:37,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,38,scripture_doc_038,Hết ngần hết kin.,Làm tốt thì ăn tốt.,pending_evidence,scripture:38,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,39,scripture_doc_039,Thương lục kha dạy lục.,Thương con hãy dạy con.,pending_evidence,scripture:39,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,40,scripture_doc_040,Nhớ mẻ nhớ pỏ mì bjooc lặp.,Nhớ mẹ nhớ cha lòng như hoa héo.,pending_evidence,scripture:40,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,41,scripture_doc_041,"Bấu hết ác, hết ngần slương.","Không làm ác, làm việc tốt đẹp.",pending_evidence,scripture:41,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,42,scripture_doc_042,Kha tin tưởng Thẻn bằng tâng slam.,Hãy tin tưởng Chúa bằng cả tấm lòng.,pending_evidence,scripture:42,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,43,scripture_doc_043,Lời Thẻn là đèn sáng soi đường.,Lời Chúa là đèn sáng soi đường.,pending_evidence,scripture:43,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,44,scripture_doc_044,Thẻn là đấng chăn giữ khỏi bấu thiếu lăng.,Chúa là đấng chăn giữ tôi không thiếu gì.,pending_evidence,scripture:44,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,45,scripture_doc_045,Thẻn dẫn khỏi pay tẩư đồng cỏ xanh.,Chúa dẫn tôi đi đến đồng cỏ xanh.,pending_evidence,scripture:45,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,46,scripture_doc_046,Thẻn bổ sức pên hồn khỏi.,Chúa bổ sức cho tâm hồn tôi.,pending_evidence,scripture:46,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,47,scripture_doc_047,Khỏi pay qua thung lũng bóng mừt bấu sợ lăng.,Tôi đi qua thung lũng bóng tối không sợ gì.,pending_evidence,scripture:47,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,48,scripture_doc_048,"Vì Thẻn ở cùng khỏi, gậy cáp gậy đỡ khỏi.","Vì Chúa ở cùng tôi, gậy và gậy đỡ an ủi tôi.",pending_evidence,scripture:48,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,49,scripture_doc_049,Thẻn dọn bàn pên khỏi trước mặt kẻ thù.,Chúa dọn bàn cho tôi trước mặt kẻ thù.,pending_evidence,scripture:49,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,50,scripture_doc_050,Sự thiện cáp lòng thương sẽ theo khỏi mọi vằn.,Sự thiện và lòng thương sẽ theo tôi mọi ngày.,pending_evidence,scripture:50,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,51,scripture_doc_051,Khỏi sẽ ở trong rườn Thẻn cho đến đời đời.,Tôi sẽ ở trong nhà Chúa cho đến đời đời.,pending_evidence,scripture:51,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,52,scripture_doc_052,Hãy tạ ơn Thẻn vì Thẻn nhân từ.,Hãy tạ ơn Chúa vì Chúa nhân từ.,pending_evidence,scripture:52,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,53,scripture_doc_053,Kha sống hòa thuận cáp pỉ noọng.,Hãy sống hòa thuận với anh em.,pending_evidence,scripture:53,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,54,scripture_doc_054,Người khôn ngoan nghe lời khuyên bảo.,Người khôn ngoan nghe lời khuyên bảo.,pending_evidence,scripture:54,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,55,scripture_doc_055,Kẻ ngu dại khinh dại sự khôn ngoan.,Kẻ ngu dại khinh dại sự khôn ngoan.,pending_evidence,scripture:55,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,56,scripture_doc_056,Kha giữ miệng lưỡi khỏi điều ác.,Hãy giữ miệng lưỡi khỏi điều ác.,pending_evidence,scripture:56,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,57,scripture_doc_057,Tua phẩy ngọt ngào như mật mác.,Lời nói ngọt ngào như mật quả.,pending_evidence,scripture:57,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,58,scripture_doc_058,Ai làm điều lành sẽ gặp điều lành.,Ai làm điều lành sẽ gặp điều lành.,pending_evidence,scripture:58,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,59,scripture_doc_059,Sự kiêu ngạo đi trước sự sụp đổ.,Sự kiêu ngạo đi trước sự sụp đổ.,pending_evidence,scripture:59,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,60,scripture_doc_060,Lòng trung thực mang lại bình an.,Lòng trung thực mang lại bình an.,pending_evidence,scripture:60,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,61,scripture_doc_061,Hãy tôn trọng cha mẹ để sống lâu.,Hãy tôn trọng cha mẹ để sống lâu.,pending_evidence,scripture:61,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,62,scripture_doc_062,Của cải gian dối chẳng mang lại lợi ích.,Của cải gian dối chẳng mang lại lợi ích.,pending_evidence,scripture:62,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,63,scripture_doc_063,Người rộng rãi sẽ được no nê.,Người rộng rãi sẽ được no nê.,pending_evidence,scripture:63,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,64,scripture_doc_064,Lời cầu nguyện của người nhân đức có hiệu nghiệm.,Lời cầu nguyện của người nhân đức có hiệu nghiệm.,pending_evidence,scripture:64,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,65,scripture_doc_065,Hãy tha thứ để được tha thứ.,Hãy tha thứ để được tha thứ.,pending_evidence,scripture:65,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,66,scripture_doc_066,Tình yêu thương che đậy mọi lỗi lầm.,Tình yêu thương che đậy mọi lỗi lầm.,pending_evidence,scripture:66,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,67,scripture_doc_067,Ánh sáng chiếu soi trong bóng tối.,Ánh sáng chiếu soi trong bóng tối.,pending_evidence,scripture:67,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,68,scripture_doc_068,Thẻn làm mọi việc đều có mùa có thời.,Chúa làm mọi việc đều có mùa có thời.,pending_evidence,scripture:68,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,69,scripture_doc_069,Có thời kỳ gieo trồng có thời kỳ gặt hái.,Có thời kỳ gieo trồng có thời kỳ gặt hái.,pending_evidence,scripture:69,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,70,scripture_doc_070,Có thời kỳ khóc lóc có thời kỳ cười vui.,Có thời kỳ khóc lóc có thời kỳ cười vui.,pending_evidence,scripture:70,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,71,scripture_doc_071,Hãy sống công chính và làm điều đúng.,Hãy sống công chính và làm điều đúng.,pending_evidence,scripture:71,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,72,scripture_doc_072,Đừng sợ hãi vì Thẻn ở cùng.,Đừng sợ hãi vì Chúa ở cùng.,pending_evidence,scripture:72,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,73,scripture_doc_073,Thẻn là nơi trú ẩn cáp sức mạnh.,Chúa là nơi trú ẩn và sức mạnh.,pending_evidence,scripture:73,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,74,scripture_doc_074,Hãy ca ngợi Thẻn bằng đàn tính hát then.,Hãy ca ngợi Chúa bằng đàn tính hát then.,pending_evidence,scripture:74,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,75,scripture_doc_075,Phước cho người biết thương kẻ nghèo.,Phước cho người biết thương kẻ nghèo.,pending_evidence,scripture:75,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,76,scripture_doc_076,Lòng khiêm nhường đi trước danh vọng.,Lòng khiêm nhường đi trước danh vọng.,pending_evidence,scripture:76,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,77,scripture_doc_077,Hãy giữ gìn sự hòa thuận trong gia đình.,Hãy giữ gìn sự hòa thuận trong gia đình.,pending_evidence,scripture:77,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,78,scripture_doc_078,Tình thương Thẻn bền vững vĩnh cửu.,Tình thương Chúa bền vững vĩnh cửu.,pending_evidence,scripture:78,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,79,scripture_doc_079,Hãy dâng lời tạ ơn mỗi buổi sáng.,Hãy dâng lời tạ ơn mỗi buổi sáng.,pending_evidence,scripture:79,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+scripture,80,scripture_doc_080,Thẻn gìn giữ người đi cáp người về.,Chúa gìn giữ người đi và người về.,pending_evidence,scripture:80,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,1,sgk_tay_l1_001,"Bản khỏi mì phja, mì nặm, mì nà.","Làng tôi có núi, có nước, có ruộng.",pending_evidence,textbook:1,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,2,sgk_tay_l1_002,Mẻ dạy lục viết chữ Tày.,Mẹ dạy con viết chữ Tày.,pending_evidence,textbook:2,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,3,sgk_tay_l1_003,Lục pay trường học chữ cáp toán.,Con đi trường học chữ và toán.,pending_evidence,textbook:3,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,4,sgk_tay_l1_004,"Pỏ cày nà, mẻ cấy khẩu.","Bố cày ruộng, mẹ cấy lúa.",pending_evidence,textbook:4,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,5,sgk_tay_l1_005,Thầy cô giáo thương lục học sinh.,Thầy cô giáo thương các em học sinh.,pending_evidence,textbook:5,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,6,sgk_tay_l1_006,Pụ khỏi thẩu lẹo dạy lục nhiều thứ.,Ông tôi già rồi dạy cháu nhiều thứ.,pending_evidence,textbook:6,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,7,sgk_tay_l1_007,Ỉ đông khỏi chăm học chăm làm.,Em trai tôi chăm học chăm làm.,pending_evidence,textbook:7,False,False,False,True,False,True,False,,,train,,,unverified,not_confirmed,pending,pending
+textbook,8,sgk_tay_l1_008,Noọng slao múa hát Then ngần năng.,Em gái múa hát Then rất đẹp.,pending_evidence,textbook:8,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,9,sgk_tay_l1_009,Cả nhà chúc Tết pụ nhạ khỏe mạnh.,Cả nhà chúc Tết ông bà khỏe mạnh.,pending_evidence,textbook:9,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,10,sgk_tay_l1_010,"Suối nặm trong veo, cá bơi nhiều.","Suối nước trong veo, cá bơi nhiều.",pending_evidence,textbook:10,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,11,sgk_tay_l2_001,Trường học bản khỏi rộng cáp sạch.,Trường học bản tôi rộng và sạch.,pending_evidence,textbook:11,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,12,sgk_tay_l2_002,Học sinh thi đua học tốt làm tốt.,Học sinh thi đua học tốt làm tốt.,pending_evidence,textbook:12,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,13,sgk_tay_l2_003,Mỗi vằn đi học chăm chỉ nghe lời.,Mỗi ngày đi học chăm chỉ nghe lời.,pending_evidence,textbook:13,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,14,sgk_tay_l2_004,"Phòng học mì sách, mì bảng, mì ghế.","Phòng học có sách, có bảng, có ghế.",pending_evidence,textbook:14,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,15,sgk_tay_l2_005,Khỏi thích đọc sách thư viện trường.,Tôi thích đọc sách thư viện trường.,pending_evidence,textbook:15,False,False,False,True,False,True,False,,,train,,,unverified,not_confirmed,pending,pending
+textbook,16,sgk_tay_l3_001,Bà con trong bản yêu thương giúp đỡ nhau.,Bà con trong bản yêu thương giúp đỡ nhau.,pending_evidence,textbook:16,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,17,sgk_tay_l3_002,Nhóm bạn học chung tiến bộ nhanh.,Nhóm bạn học chung tiến bộ nhanh.,pending_evidence,textbook:17,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,18,sgk_tay_l3_003,Giúp đỡ pỏ mẻ làm việc rườn.,Giúp đỡ cha mẹ làm việc nhà.,pending_evidence,textbook:18,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,19,sgk_tay_l4_001,"Mùa xuân đến, bjooc fấu nở khắp phja.","Mùa xuân đến, hoa xanh nở khắp núi.",pending_evidence,textbook:19,False,False,False,False,False,True,False,,,,,,unverified,not_confirmed,pending,pending
+textbook,20,sgk_tay_l4_002,Lễ hội Lồng Tồng vui vẻ náo nhiệt.,Lễ hội xuống đồng vui vẻ náo nhiệt.,pending_evidence,textbook:20,False,False,False,True,False,True,False,,,test,,,unverified,not_confirmed,pending,pending
+textbook,21,sgk_tay_l5_001,Giữ gìn bản sắc văn hóa dân tộc Tày.,Giữ gìn bản sắc văn hóa dân tộc Tày.,pending_evidence,textbook:21,False,False,False,True,True,True,False,,,train,,,unverified,not_confirmed,pending,pending
+textbook,22,sgk_tay_l5_002,Tự hào quê hương Cao Bằng Lạng Sơn.,Tự hào quê hương Cao Bằng Lạng Sơn.,pending_evidence,textbook:22,False,False,False,False,True,True,False,,,,,,unverified,not_confirmed,pending,pending
+jw,1,jw_social_001,"Pỉ noọng slương mến, khẩu kin páo vằn nẩy pỏn khươi.","Hỡi anh em yêu dấu, lương thực hàng ngày hôm nay ban cho.",pending_evidence,jw:1,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,2,jw_social_002,Kin khẩu cháo bấu mì lăng hại pạ.,Ăn uống không có điều gì gây hại cả.,pending_evidence,jw:2,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,3,jw_social_003,Rườn cần tin Thẻn mjằn bình an.,Nhà người tin Chúa được bình an.,pending_evidence,jw:3,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,4,jw_social_004,"Hết pên slương cần, tể chứ bấu oóc ác.","Làm điều tốt cho người, chớ làm điều ác.",pending_evidence,jw:4,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,5,jw_social_005,Slam tin tưởng pỏ mẻ bấu phai tẩu.,Lòng tin tưởng cha mẹ không phai nhạt.,pending_evidence,jw:5,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,6,jw_social_006,Đường tẩư pay fả sáng sướng lăng.,Đường đi hướng về ánh sáng hạnh phúc biết bao.,pending_evidence,jw:6,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,7,jw_social_007,Pụ nhạ thẩu lẹo tể cẩn thận nà.,Ông bà già rồi hãy cẩn thận nhé.,pending_evidence,jw:7,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,8,jw_social_008,Lục noọng slông học kin học phẩy.,Con nhỏ muốn học ăn học nói.,pending_evidence,jw:8,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,9,jw_social_009,"Kin khẩu năng bấu chại, ngần năng.","Ăn cơm rất ngon, không chê được.",pending_evidence,jw:9,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,10,jw_social_010,Pỏ mẻ khuyên lục pay rườn slớm.,Cha mẹ khuyên con về nhà sớm.,pending_evidence,jw:10,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,11,jw_social_011,Mỗi vằn hết ngần tể giúp đỡ cần.,Mỗi ngày làm việc tốt hãy giúp đỡ mọi người.,pending_evidence,jw:11,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,12,jw_social_012,Tua phẩy thật thà mì lòng tin.,Lời nói thật thà có lòng tin.,pending_evidence,jw:12,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,13,jw_social_013,Thẻn ban phước pên cả rườn.,Chúa ban phước cho cả gia đình.,pending_evidence,jw:13,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,14,jw_social_014,Kha yêu thương pỉ noọng trong bản.,Hãy yêu thương anh em trong bản.,pending_evidence,jw:14,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,15,jw_social_015,Kha kiên nhẫn hết việc rườn.,Hãy kiên nhẫn làm việc nhà.,pending_evidence,jw:15,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,16,jw_social_016,Lục noọng nghe lời pỏ mẻ khuyên.,Con nhỏ nghe lời cha mẹ khuyên.,pending_evidence,jw:16,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,17,jw_social_017,Hết cần tốt bấu gian dối cần.,Làm người tốt không gian dối ai.,pending_evidence,jw:17,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,18,jw_social_018,Kha học lời dạy tẩư sách thánh.,Hãy học lời dạy trong sách thánh.,pending_evidence,jw:18,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,19,jw_social_019,Cằm sáng soi đường pay.,Đêm sáng soi đường đi.,pending_evidence,jw:19,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,20,jw_social_020,Slam khỏi mừng vui khi hăn pỉ.,Lòng tôi mừng vui khi gặp anh.,pending_evidence,jw:20,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,21,jw_social_021,Pỏ mẻ nuôi lục bằng tình thương.,Cha mẹ nuôi con bằng tình thương.,pending_evidence,jw:21,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,22,jw_social_022,Giúp đỡ cần thẩu cáp cần yếu.,Giúp đỡ người già và người yếu.,pending_evidence,jw:22,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,23,jw_social_023,Hết nà chăm chỉ mì khẩu kin.,Làm ruộng chăm chỉ có lúa ăn.,pending_evidence,jw:23,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,24,jw_social_024,Kha giữ hòa thuận tâng bản tâng làng.,Hãy giữ hòa thuận khắp bản khắp làng.,pending_evidence,jw:24,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,25,jw_social_025,Bấu tức giận khi cần phẩy sai.,Không tức giận khi người khác nói sai.,pending_evidence,jw:25,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,26,jw_social_026,Kha thứ lỗi pên cần hết sai.,Hãy tha lỗi cho người làm sai.,pending_evidence,jw:26,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,27,jw_social_027,Rườn bình an mẻ mừng vui.,Gia đình bình an mẹ mừng vui.,pending_evidence,jw:27,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,28,jw_social_028,Tua phẩy dịu dàng ngần năng.,Lời nói dịu dàng rất tốt đẹp.,pending_evidence,jw:28,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,29,jw_social_029,Học điều tốt làm điều hay.,Học điều tốt làm điều hay.,pending_evidence,jw:29,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,30,jw_social_030,Pỉ noọng đoàn kết hết bản mạnh.,Anh em đoàn kết làm bản mạnh.,pending_evidence,jw:30,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,31,jw_social_031,Kha giữ slam trong sạch.,Hãy giữ lòng trong sạch.,pending_evidence,jw:31,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,32,jw_social_032,Mỗi vằn cầu nguyện Thẻn ban ơn.,Mỗi ngày cầu nguyện Chúa ban ơn.,pending_evidence,jw:32,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,33,jw_social_033,Tránh xa điều xấu tẩư đời.,Tránh xa điều xấu trong đời.,pending_evidence,jw:33,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,34,jw_social_034,Yêu thương kẻ thù cáp người ghét.,Yêu thương kẻ thù và người ghét.,pending_evidence,jw:34,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,35,jw_social_035,Slam nhẫn nại chịu khó.,Lòng nhẫn nại chịu khó.,pending_evidence,jw:35,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,36,jw_social_036,Chăm sóc pỏ mẻ khi thẩu.,Chăm sóc cha mẹ khi già.,pending_evidence,jw:36,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,37,jw_social_037,Bấu tham ngần tiền người khác.,Không tham của cải tiền bạc người khác.,pending_evidence,jw:37,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,38,jw_social_038,Sống khiêm tốn cáp hiền lành.,Sống khiêm tốn và hiền lành.,pending_evidence,jw:38,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,39,jw_social_039,Chia sẻ khẩu kin pên cần nghèo.,Chia sẻ thức ăn cho người nghèo.,pending_evidence,jw:39,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,40,jw_social_040,Thẻn theo dõi mọi việc hết.,Chúa theo dõi mọi việc làm.,pending_evidence,jw:40,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,41,jw_social_041,Kha sống đúng theo lời dạy.,Hãy sống đúng theo lời dạy.,pending_evidence,jw:41,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,42,jw_social_042,Tua phẩy chân thành mang lại niềm tin.,Lời nói chân thành mang lại niềm tin.,pending_evidence,jw:42,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,43,jw_social_043,Học sinh chăm học pỏ mẻ vui.,Học sinh chăm học cha mẹ vui.,pending_evidence,jw:43,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,44,jw_social_044,Giữ vệ sinh rườn bản sạch sẽ.,Giữ vệ sinh nhà bản sạch sẽ.,pending_evidence,jw:44,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,45,jw_social_045,Trồng cây phủ xanh núi rừng.,Trồng cây phủ xanh núi rừng.,pending_evidence,jw:45,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,46,jw_social_046,Bảo vệ môi trường đin nặm.,Bảo vệ môi trường đất nước.,pending_evidence,jw:46,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,47,jw_social_047,Không làm ô nhiễm con suối.,Không làm ô nhiễm con suối.,pending_evidence,jw:47,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,48,jw_social_048,Kha bảo vệ sức khỏe cả nhà.,Hãy bảo vệ sức khỏe cả nhà.,pending_evidence,jw:48,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,49,jw_social_049,Kin chín uống sôi phòng bệnh.,Ăn chín uống sôi phòng bệnh.,pending_evidence,jw:49,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+jw,50,jw_social_050,Trụ vững trong thử thách cuộc sống.,Trụ vững trong thử thách cuộc sống.,pending_evidence,jw:50,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,1,baocaobang_news_001,Bảo tồn văn hóa dân tộc Tày Nùng là việc năng.,Bảo tồn văn hóa dân tộc Tày Nùng là việc rất quan trọng.,pending_evidence,local_news:1,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,2,baocaobang_news_002,Người Tày cáp người Nùng mì nhiều phong tục ngần.,Người Tày và người Nùng có nhiều phong tục đẹp.,pending_evidence,local_news:2,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,3,baocaobang_news_003,Trồng khẩu cáp ngô mang lại thu nhập pên bà con.,Trồng lúa và ngô mang lại thu nhập cho bà con.,pending_evidence,local_news:3,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,4,baocaobang_news_004,Mùa vụ năm nẩy khẩu ngô ngần năng.,Mùa vụ năm nay lúa ngô đều đạt năng suất cao.,pending_evidence,local_news:4,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,5,baolangson_news_005,Lễ hội Lồng Tồng tổ chức vào mùa xuân hàng năm.,Lễ hội xuống đồng được tổ chức vào mùa xuân hàng năm.,pending_evidence,local_news:5,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,6,baolangson_news_006,"Bà con cầu mốc ngần, lủm tốt, mùa màng bội thu.","Bà con cầu mưa thuận gió hòa, mùa màng bội thu.",pending_evidence,local_news:6,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,7,baolangson_news_007,Slên Then là di sản văn hóa phi vật thể.,Hát then là di sản văn hóa phi vật thể.,pending_evidence,local_news:7,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,8,baolangson_news_008,Đàn tính xướng vang tẩư dịp lễ Tết.,Đàn tính xướng vang trong các dịp lễ Tết.,pending_evidence,local_news:8,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,9,baocaobang_news_009,Phát triển du lịch sinh thái phja nặm Cao Bằng.,Phát triển du lịch sinh thái núi nước Cao Bằng.,pending_evidence,local_news:9,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,10,baocaobang_news_010,"Khắc phục mốc lụt, giúp đỡ bà con ổn định cuộc sống.","Khắc phục mưa lũ, giúp đỡ bà con ổn định cuộc sống.",pending_evidence,local_news:10,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,11,baolangson_news_011,Xây dựng đường giao thông nông thôn bản mới.,Xây dựng đường giao thông nông thôn bản mới.,pending_evidence,local_news:11,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,12,baolangson_news_012,Trường học bản mì máy tính học tập.,Trường học ở bản có máy tính cho học tập.,pending_evidence,local_news:12,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,13,baocaobang_news_013,Trạm y tế khám bệnh miễn phí pên nhân dân.,Trạm y tế khám bệnh miễn phí cho nhân dân.,pending_evidence,local_news:13,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,14,baocaobang_news_014,Thanh niên bản tích cực tham gia bảo vệ môi trường.,Thanh niên bản tích cực tham gia bảo vệ môi trường.,pending_evidence,local_news:14,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,15,baolangson_news_015,Hợp tác xã trồng rau sạch đạt hiệu quả cao.,Hợp tác xã trồng rau sạch đạt hiệu quả cao.,pending_evidence,local_news:15,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,16,baolangson_news_016,Mở lớp dạy chữ Tày Nùng pên thế hệ trẻ.,Mở lớp dạy chữ Tày Nùng cho thế hệ trẻ.,pending_evidence,local_news:16,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,17,baocaobang_news_017,Khai thác tiềm năng du lịch bản Pác Bó.,Khai thác tiềm năng du lịch bản Pác Bó.,pending_evidence,local_news:17,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,18,baocaobang_news_018,Đoàn thanh niên hỗ trợ người dân thu hoạch khẩu.,Đoàn thanh niên hỗ trợ người dân thu hoạch lúa.,pending_evidence,local_news:18,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,19,baolangson_news_019,Chương trình mục tiêu quốc gia giảm nghèo bền vững.,Chương trình mục tiêu quốc gia giảm nghèo bền vững.,pending_evidence,local_news:19,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,20,baolangson_news_020,Ứng dụng công nghệ thông tin trong quản lý bản.,Ứng dụng công nghệ thông tin trong quản lý bản.,pending_evidence,local_news:20,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,21,baocaobang_news_021,Đội văn nghệ bản giao lưu hát Then.,Đội văn nghệ bản giao lưu hát Then.,pending_evidence,local_news:21,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,22,baocaobang_news_022,Thơ ca Tày Nùng được sưu tầm cáp xuất bản.,Thơ ca Tày Nùng được sưu tầm và xuất bản.,pending_evidence,local_news:22,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,23,baolangson_news_023,Tập huấn kỹ thuật nuôi cá lòng hồ.,Tập huấn kỹ thuật nuôi cá lòng hồ.,pending_evidence,local_news:23,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,24,baolangson_news_024,Mùa cam chín vàng trên ruộng đồi.,Mùa cam chín vàng trên ruộng đồi.,pending_evidence,local_news:24,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,25,baocaobang_news_025,Kỷ niệm ngày hội đại đoàn kết toàn dân tộc.,Kỷ niệm ngày hội đại đoàn kết toàn dân tộc.,pending_evidence,local_news:25,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,26,baocaobang_news_026,Thác Bản Giốc đón nhiều khách du lịch.,Thác Bản Giốc đón nhiều khách du lịch.,pending_evidence,local_news:26,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,27,baolangson_news_027,Mẫu Sơn mùa đông tuyết rơi rải rác.,Mẫu Sơn mùa đông tuyết rơi rải rác.,pending_evidence,local_news:27,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,28,baolangson_news_028,Giữ gìn nghề dệt thổ cẩm truyền thống.,Giữ gìn nghề dệt thổ cẩm truyền thống.,pending_evidence,local_news:28,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,29,baocaobang_news_029,Phong trào thể dục thể thao phát triển rộng.,Phong trào thể dục thể thao phát triển rộng.,pending_evidence,local_news:29,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+local_news,30,baocaobang_news_030,Bà con đồng lòng xây dựng nông thôn mới.,Bà con đồng lòng xây dựng nông thôn mới.,pending_evidence,local_news:30,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,1,folk_song_001,Slên lượn Then tâng phja tâng bản.,Hát lượn Then khắp núi khắp bản.,pending_evidence,folk_songs:1,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,2,folk_song_002,Đàn tính xướng vang lảnh lót tẩư.,Đàn tính xướng vang lảnh lót khắp nơi.,pending_evidence,folk_songs:2,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,3,folk_song_003,Pỉ noọng thương nhau bấu phai tẩu.,Anh em thương nhau không bao giờ phai nhạt.,pending_evidence,folk_songs:3,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,4,folk_song_004,Mốc tooc mùa xuân bjooc fấu ngần.,Mưa rơi mùa xuân hoa xanh rất đẹp.,pending_evidence,folk_songs:4,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,5,folk_song_005,Tua bjooc chợ xuân tể thương noọng.,Người đi chợ xuân hãy thương em nhỏ.,pending_evidence,folk_songs:5,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,6,folk_song_006,Phong slư gửi pỉ tẩư bản xa.,Bức thư tình gửi anh ở bản xa.,pending_evidence,folk_songs:6,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,7,folk_song_007,Nặm suối lỉnh lắng bóng trăng sáng.,Nước suối chảy trong bóng trăng sáng.,pending_evidence,folk_songs:7,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,8,folk_song_008,Khẩu nà chín vàng mừng Lồng Tồng.,Lúa ruộng chín vàng mừng hội Lồng Tồng.,pending_evidence,folk_songs:8,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,9,folk_song_009,Slên ca mừng bản mừng quê hương.,Hát ca mừng bản mừng quê hương.,pending_evidence,folk_songs:9,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,10,folk_song_010,Pỏ mẻ nuôi lục lớn thành cần.,Cha mẹ nuôi con lớn thành người.,pending_evidence,folk_songs:10,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,11,folk_song_011,Lượn slương pỉ slao hát tâng bản.,Lượn tình anh chị hát vang khắp bản.,pending_evidence,folk_songs:11,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,12,folk_song_012,Nộc chim hót tâng rừng slương.,Chim hót trong rừng yêu.,pending_evidence,folk_songs:12,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,13,folk_song_013,Sao vằn cằm sáng tâng fả.,Sao đêm sáng trên trời.,pending_evidence,folk_songs:13,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,14,folk_song_014,"Đường bản xa, slam nhớ thương.","Đường bản xa, lòng nhớ thương.",pending_evidence,folk_songs:14,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,15,folk_song_015,Bjooc đào nở hồng mùa xuân.,Hoa đào nở hồng mùa xuân.,pending_evidence,folk_songs:15,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,16,folk_song_016,Cần bản vui mừng ngày lễ hội.,Người bản vui mừng ngày lễ hội.,pending_evidence,folk_songs:16,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,17,folk_song_017,Mẻ thương lục pay rườn slớm.,Mẹ thương con về nhà sớm.,pending_evidence,folk_songs:17,False,False,False,True,False,False,False,,,train,,,unverified,not_confirmed,pending,pending
+folk_songs,18,folk_song_018,Cần tẩư slương thương bản mình.,Người đi xa nhớ thương bản mình.,pending_evidence,folk_songs:18,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,19,folk_song_019,Nhạ dạy noọng hết phạc trồng rau.,Bà dạy cháu làm vườn trồng rau.,pending_evidence,folk_songs:19,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,20,folk_song_020,Then vang lên tẩư cằm trăng sáng.,Hát Then vang lên trong đêm trăng sáng.,pending_evidence,folk_songs:20,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,21,folk_song_021,Lượn cọi pỉ slao tẩư phja.,Lượn cọi trai gái trên núi.,pending_evidence,folk_songs:21,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,22,folk_song_022,Vai kéo cày tẩư nà mùa xuân.,Trâu kéo cày dưới ruộng mùa xuân.,pending_evidence,folk_songs:22,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,23,folk_song_023,Phja cao mây trắng bay qua.,Núi cao mây trắng bay qua.,pending_evidence,folk_songs:23,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,24,folk_song_024,Slam khỏi thương pỉ bấu phai.,Lòng tôi thương anh không phai.,pending_evidence,folk_songs:24,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,25,folk_song_025,"Mốc tooc rồi nắng lên, bjooc nở khắp.","Mưa rơi rồi nắng lên, hoa nở khắp.",pending_evidence,folk_songs:25,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,26,folk_song_026,"Lục noọng ngủ yên, mẻ hát then.","Con nhỏ ngủ yên, mẹ hát then.",pending_evidence,folk_songs:26,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,27,folk_song_027,Pỏ dạy lục biết thương cần.,Cha dạy con biết thương người.,pending_evidence,folk_songs:27,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,28,folk_song_028,Rừng phja mùa thu lá vàng bay.,Rừng núi mùa thu lá vàng bay.,pending_evidence,folk_songs:28,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,29,folk_song_029,Slên lượn slương gửi pỉ bản xa.,Hát lượn tình gửi anh bản xa.,pending_evidence,folk_songs:29,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+folk_songs,30,folk_song_030,"Nặm suối chảy qua bản, cá bơi tâng.","Suối chảy qua bản, cá bơi trong.",pending_evidence,folk_songs:30,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,1,dict_greeting_001,Cháo cần nẩy!,Chào người này!,pending_evidence,dictionary:1,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,2,dict_greeting_002,Slam khươi!,Xin chào!,pending_evidence,dictionary:2,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,3,dict_greeting_003,Tua tha mà khỉn náo?,Anh/chị đi đâu vậy?,pending_evidence,dictionary:3,False,False,False,True,False,False,False,,,train,,,unverified,not_confirmed,pending,pending
+dictionary,4,dict_greeting_004,Lục pay rườn!,Con về nhà đi!,pending_evidence,dictionary:4,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,5,dict_greeting_005,Khỏi bjooc lăng!,Tôi không hiểu!,pending_evidence,dictionary:5,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,6,dict_greeting_006,Khỏi ngần ngừu!,Tôi rất vui!,pending_evidence,dictionary:6,False,False,False,True,False,False,False,,,test train,,,unverified,not_confirmed,pending,pending
+dictionary,7,dict_greeting_007,Pỉ pay tẩư chả?,Anh đi đâu thế?,pending_evidence,dictionary:7,False,False,False,True,False,False,False,,,train,,,unverified,not_confirmed,pending,pending
+dictionary,8,dict_greeting_008,Khỏi pay bản.,Tôi đi về bản.,pending_evidence,dictionary:8,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,9,dict_greeting_009,Cơ ểm mì khỏe lăng?,Bố mẹ có khỏe không?,pending_evidence,dictionary:9,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,10,dict_greeting_010,Cơ ểm khỏi khỏe năng.,Bố mẹ tôi rất khỏe.,pending_evidence,dictionary:10,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,11,dict_family_001,Pỏ khỏi mjằn rườn.,Bố tôi ở nhà.,pending_evidence,dictionary:11,False,False,False,True,False,False,False,,,train,,,unverified,not_confirmed,pending,pending
+dictionary,12,dict_family_002,Mẻ khỏi páo khẩu.,Mẹ tôi nấu cơm.,pending_evidence,dictionary:12,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,13,dict_family_003,Ỉ đông năm pjăm.,Em trai tôi năm tuổi.,pending_evidence,dictionary:13,False,False,False,True,False,False,False,,,train,,,unverified,not_confirmed,pending,pending
+dictionary,14,dict_family_004,Noọng lồng mẻ năng.,Em gái giống mẹ lắm.,pending_evidence,dictionary:14,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,15,dict_family_005,Pụ khỏi thẩu lẹo.,Ông tôi già rồi.,pending_evidence,dictionary:15,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,16,dict_family_006,Nhạ khỏi hết phạc.,Bà tôi làm vườn.,pending_evidence,dictionary:16,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,17,dict_family_007,Pỉ chải pay cày nà.,Anh trai đi cày ruộng.,pending_evidence,dictionary:17,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,18,dict_family_008,Pỉ slao pay chợ bản.,Chị gái đi chợ bản.,pending_evidence,dictionary:18,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,19,dict_family_009,Lục noọng đi học.,Con nhỏ đi học.,pending_evidence,dictionary:19,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,20,dict_family_010,Cả rườn thương nhau.,Cả nhà thương nhau.,pending_evidence,dictionary:20,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,21,dict_food_001,Khỏi slống kin khẩu.,Tôi muốn ăn cơm.,pending_evidence,dictionary:21,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,22,dict_food_002,Nặm năng ngần.,Nước rất ngon.,pending_evidence,dictionary:22,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,23,dict_food_003,Cá ngần lăng?,Cá có ngon không?,pending_evidence,dictionary:23,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,24,dict_food_004,Khẩu cháo bâu năng.,Cháo không ngon.,pending_evidence,dictionary:24,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,25,dict_food_005,Nựa mu pinh ngần.,Thịt lợn nướng ngon.,pending_evidence,dictionary:25,False,False,False,True,False,False,False,,,train,,,unverified,not_confirmed,pending,pending
+dictionary,26,dict_food_006,Kin phắc đeng.,Ăn rau đỏ.,pending_evidence,dictionary:26,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,27,dict_food_007,Kin nựa mạ bấu?,Có ăn thịt ngựa không?,pending_evidence,dictionary:27,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,28,dict_food_008,Khẩu lăm thơm năng.,Cơm lam rất thơm.,pending_evidence,dictionary:28,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,29,dict_food_009,Bánh chưng ngần chải.,Bánh chưng ngon quá.,pending_evidence,dictionary:29,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,30,dict_food_010,Lao kin nặm chè.,Uống nước trà.,pending_evidence,dictionary:30,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,31,dict_market_001,Tua bjooc chợ mì?,Anh/chị có đi chợ không?,pending_evidence,dictionary:31,False,False,False,True,False,False,False,,,train,,,unverified,not_confirmed,pending,pending
+dictionary,32,dict_market_002,Khẩu nẩy tổng tháo lăng?,Gạo này giá bao nhiêu?,pending_evidence,dictionary:32,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,33,dict_market_003,Khỏi slống shự xửa.,Tôi muốn mua áo.,pending_evidence,dictionary:33,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,34,dict_market_004,Cá phin pjải hết.,Cá bán hết rồi.,pending_evidence,dictionary:34,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,35,dict_market_005,Táo nẩy đắt năng.,Cái này đắt lắm.,pending_evidence,dictionary:35,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,36,dict_market_006,Giảm ngần chút đi.,Bớt chút tiền đi.,pending_evidence,dictionary:36,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,37,dict_market_007,Mọi vằn chợ phiên.,Mỗi ngày chợ phiên.,pending_evidence,dictionary:37,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,38,dict_market_008,Shự gà hết bao nhiêu?,Mua gà hết bao nhiêu?,pending_evidence,dictionary:38,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,39,dict_market_009,Chợ bản mì nhiều thứ.,Chợ bản có nhiều thứ.,pending_evidence,dictionary:39,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,40,dict_market_010,Phin muối phin dầu.,Bán muối bán dầu.,pending_evidence,dictionary:40,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,41,dict_nature_001,Fả fấu ngần năng.,Trời xanh rất đẹp.,pending_evidence,dictionary:41,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,42,dict_nature_002,Nặm bản lỉnh lắng.,Suối làng chảy trong.,pending_evidence,dictionary:42,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,43,dict_nature_003,Phja bấu slủng.,Núi không cao.,pending_evidence,dictionary:43,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,44,dict_nature_004,Mốc tooc lăng.,Mưa rơi nhiều.,pending_evidence,dictionary:44,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,45,dict_nature_005,Lủm thổi mát năng.,Gió thổi rất mát.,pending_evidence,dictionary:45,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,46,dict_nature_006,Nắng lên phja sáng.,Nắng lên núi sáng.,pending_evidence,dictionary:46,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,47,dict_nature_007,Rừng cây xanh tốt.,Rừng cây xanh tốt.,pending_evidence,dictionary:47,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,48,dict_nature_008,Con suối chảy qua bản.,Con suối chảy qua bản.,pending_evidence,dictionary:48,False,False,False,False,True,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,49,dict_nature_009,Trăng rằm sáng vạch.,Trăng rằm sáng tỏ.,pending_evidence,dictionary:49,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,50,dict_nature_010,Mây trắng bay tâng phja.,Mây trắng bay trên núi.,pending_evidence,dictionary:50,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,51,dict_agriculture_001,Cần nà pay khai nà.,Người nông dân đi cày ruộng.,pending_evidence,dictionary:51,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,52,dict_agriculture_002,Khẩu nà khẩu năng.,Lúa đồng đã chín.,pending_evidence,dictionary:52,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,53,dict_agriculture_003,Vai pay kin nhả.,Trâu đi ăn cỏ.,pending_evidence,dictionary:53,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,54,dict_agriculture_004,Gặt khẩu mùa thu.,Gặt lúa mùa thu.,pending_evidence,dictionary:54,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,55,dict_agriculture_005,Trồng ngô tâng phja.,Trồng ngô trên núi.,pending_evidence,dictionary:55,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,56,dict_direction_001,Tẩư lẹo cương slỏng.,Đi thẳng rồi rẽ phải.,pending_evidence,dictionary:56,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,57,dict_direction_002,Rườn khỏi hết tẩư.,Nhà tôi còn xa.,pending_evidence,dictionary:57,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,58,dict_health_001,Tua bươn mò phẩy?,Anh/chị có bị bệnh không?,pending_evidence,dictionary:58,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending
+dictionary,59,dict_health_002,Khỏi phẩy slao tẩư.,Tôi bị bệnh mấy ngày rồi.,pending_evidence,dictionary:59,False,False,False,False,False,False,False,,,,,,unverified,not_confirmed,pending,pending

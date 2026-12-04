@@ -1,0 +1,47 @@
+{
+  "grouping": "Either side: NFC/casefold/whitespace/punctuation, or word containment or character trigram Dice at 0.85 (split_dataset defaults).",
+  "groups": 14191,
+  "input": {
+    "bytes": 6116065,
+    "path": "data/interim/hf-tay-vi-6797450-45da252-v1/pairs.jsonl",
+    "sha256": "1499a34fcb32b58c008b0807147648cbdcfdc46066a6cadcaff51184e663756a"
+  },
+  "input_rows": 27496,
+  "largest_group": 4526,
+  "outputs": {
+    "test": {
+      "file": "test.jsonl",
+      "rows": 2750,
+      "sha256": "206d3e7e186f91f777a7c64af004ecfbaae9c38555617843191cfdf93af15f77"
+    },
+    "train": {
+      "file": "train.jsonl",
+      "rows": 21996,
+      "sha256": "026ca4ec0cfd4de94b9cf3413221506503b58ea3c478b0b892e09987d662e02c"
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "rows": 2750,
+      "sha256": "c540ddfeebd57cc77ac2cff236a8cf32f1fc6af346f0e53fe4d4962b424d24eb"
+    }
+  },
+  "seed": 42,
+  "snapshot": "hf-tay-vi-6797450-45da252-v1",
+  "source_documents": "unavailable; source_rows identify records, not documents",
+  "status": "candidate_split",
+  "target_percent": [
+    80,
+    10,
+    10
+  ],
+  "training_approved": false,
+  "verification": {
+    "all_input_records_preserved_once": true,
+    "exact_cross_split": 0,
+    "near_cross_split_at_0.85": 0,
+    "sides_checked": [
+      "tay_text",
+      "vi_text"
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "added_pairs": 0,
+  "code": {
+    "bytes": 7286,
+    "path": "src/data_pipeline/review_legacy_pairs.py",
+    "sha256": "950bc2e885527daabb56fd8fbf69cb790e338dd3fdfaa1e2e5a906a998836572"
+  },
+  "inputs": [
+    {
+      "bytes": 18887,
+      "path": "data/manifests/source_registry.json",
+      "sha256": "f7a914c02af008a2552f785bcca016b1722b8208e9f215042022c33d86a200ec"
+    },
+    {
+      "bytes": 1347,
+      "path": "data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/manifest.json",
+      "sha256": "274d53da72935c1664e46be158e2dfa416a7334cbb4454454f13bb100ccc144c"
+    },
+    {
+      "bytes": 38015,
+      "path": "data/raw/glosbe/dictionary_pairs.jsonl",
+      "sha256": "62c2471ee591735214d865b4fc9985ebebd4f1c3b378a6ac649c0b7c288e5570"
+    },
+    {
+      "bytes": 27661,
+      "path": "data/raw/scripture/tay_scripture.jsonl",
+      "sha256": "bbc1ead4fe8e04d156a8cd2b38f12a613d908b36984111a71c973cdd6f63ceaa"
+    },
+    {
+      "bytes": 7271,
+      "path": "data/raw/textbook/sgk_tay.jsonl",
+      "sha256": "06966803888209b9f9930c8b4e017c420e21a3f3a636f8c46c01fa9f1ee2608f"
+    },
+    {
+      "bytes": 16188,
+      "path": "data/raw/jw/tay_jw.jsonl",
+      "sha256": "d1c03d6d0b254759a38ae97a4a3351c612fc739597523d88e8a85171d1f40193"
+    },
+    {
+      "bytes": 11011,
+      "path": "data/raw/local_news/articles.jsonl",
+      "sha256": "39601f28d69df3f174f1f830b872c1c3a3e9020acb16db8c58dbfcf9d18516d7"
+    },
+    {
+      "bytes": 9783,
+      "path": "data/raw/folk_songs/tay_folk_songs.jsonl",
+      "sha256": "caf9dc9cf7cbc0854bc993bfd2dd32f7acd1ed5c08f75a9a97f3812b89972765"
+    },
+    {
+      "bytes": 17505,
+      "path": "data/raw/dictionary/tay_vi_dict.jsonl",
+      "sha256": "c80b5e4b1e607eec0a8133d2b4ea38adb18803ffc48878695651b130471b8334"
+    },
+    {
+      "bytes": 4884216,
+      "path": "data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/train.jsonl",
+      "sha256": "026ca4ec0cfd4de94b9cf3413221506503b58ea3c478b0b892e09987d662e02c"
+    },
+    {
+      "bytes": 611935,
+      "path": "data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/validation.jsonl",
+      "sha256": "c540ddfeebd57cc77ac2cff236a8cf32f1fc6af346f0e53fe4d4962b424d24eb"
+    },
+    {
+      "bytes": 619914,
+      "path": "data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/test.jsonl",
+      "sha256": "206d3e7e186f91f777a7c64af004ecfbaae9c38555617843191cfdf93af15f77"
+    }
+  ],
+  "output": {
+    "file": "records.csv",
+    "sha256": "aeeec01c4b876ff791710540a31cff4411ef53ffbf0b7dc90d5006f41e6fe67f"
+  },
+  "per_source": {
+    "dictionary": {
+      "either_side_in_hf": 0,
+      "exact_pair_in_hf": 0,
+      "identical_sides": 2,
+      "literal_list_match": 0,
+      "meaning_corroborated": 0,
+      "near_side_in_hf": 7,
+      "repeat_in_legacy": 0,
+      "rows": 59
+    },
+    "folk_songs": {
+      "either_side_in_hf": 0,
+      "exact_pair_in_hf": 0,
+      "identical_sides": 0,
+      "literal_list_match": 0,
+      "meaning_corroborated": 0,
+      "near_side_in_hf": 1,
+      "repeat_in_legacy": 0,
+      "rows": 30
+    },
+    "glosbe": {
+      "either_side_in_hf": 145,
+      "exact_pair_in_hf": 35,
+      "identical_sides": 34,
+      "literal_list_match": 148,
+      "meaning_corroborated": 9,
+      "near_side_in_hf": 0,
+      "repeat_in_legacy": 12,
+      "rows": 150
+    },
+    "jw": {
+      "either_side_in_hf": 0,
+      "exact_pair_in_hf": 0,
+      "identical_sides": 4,
+      "literal_list_match": 0,
+      "meaning_corroborated": 0,
+      "near_side_in_hf": 0,
+      "repeat_in_legacy": 0,
+      "rows": 50
+    },
+    "local_news": {
+      "either_side_in_hf": 0,
+      "exact_pair_in_hf": 0,
+      "identical_sides": 15,
+      "literal_list_match": 0,
+      "meaning_corroborated": 0,
+      "near_side_in_hf": 0,
+      "repeat_in_legacy": 0,
+      "rows": 30
+    },
+    "scripture": {
+      "either_side_in_hf": 0,
+      "exact_pair_in_hf": 0,
+      "identical_sides": 19,
+      "literal_list_match": 80,
+      "meaning_corroborated": 0,
+      "near_side_in_hf": 0,
+      "repeat_in_legacy": 0,
+      "rows": 80
+    },
+    "textbook": {
+      "either_side_in_hf": 0,
+      "exact_pair_in_hf": 0,
+      "identical_sides": 5,
+      "literal_list_match": 22,
+      "meaning_corroborated": 0,
+      "near_side_in_hf": 4,
+      "repeat_in_legacy": 0,
+      "rows": 22
+    }
+  },
+  "reviewed_rows": 421,
+  "stage": "review_legacy_pairs",
+  "summary": {
+    "either_side_in_hf": 145,
+    "exact_pair_in_hf": 35,
+    "identical_sides": 79,
+    "literal_list_match": 250,
+    "meaning_corroborated": 9,
+    "near_side_in_hf": 12,
+    "repeat_in_legacy": 12,
+    "rows": 421
+  },
+  "training_eligible": 0,
+  "unique_legacy_pairs": 409,
+  "unique_pairs_already_in_hf": 30
+}

@@ -1,6 +1,6 @@
 # Quy trình xây dựng và kiểm định dữ liệu Việt–Tày
 
-Cập nhật ngày **03/12/2026**. Tài liệu giải thích từng bước tạo, kiểm tra và sử dụng các file trong `data/`, kèm lệnh và bằng chứng để trình bày tiến độ với giảng viên.
+Cập nhật ngày **04/12/2026**. Tài liệu giải thích từng bước tạo, kiểm tra và sử dụng các file trong `data/`, kèm lệnh và bằng chứng để trình bày tiến độ với giảng viên.
 
 ## 1. Kết quả đã xác minh
 
@@ -31,7 +31,7 @@ Kết quả kiểm thử của đợt triển khai: **23 tests passed**. Test d�
 
 Mỗi lần chạy xử lý có manifest ghi lệnh (`argv`), phiên bản Python, SHA-256 mã pipeline, đầu vào, đầu ra và thống kê. Mốc UTC trong manifest tương ứng ngày địa phương UTC+7. Thời điểm chạy kiểm tra không thay thế ngày thu thập khai báo trong bản ghi.
 
-Corpus và log được lưu cục bộ, chưa đưa lên Git trong khi xác minh nguồn/điều kiện sử dụng. Bản clone chỉ có code và manifest chưa đủ chạy lại nếu thiếu các file dữ liệu được tham chiếu.
+Các snapshot đầu vào, kết quả xử lý và manifest được lưu trong [thư mục dữ liệu](../data/README.md). Khi tái hiện một bước, đối chiếu checksum với manifest của đúng phiên bản.
 
 ## 3. Bước 1 — Tiếp nhận và kiểm kê dữ liệu thô
 
@@ -52,6 +52,35 @@ Giữ nguyên nội dung các file đầu vào; ghi kích thước, SHA-256, s�
 Bảy bộ ngoài VOV4 đều thiếu `source_url` ở từng bản ghi. Cần bổ sung URL hoặc tên tài liệu, ấn bản, trang/vị trí, phương pháp tạo và người kiểm duyệt. Tên thư mục hoặc `source_domain` chỉ là thông tin khai báo.
 
 Kiểm tra nguồn gốc được ghi trong [source registry](../data/manifests/source_registry.json): 148/150 cặp Glosbe, 80/80 cặp Scripture và 22/22 cặp SGK trùng danh sách literal đã được kiểm tra trong script sinh corpus. Đây là dấu hiệu cần xác minh nguồn, không tự chứng minh tác giả, tính đúng của bản dịch hoặc việc đã crawl từ website. Script sinh đó không thuộc pipeline hiện tại; lần audit mới chỉ giữ lại bằng chứng đã ghi khi hash dữ liệu không đổi, không tuyên bố đã thực hiện lại phép đối chiếu literal.
+
+### Rà 421 bản ghi song ngữ với ba tập HF v1
+
+Đã kiểm tra SHA-256 của bảy file theo registry, lập [bảng CSV từng dòng](../data/manifests/review-legacy-421-v1/records.csv) và đối chiếu hai phía với toàn bộ train, validation, test. Trong 421 dòng có 12 lần lặp nội bộ, còn 409 cặp riêng biệt. Trong số này, 30 cặp (35 dòng Glosbe) đã có ở HF và 379 cặp chưa khớp cả hai phía. Cả bảy nguồn còn thiếu dẫn chứng xuất xứ từng dòng, xác nhận điều kiện sử dụng và hồ sơ duyệt bản dịch. Số cặp đủ điều kiện thêm vào bộ hiện tại là 0. [Manifest, checksum và thống kê theo nguồn](../data/manifests/review-legacy-421-v1/manifest.json)
+
+Trong CSV, `first_legacy_occurrence` trỏ tới dòng đầu có cùng cặp sau chuẩn hóa. `exact_hf_records` là tên tập và số dòng HF khớp cả hai phía, bắt đầu từ 1. Các cột `either_side` và `near_side` ghi các tập liên quan nếu khớp một phía hoặc gần trùng trực tiếp theo quy tắc 0,85 của split v1. Các cờ có thể đồng thời xuất hiện. Có 79 dòng có hai phía giống nhau sau chuẩn hóa. Cần xem văn cảnh và phân biệt mục từ dùng chung với câu tiếng Việt sao chép sang cột Tày. Cờ `literal_list_match` lấy từ lần đối chiếu script đã ghi trong registry.
+
+Cột `meaning_reference` ghi nguồn học thuật đối chiếu nghĩa cho 6 mục từ riêng biệt, tương ứng 9 dòng Glosbe. Trong số này, “phja – núi” và “mẻ – mẹ” là hai cặp chưa khớp cả hai phía trong HF v1. Đây là hai mục cụ thể để người duyệt xác minh xuất xứ và quyết định bổ sung. [Đinh Thị Liên và cộng sự, tr. 198](https://jst.tnu.edu.vn/jst/article/download/837/pdf)
+
+Đối chiếu bổ sung bốn dòng của `data/raw/glosbe/dictionary_pairs.jsonl` với nguồn công bố và ba JSONL thuộc `splits-v1`:
+
+| Cặp và dòng raw | Bằng chứng về nghĩa | Vị trí cần giữ cùng tập nếu được duyệt |
+| --- | --- | --- |
+| phja → núi · 22, 105 | Nghiên cứu về Then Tày dùng nghĩa “núi”. Mục từ dẫn *Từ điển Tày–Việt* của Lương Bèn ghi cụ thể hơn là “núi đá, núi cao”. [Bài nghiên cứu, tr. 198](https://jst.tnu.edu.vn/jst/article/download/837/pdf) · [Mục từ theo phiên bản](https://vi.wiktionary.org/w/index.php?title=phja&oldid=2072735) | Validation, dòng 1642 và 1643 cùng có phía Tày “Phja”. |
+| mẻ → mẹ · 64, 84 | Bài nghiên cứu giải nghĩa “mẻ” là “mẹ”. Trang Glosbe chiều Việt → Tày hiển thị cách viết “me” cho mục “mẹ”. [Bài nghiên cứu, tr. 198](https://jst.tnu.edu.vn/jst/article/download/837/pdf) · [Mục mẹ của Glosbe](https://glosbe.com/vi/tyz/m%E1%BA%B9) | Train, dòng 8979 và 21847 cùng có phía Việt “mẹ”. |
+
+Quyết định ngày 04/12/2026: giữ bốn dòng ở trạng thái chờ. Cả hai cặp có căn cứ về nghĩa trong tài liệu Tày. Hai URL Glosbe chiều Tày → Việt trả HTTP 404 khi kiểm tra. Các dòng raw chỉ ghi tên miền; chưa xác định được mục từ và điều kiện sử dụng tương ứng cho bốn dòng này. Glosbe công bố nhiều giấy phép tùy nguồn. Hồ sơ nhóm còn thiếu người duyệt cho các dòng raw. Kết quả đợt này là 0 cặp bổ sung. [Chính sách nguồn Glosbe](https://glosbe.com/about) · [Yêu cầu kiểm duyệt](../PROJECT_REQUIREMENTS.md)
+
+Chạy lại từ gốc repo vào một thư mục mới:
+
+```bash
+python3 -m src.data_pipeline.review_legacy_pairs --output-dir /tmp/vitay-legacy-review
+```
+
+### Bổ sung hai mục từ trực tiếp từ bài nghiên cứu TNU
+
+Bản [vitay-candidates-v2](../data/interim/vitay-candidates-v2/manifest.json) ghi riêng nguồn TNU-JST-837 cho “phja → núi” và “mẻ → mẹ”. Hai tác giả Đinh Thị Liên và Nguyễn Thị Ngọc Anh ghi cả hai nghĩa ở trang 198 của bài *Hệ thống biểu tượng trong Then Tày* (2017). Các bản ghi mới mang nhãn mục từ, có URL, số trang và mã tài liệu chung. [Bài nghiên cứu](https://jst.tnu.edu.vn/jst/article/download/837/pdf)
+
+Để giữ hai mục cùng tài liệu và toàn bộ nhóm trùng/gần trùng ở cùng tập, bản v2 đưa cả hai vào train và chuyển hai dòng “Phja” số 1642, 1643 của validation v1 sang train. Khi so sánh mô hình, dùng cùng phiên bản cho cả ba tập. Các cặp HF thiếu mã tài liệu gốc vẫn mang giới hạn của v1. Từ gốc repo, tái hiện bằng `python3 -m src.data_pipeline.merge_tnu_glosses --output-dir /tmp/vitay-candidates-v2` với thư mục đầu ra mới.
 
 ## 4. Bước 2 — Thu thập VOV4 khi cần bổ sung
 
@@ -215,6 +244,18 @@ python src/data_pipeline/import_hf_pairs.py
 ```
 
 Lệnh kiểm tra lại thông tin tệp tại hai revision cố định, dùng lại bản gốc cục bộ khớp checksum và đối chiếu kết quả nếu đã có đầu ra.
+
+### Chia 27.496 cặp ứng viên ngày 04/12/2026
+
+T10 đã chia snapshot JSONL của hai kho thành train (21.996 cặp), validation (2.750) và test (2.750), mục tiêu 80/10/10 theo số cặp và seed 42. Ba JSONL trong [splits-v1](../data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/) giữ văn bản, toàn bộ vị trí nguồn và trạng thái chờ duyệt. [Manifest và checksum](../data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/manifest.json)
+
+Hai cặp được xếp chung nhóm nếu một phía trùng sau chuẩn hóa Unicode, chữ hoa/thường, khoảng trắng và dấu câu, hoặc đạt quy tắc gần trùng 0,85 của pipeline. Với tập từ phân biệt, cần ít nhất 3 từ ở mỗi câu, độ phủ của câu có ít từ hơn đạt 0,85 và tỷ lệ kích thước đạt 0,5. Với tập 3-gram ký tự, cần ít nhất 4 phần tử mỗi phía và hệ số Dice đạt 0,85. Nhóm liên thông được giữ nguyên khi chia. Kiểm tra đọc lại ba file đối chiếu từng bản ghi với đầu vào và quét độc lập các giao nhau giữa các tập trên cả hai ngôn ngữ.
+
+Nguồn chỉ cung cấp vị trí dòng, thiếu mã tài liệu gốc. Việc duyệt ngôn ngữ và bản dịch, xác minh nguồn và kiểm tra rò rỉ cấp tài liệu còn mở trước khi chốt tập dùng cho thực nghiệm chính thức. Để tái hiện từ thư mục gốc, dùng Python 3 và một thư mục đầu ra mới:
+
+```bash
+python3 -m src.data_pipeline.split_hf_candidates --output-dir /tmp/vitay-splits-replay
+```
 
 ## Mẫu âm thanh khảo sát web
 

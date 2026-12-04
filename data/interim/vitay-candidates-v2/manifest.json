@@ -1,0 +1,126 @@
+{
+  "base_manifest": {
+    "bytes": 1347,
+    "path": "data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/manifest.json",
+    "sha256": "274d53da72935c1664e46be158e2dfa416a7334cbb4454454f13bb100ccc144c"
+  },
+  "document_grouping": {
+    "pairs": [
+      [
+        "phja",
+        "núi"
+      ],
+      [
+        "mẻ",
+        "mẹ"
+      ]
+    ],
+    "source": "TNU-JST-837",
+    "split": "train"
+  },
+  "moved_base_rows": [
+    {
+      "from": "validation",
+      "occurrences": 2,
+      "row": 1642,
+      "source_rows": {
+        "HeyDunaX": {
+          "train": [
+            17092
+          ]
+        },
+        "Thanhdat3010": {
+          "validation": [
+            1309
+          ]
+        }
+      },
+      "sources": [
+        "HeyDunaX",
+        "Thanhdat3010"
+      ],
+      "tay_text": "Phja",
+      "to": "train",
+      "training_approved": false,
+      "vi_text": "Núi đá"
+    },
+    {
+      "from": "validation",
+      "occurrences": 2,
+      "row": 1643,
+      "source_rows": {
+        "HeyDunaX": {
+          "train": [
+            9798
+          ]
+        },
+        "Thanhdat3010": {
+          "train": [
+            1356
+          ]
+        }
+      },
+      "sources": [
+        "HeyDunaX",
+        "Thanhdat3010"
+      ],
+      "tay_text": "Phja",
+      "to": "train",
+      "training_approved": false,
+      "vi_text": "núi đá, núi cao"
+    }
+  ],
+  "new_records": 2,
+  "outputs": {
+    "pairs": {
+      "file": "pairs.jsonl",
+      "rows": 27498,
+      "sha256": "d91e56d11121897d411df1732f114aee0b53167f29027b0e860f7af025cc17e8"
+    },
+    "test": {
+      "file": "test.jsonl",
+      "rows": 2750,
+      "sha256": "206d3e7e186f91f777a7c64af004ecfbaae9c38555617843191cfdf93af15f77"
+    },
+    "train": {
+      "file": "train.jsonl",
+      "rows": 22000,
+      "sha256": "fb692efb4b0cdc6b5725342654d51fcc9ec9fc6234b9847209b3620f3c1fe7cf"
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "rows": 2748,
+      "sha256": "07c573428e91998d0163216813b831791257273b19af0a19b519ed6db44243c0"
+    }
+  },
+  "source": {
+    "article": "https://jst.tnu.edu.vn/jst/article/view/837",
+    "authors": [
+      "Đinh Thị Liên",
+      "Nguyễn Thị Ngọc Anh"
+    ],
+    "cited_page": 198,
+    "id": "TNU-JST-837",
+    "journal": "Tạp chí Khoa học và Công nghệ, Đại học Thái Nguyên",
+    "pages": "197–202",
+    "pdf": "https://jst.tnu.edu.vn/jst/article/download/837/pdf",
+    "pdf_sha256": "add3ac4354d160d67814520adee52e7ea0b670ee1bf2020215a4d173cc918f7d",
+    "publisher_article_license": "CC BY-NC-ND 4.0",
+    "publisher_policy": "https://jst.tnu.edu.vn/jst/about/submissions",
+    "title": "Hệ thống biểu tượng trong Then Tày",
+    "volume_issue": "174(14)",
+    "year": 2017
+  },
+  "status": "candidate_split",
+  "training_approved": false,
+  "verification": {
+    "all_input_records_preserved_once": true,
+    "exact_cross_split": 0,
+    "near_cross_split_at_0.85": 0,
+    "sides_checked": [
+      "tay_text",
+      "vi_text"
+    ]
+  },
+  "version": "vitay-candidates-v2"
+}

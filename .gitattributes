@@ -1,2 +1,3 @@
 # Preserve the CSV bytes recorded in the dataset manifest.
 data/interim/hf-tay-vi-6797450-45da252-v1/pairs.csv -text
+data/manifests/review-legacy-421-v1/records.csv -text whitespace=cr-at-eol

@@ -1,6 +1,6 @@
 # Công việc và tiến độ
 
-Cập nhật ngày **03/12/2026**.
+Cập nhật ngày **04/12/2026**.
 
 **Thời gian thực hiện:** 05/11/2026–17/01/2027. Lịch dưới đây là mục tiêu triển khai; trạng thái thực tế vẫn được theo dõi riêng bằng các mã T01–T27.
 
@@ -8,6 +8,8 @@ Cập nhật ngày **03/12/2026**.
 
 - Đã có đề cương PDF, tài liệu tham khảo về giảng viên và bộ tài liệu quản lý dự án tại thư mục gốc.
 - Snapshot ban đầu gồm 8 file dữ liệu thô: 106 bài VOV4 và 421 bản ghi ứng viên song ngữ (mục từ/câu), tổng 527 bản ghi. Chưa xác nhận bản ghi nào đủ điều kiện huấn luyện.
+- T09/T10 đã gộp hai mục từ trực tiếp từ bài TNU vào [bản ứng viên v2](data/interim/vitay-candidates-v2/manifest.json), tổng cộng 27.498 cặp.
+- T08/T09 đã rà 421 dòng của bảy nguồn ban đầu, còn 379 cặp riêng biệt chưa khớp cả cặp với HF. Có 0 cặp được bổ sung đợt này. [Kết quả từng dòng](data/manifests/review-legacy-421-v1/records.csv)
 - T07/T09 đã nhập riêng hai bộ Hugging Face, gộp 42.108 dòng thành 27.496 cặp ứng viên sau lọc trùng. T08 còn chờ duyệt. [Manifest hai nguồn](data/manifests/hf-tay-vi-6797450-45da252-v1.json)
 - Đã có 97 ứng viên tài liệu, 174 câu đơn ngữ ở `interim/`, log crawl và 100 bản dịch ngược bị loại ở `quarantine/`. Không cộng các tầng này thành số mẫu độc lập.
 - Đã có pipeline dữ liệu dùng Python standard library. Mã mô hình, tăng cường và đánh giá đã được tích hợp, với 172/173 ca pipeline đạt trên fixture. Chưa có train/validation/test chính thức hoặc checkpoint nghiên cứu đủ điều kiện.
@@ -77,7 +79,7 @@ Những việc đã hoàn thành trước 05/11 (T01, T24–T26 và các phần 
 | T07 | Hoàn thiện thu thập/nhập dữ liệu, metadata và danh mục nguồn; bổ sung bằng chứng còn thiếu sau kiểm kê | F01, Q01 | T03, T06, T24 | Đang làm |
 | T08 | Audit nguồn, phân loại cách tạo và kiểm duyệt ngôn ngữ/bản dịch; đã kiểm tra cấu trúc và cách ly đầu ra bị loại | F02, Q01 | T07 | Đang làm, cần sửa điều kiện duyệt và bảo vệ raw |
 | T09 | Chuẩn hóa, căn chỉnh, khử trùng lặp; xuất thống kê và mẫu kiểm duyệt | F02, Q07 | T08 | Đã lọc trùng hai nguồn Hugging Face ở mức ứng viên, còn chờ T08 để làm sạch corpus chính thức |
-| T10 | Chia tập theo tài liệu, kiểm tra rò rỉ và cố định manifest | F03, Q02 | T09 | Bị chặn ở corpus chính thức, đã có công cụ chia tập |
+| T10 | Chia tập theo tài liệu, kiểm tra rò rỉ và cố định manifest | F03, Q02 | T09 | Đã chia ứng viên HF và đối chiếu trùng/gần trùng từng phía. Corpus chính thức chờ T08 và xác minh tài liệu. [Manifest](data/interim/hf-tay-vi-6797450-45da252-v1/splits-v1/manifest.json) |
 
 T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của T07/T08 do Codex thực hiện theo yêu cầu người dùng. Người kiểm duyệt ngôn ngữ và bản dịch chưa được phân công. T07/T08 chưa hoàn thành vì cần bằng chứng nguồn và kiểm duyệt nội dung; T09/T10 còn chờ dữ liệu đủ điều kiện để xuất corpus chính thức. T25 hoàn thành ở mức công cụ và kiểm thử, không có nghĩa đã tạo corpus sạch hoặc chia tập chính thức.
 
