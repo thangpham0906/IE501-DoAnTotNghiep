@@ -1,12 +1,13 @@
 # Quy trình xây dựng và kiểm định dữ liệu Việt–Tày
 
-Cập nhật ngày **01/11/2026**. Tài liệu giải thích từng bước tạo, kiểm tra và sử dụng các file trong `data/`, kèm lệnh và bằng chứng để trình bày tiến độ với giảng viên.
+Cập nhật ngày **03/12/2026**. Tài liệu giải thích từng bước tạo, kiểm tra và sử dụng các file trong `data/`, kèm lệnh và bằng chứng để trình bày tiến độ với giảng viên.
 
 ## 1. Kết quả đã xác minh
 
 | Giai đoạn | Trạng thái thực tế | Bằng chứng |
 | --- | --- | --- |
-| Tiếp nhận dữ liệu đầu vào | Có 8 file thô, tổng 527 bản ghi; chưa xác minh tất cả nguồn và bản dịch | [Inventory ban đầu](../data/manifests/inventory.json) |
+| Snapshot đầu vào ban đầu | Có 8 file thô, tổng 527 bản ghi; chưa xác minh tất cả nguồn và bản dịch | [Inventory ban đầu](../data/manifests/inventory.json) |
+| Nhập hai nguồn Hugging Face | 42.108 dòng Parquet → 27.496 cặp ứng viên riêng biệt giữa hai nguồn | [Manifest Hugging Face](../data/manifests/hf-tay-vi-6797450-45da252-v1.json) |
 | Thu thập trực tuyến | Có file bài VOV4 và log; chưa crawl lại trong đợt kiểm tra này | `data/raw/vov4/articles.jsonl`, `data/manifests/vov4_crawl.log` |
 | Trích xuất tài liệu VOV4 | Đã chạy lại: 106 bài → 97 ứng viên; khớp từng byte với file đối chiếu | [Lần chạy tài liệu](../data/manifests/replay-2026-11-01/documents.json) |
 | Tách câu VOV4 | Đã chạy lại: 97 ứng viên → 174 câu đơn ngữ; khớp từng byte với file đối chiếu | [Lần chạy tách câu](../data/manifests/replay-2026-11-01/sentences.json) |
@@ -19,7 +20,7 @@ Cập nhật ngày **01/11/2026**. Tài liệu giải thích từng bước tạ
 
 ## 2. Chuẩn bị môi trường và đọc bằng chứng
 
-Chạy lệnh từ thư mục gốc repository. Pipeline dữ liệu hiện chỉ dùng thư viện chuẩn của **Python >= 3.10**, đã kiểm tra trên Python **3.12.3**; chưa cần PyTorch hoặc SentencePiece.
+Chạy lệnh từ thư mục gốc repository. Các bước xử lý snapshot ban đầu dùng thư viện chuẩn của **Python >= 3.10**, đã kiểm tra trên Python **3.12.3**; chưa cần PyTorch hoặc SentencePiece.
 
 ```bash
 python3 --version
@@ -188,6 +189,32 @@ Script tạo mới `inventory.json`, `source_registry.json`, `validation_report.
 > Nhóm đã tổ chức 527 bản ghi đầu vào, gồm 106 bài thuộc mục Tày–Nùng của VOV4 và 421 bản ghi ứng viên có hai phía văn bản. Nhóm đã tái hiện được quy trình trích xuất từ 106 bài thành 97 ứng viên tài liệu, sau đó thành 174 câu đơn ngữ; kết quả khớp checksum với các file đối chiếu. Nhóm đã bổ sung kiểm kê nguồn, kiểm tra cấu trúc và cách ly 100 bản dịch tổng hợp bị loại. Hiện chưa xác nhận dữ liệu đủ điều kiện huấn luyện, nên chưa công bố corpus song ngữ chuẩn, số lượng train/test hoặc kết quả cải thiện chất lượng dịch. Công việc tiếp theo là xác minh nguồn, kiểm duyệt ngôn ngữ/bản dịch, hoàn thiện dữ liệu rồi mới huấn luyện và đánh giá.
 
 Không dùng tên “Gold Standard”, con số cặp song ngữ chuẩn hoặc kết quả BLEU để thay cho bằng chứng chưa có. Tiến độ chi tiết và các việc còn lại được quản lý tại [TASKS.md](../TASKS.md).
+
+## Nhập toàn bộ Thanhdat3010 và HeyDunaX ngày 03/12/2026
+
+Đã lưu cả hai kho tại revision ghi trong manifest vào `data/raw/huggingface/`, gồm 5 tệp Parquet, 2 README và 2 tệp thuộc tính Git. Đối chiếu tệp Parquet với SHA-256 do Hub công bố và tệp văn bản với mã Git blob. Số dòng dưới đây đếm trực tiếp từ Parquet. [Manifest lần nhập](../data/manifests/hf-tay-vi-6797450-45da252-v1.json)
+
+| Kho | Số dòng theo tập gốc | Tổng dòng | Cặp riêng biệt trong kho | Cặp chỉ có ở kho này |
+| --- | --- | ---: | ---: | ---: |
+| HeyDunaX | train 20.554, val 2.295 | 22.849 | 22.256 | 8.540 |
+| Thanhdat3010 | train 15.407, validation 1.926, test 1.926 | 19.259 | 18.956 | 5.240 |
+
+Đầu ra ở `data/interim/hf-tay-vi-6797450-45da252-v1/pairs.csv` (UTF-8 BOM). Có 13.716 cặp chung và tổng cộng 27.496 cặp phân biệt sau khi gộp 14.612 dòng lặp. Phạm vi đối chiếu là hai kho Hugging Face. Lọc cột `sources` bằng đúng `Thanhdat3010` để lấy 5.240 cặp riêng của kho này.
+
+Cùng thư mục với CSV có `pairs.jsonl` chứa 27.496 cặp sau lọc trùng. Hai thư mục con `HeyDunaX/` và `Thanhdat3010/` chứa bản JSONL của từng tập Parquet, theo đúng thứ tự dòng và hai trường gốc `translation.tay`, `translation.viet`. Mỗi dòng JSONL là một đối tượng JSON mã hóa UTF-8. Lệnh nhập bên dưới xuất cả sáu tệp. [Số dòng và checksum JSONL](../data/manifests/hf-tay-vi-6797450-45da252-v1-jsonl.json)
+
+Khóa so trùng gồm cả hai phía theo thứ tự Tày, Việt. Mỗi phía được chuẩn hóa Unicode NFC, so chữ hoa/thường bằng casefold, thu gọn khoảng trắng và bỏ dấu câu cuối chuỗi. Giữ dấu thanh và dấu câu bên trong. Khi chỉ một phía trùng, giữ từng bản dịch riêng. Hai cột văn bản giữ nguyên cách viết ở lần gặp đầu tiên, theo thứ tự HeyDunaX rồi Thanhdat3010, tên tệp và số dòng tăng dần. Cột `source_rows` ghi mọi số dòng gốc (bắt đầu từ 1) theo kho và tập. Cột `occurrences` đếm số lần xuất hiện.
+
+Toàn bộ bảng đang chờ duyệt ngôn ngữ, bản dịch và nguồn gốc. README của HeyDunaX khai báo CC BY-NC 4.0; README của Thanhdat3010 chưa khai báo giấy phép. Có 1.256 cặp phân biệt xuất hiện đồng thời ở `train` của HeyDunaX và `test` của Thanhdat3010. Các nhãn tập gốc chỉ phục vụ truy vết. Bước chia tập chính thức còn cần kiểm tra gần trùng và rà các nguồn khác.
+
+Để tái hiện từ thư mục gốc bằng Python trong môi trường ảo, chạy:
+
+```bash
+python -m pip install duckdb==2.0.1
+python src/data_pipeline/import_hf_pairs.py
+```
+
+Lệnh kiểm tra lại thông tin tệp tại hai revision cố định, dùng lại bản gốc cục bộ khớp checksum và đối chiếu kết quả nếu đã có đầu ra.
 
 ## Mẫu âm thanh khảo sát web
 

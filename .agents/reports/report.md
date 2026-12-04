@@ -2,8 +2,8 @@
 
 ## Phân công
 
-- Người/agent nhận việc: Chưa ghi nhận.
-- Commit đầu vào: Ghi hash thực tế khi bắt đầu.
+- Người nhận phần kiểm kê và slide tiến độ ngày 03/12/2026: Codex.
+- Commit đầu vào: `914e727`.
 - Ngày khởi tạo báo cáo: 01/11/2026.
 - Phạm vi: Báo cáo, slide và kịch bản bảo vệ.
 - Đọc [phân công chung](../GROUPS.md), [quy định báo cáo](../README.md), [TASKS.md](../../TASKS.md) và [yêu cầu dự án](../../PROJECT_REQUIREMENTS.md).
@@ -34,35 +34,34 @@ Cột trạng thái nền chụp từ `TASKS.md` khi khởi tạo. Nhóm cập n
 
 | Mã | Công việc | Phụ thuộc nghiệm thu | Trạng thái nền | Tiến độ trong đợt này / bằng chứng |
 | --- | --- | --- | --- | --- |
-| T23 | Hoàn thiện báo cáo, bảng kết quả, trích dẫn, slide và kịch bản bảo vệ | T18, T22 | Chưa làm | Chưa bắt đầu; chưa có bằng chứng mới |
+| T23 | Hoàn thiện báo cáo, bảng kết quả, trích dẫn, slide và kịch bản bảo vệ | T18, T22 | Chưa làm | Đang làm. Đã chuẩn bị slide báo cáo tiến độ dữ liệu. |
 
 ## Việc đã làm và đầu ra thực tế
 
-Chưa có kết quả triển khai mới của nhóm trong đợt này. Khởi tạo phân công/báo cáo không được tính thành kết quả các Txx bên trên.
+Đầu vào là tám tệp thô của snapshot `intake-2026-11-01-v1`, danh mục nguồn và báo cáo kiểm định trong `data/manifests/`.
 
 | Ngày | Txx / việc đã thực hiện | File / commit / run ID | Kết quả và giới hạn |
 | --- | --- | --- | --- |
-| — | Chưa thực hiện | — | Chưa xác minh |
+| 03/12/2026 | T23, báo cáo tiến độ dữ liệu | [Bảng kiểm kê và bốn mẫu](../../docs/bao-cao-tien-do/2026-12-03/Kiem-ke-nguon-va-mau.xlsx) · [Slide và ghi chú trình bày](../../docs/bao-cao-tien-do/2026-12-03/Bao-cao-kiem-ke-nguon.pptx) | 8 nguồn, 527 dòng thô, 0 bản ghi được duyệt huấn luyện. |
 
 ## Kiểm tra đã chạy
 
 | Ngày | Lệnh / môi trường | Kết quả thực tế | Log / giới hạn |
 | --- | --- | --- | --- |
-| — | Chưa chạy kiểm tra nhiệm vụ | Chưa xác minh | — |
+| 03/12/2026 | Python, đọc JSONL và đối chiếu SHA-256, mở lại XLSX/PPTX | Khớp 8 mã băm, tổng từng loại và 4 mẫu theo dòng gốc. PowerPoint có 1 slide, ghi chú 5 phút. | Kiểm tra cấu trúc và số đếm. Ngôn ngữ và nghĩa còn chờ người duyệt. |
 
 ## Vướng mắc và bước tiếp theo
 
 - Phụ thuộc còn thiếu: Kiểm tra từng Txx và đầu vào thực tế khi nhận việc; không suy ra đã đủ từ kế hoạch.
 - Thay đổi giao tiếp cần phối hợp: Chưa đề xuất.
-- Bước tiếp theo: Nhận việc, ghi commit đầu vào, chọn Txx và kiểm tra phạm vi file.
+- Phần báo cáo thực nghiệm chờ kết quả T18 và T22.
 
 ## Review và tích hợp
 
-- Trạng thái nhóm: **Chưa bắt đầu**.
-- Kết luận review: **Chưa review**.
-- Người / ngày review: Chưa ghi nhận.
-- Điểm cần sửa / chưa đủ bằng chứng: Chưa review.
-- Txx đủ điều kiện cập nhật trong `TASKS.md`: Chưa có kết luận mới.
+- Trạng thái nhóm: **Đang làm T23**.
+- Review ngày 04/12/2026 (Codex). Đã tái tạo bảng tính và slide từ script kiểm kê, mở lại XLSX/PPTX và kiểm tra các liên kết. Trang “Nguồn mở rộng” tổng hợp hai kho theo manifest.
+- Các số đếm phản ánh dữ liệu ứng viên. Việc duyệt nghĩa và nghiệm thu kết quả thực nghiệm còn mở.
+- T23 đã có phần báo cáo kiểm kê nguồn, còn chờ nghiệm thu toàn bộ.
 
 ## Nhật ký
 

@@ -7,7 +7,8 @@ Cập nhật ngày **03/12/2026**.
 ## Trạng thái hiện tại
 
 - Đã có đề cương PDF, tài liệu tham khảo về giảng viên và bộ tài liệu quản lý dự án tại thư mục gốc.
-- Đã nhập 8 file dữ liệu thô: 106 bài VOV4 và 421 bản ghi ứng viên song ngữ (mục từ/câu), tổng 527 bản ghi. Chưa xác nhận bản ghi nào đủ điều kiện huấn luyện.
+- Snapshot ban đầu gồm 8 file dữ liệu thô: 106 bài VOV4 và 421 bản ghi ứng viên song ngữ (mục từ/câu), tổng 527 bản ghi. Chưa xác nhận bản ghi nào đủ điều kiện huấn luyện.
+- T07/T09 đã nhập riêng hai bộ Hugging Face, gộp 42.108 dòng thành 27.496 cặp ứng viên sau lọc trùng. T08 còn chờ duyệt. [Manifest hai nguồn](data/manifests/hf-tay-vi-6797450-45da252-v1.json)
 - Đã có 97 ứng viên tài liệu, 174 câu đơn ngữ ở `interim/`, log crawl và 100 bản dịch ngược bị loại ở `quarantine/`. Không cộng các tầng này thành số mẫu độc lập.
 - Đã có pipeline dữ liệu dùng Python standard library. Mã mô hình, tăng cường và đánh giá đã được tích hợp, với 172/173 ca pipeline đạt trên fixture. Chưa có train/validation/test chính thức hoặc checkpoint nghiên cứu đủ điều kiện.
 - Đã có hướng dẫn từng bước với lệnh, đầu vào/đầu ra và bằng chứng để báo cáo giảng viên. Hai file tái tạo tại `interim/replay-2026-11-01/` là bản kiểm tra, không làm tăng số mẫu độc lập.
@@ -75,10 +76,10 @@ Những việc đã hoàn thành trước 05/11 (T01, T24–T26 và các phần 
 | T26 | Ghi quy trình từng bước, nguồn đầu vào, lệnh đã chạy, kết quả và giới hạn để báo cáo giảng viên | F10, Q04 | T25 | Hoàn thành |
 | T07 | Hoàn thiện thu thập/nhập dữ liệu, metadata và danh mục nguồn; bổ sung bằng chứng còn thiếu sau kiểm kê | F01, Q01 | T03, T06, T24 | Đang làm |
 | T08 | Audit nguồn, phân loại cách tạo và kiểm duyệt ngôn ngữ/bản dịch; đã kiểm tra cấu trúc và cách ly đầu ra bị loại | F02, Q01 | T07 | Đang làm, cần sửa điều kiện duyệt và bảo vệ raw |
-| T09 | Chuẩn hóa, căn chỉnh, khử trùng lặp; xuất thống kê và mẫu kiểm duyệt | F02, Q07 | T08 | Bị chặn ở corpus chính thức, đã kiểm thử trên fixture |
+| T09 | Chuẩn hóa, căn chỉnh, khử trùng lặp; xuất thống kê và mẫu kiểm duyệt | F02, Q07 | T08 | Đã lọc trùng hai nguồn Hugging Face ở mức ứng viên, còn chờ T08 để làm sạch corpus chính thức |
 | T10 | Chia tập theo tài liệu, kiểm tra rò rỉ và cố định manifest | F03, Q02 | T09 | Bị chặn ở corpus chính thức, đã có công cụ chia tập |
 
-T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của T07/T08 do Codex thực hiện theo yêu cầu người dùng. Người kiểm duyệt ngôn ngữ và bản dịch chưa được phân công. T07/T08 chưa hoàn thành vì cần bằng chứng nguồn và kiểm duyệt nội dung; T09/T10 chỉ thực hiện trên dữ liệu đủ điều kiện. T25 hoàn thành ở mức công cụ và kiểm thử, không có nghĩa đã tạo corpus sạch hoặc chia tập chính thức.
+T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của T07/T08 do Codex thực hiện theo yêu cầu người dùng. Người kiểm duyệt ngôn ngữ và bản dịch chưa được phân công. T07/T08 chưa hoàn thành vì cần bằng chứng nguồn và kiểm duyệt nội dung; T09/T10 còn chờ dữ liệu đủ điều kiện để xuất corpus chính thức. T25 hoàn thành ở mức công cụ và kiểm thử, không có nghĩa đã tạo corpus sạch hoặc chia tập chính thức.
 
 ## 3. Mô hình và thực nghiệm
 
@@ -101,7 +102,7 @@ T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của
 | T20 | Giao diện dịch văn bản và kiểm tra tích hợp với backend | F08, Q06 | T19 | Bị chặn ở nghiệm thu với T19; giao diện và HTTP mock đã đạt |
 | T21 | Tích hợp âm thanh → transcript → bản dịch; ghi phạm vi và mẫu demo | F09, Q06 | T05, T19, T20 | Bị chặn ở nghiệm thu toàn luồng; đã thử WAV → sửa transcript Whisper → dịch mock trên trình duyệt, còn thiếu dịch thật và kiểm tra micro |
 | T22 | Chọn checkpoint theo validation, hoàn thiện demo và hướng dẫn vận hành/tái hiện | F08, F09, F10, Q05 | T16, T17, T20, T21 | Bị chặn ở bundle dịch được chọn bằng validation; đã kiểm tra cài sạch CPU và ASR offline |
-| T23 | Hoàn thiện báo cáo, bảng kết quả, trích dẫn, slide và kịch bản bảo vệ | F10, Q04 | T18, T22 | Chưa làm |
+| T23 | Hoàn thiện báo cáo, bảng kết quả, trích dẫn, slide và kịch bản bảo vệ | F10, Q04 | T18, T22 | Đang làm, đã có [slide kiểm kê nguồn và mẫu đối chiếu](.agents/reports/report.md). Phần thực nghiệm chờ T18/T22. |
 
 Có thể viết các chương tổng quan/phương pháp và chuẩn bị giao diện trong lúc chờ thực nghiệm; bảng kết quả và kết luận chỉ hoàn thiện khi có bằng chứng tương ứng.
 

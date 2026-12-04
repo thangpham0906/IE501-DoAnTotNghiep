@@ -1,5 +1,11 @@
 # Báo cáo nhóm translation-pipeline
 
+## T07–T09 · Nhập và lọc trùng hai nguồn Hugging Face ngày 03/12/2026
+
+Codex thực hiện trên `master` từ `914e727`. Đầu vào gồm toàn bộ 5 Parquet ở hai revision cố định của HeyDunaX và Thanhdat3010. Bảng CSV trong `interim/` giữ 27.496 cặp ứng viên. Đã đối chiếu khóa văn bản và vị trí cho đủ 42.108 lượt xuất hiện, kiểm tra tính duy nhất của từng cặp đầu ra và chạy nhập lần hai cho cùng checksum. Bộ kiểm thử dữ liệu stdlib đạt 32/32. T08 còn chờ kiểm duyệt hai phía và xác minh quyền sử dụng của Thanhdat3010. [Quy trình và lệnh tái hiện](../../docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md#nhập-toàn-bộ-thanhdat3010-và-heydunax-ngày-03122026) · [Manifest](../../data/manifests/hf-tay-vi-6797450-45da252-v1.json)
+
+Bổ sung bản xuất JSONL cho T07/T09. Đã đối chiếu nội dung và thứ tự toàn bộ 42.108 dòng qua 5 tệp Parquet và toàn bộ 27.496 bản ghi sau khử trùng với CSV, gồm cả vị trí nguồn. [Manifest JSONL](../../data/manifests/hf-tay-vi-6797450-45da252-v1-jsonl.json)
+
 ## Tích hợp vào master — 02/12/2026
 
 - Codex tích hợp `feat/translation-pipeline` tại `865bf30` vào worktree `master` từ `80dc10a`. Đã xử lý xung đột ở `README.md` và `ARCHITECTURE.md` để giữ hướng dẫn web và mô tả giao diện pipeline.

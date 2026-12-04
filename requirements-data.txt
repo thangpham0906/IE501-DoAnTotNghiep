@@ -1,2 +1,4 @@
-# Pipeline dữ liệu hiện tại chỉ dùng Python standard library (Python >= 3.10).
+# Pipeline xử lý snapshot ban đầu chỉ dùng Python standard library (Python >= 3.10).
 # Chưa cần cài PyTorch/SentencePiece cho các lệnh xử lý và kiểm thử dữ liệu.
+# Bước nhập Parquet từ Hugging Face dùng DuckDB.
+duckdb==2.0.1
