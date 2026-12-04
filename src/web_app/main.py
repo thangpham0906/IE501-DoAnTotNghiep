@@ -35,6 +35,11 @@ def create_app(
     # Xác định translation engine
     t_engine = translation_engine or create_translation_engine(app_settings)
 
+    comparison_engine = None
+    if translation_engine is None and app_settings.TRANSLATION_ENGINE_TYPE == "pipeline" and app_settings.MODEL_BUNDLE_PATH:
+        from src.web_app.services.translation.vitay import ViTayTranslationEngine
+        comparison_engine = ViTayTranslationEngine(app_settings.MODEL_DEVICE, mavietduc=True)
+
     # Xác định ASR engine
     if asr_engine is _UNSET:
         a_engine = create_asr_engine(app_settings)
@@ -45,6 +50,7 @@ def create_app(
         settings=app_settings,
         translation_engine=t_engine,
         asr_engine=a_engine,
+        comparison_engine=comparison_engine,
     )
 
     runner = InferenceRunner(

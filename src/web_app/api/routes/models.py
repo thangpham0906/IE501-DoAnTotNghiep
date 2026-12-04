@@ -13,18 +13,6 @@ async def get_models(request: Request) -> ModelsResponse:
     """Trả về danh sách bundle mô hình đang phục vụ (§4.6)."""
     supervisor: EngineSupervisor = request.app.state.supervisor
 
-    if not supervisor.is_translation_ready() or supervisor._validated_bundle_info is None:
+    if not supervisor.is_translation_ready():
         return ModelsResponse(models=[])
-
-    bundle_info = supervisor._validated_bundle_info
-    model_item = ModelItem(
-        id=bundle_info.id,
-        name=bundle_info.name,
-        bundle_version=bundle_info.bundle_version,
-        engine_type=bundle_info.engine_type,
-        is_mock=bundle_info.is_mock,
-        supported_directions=bundle_info.supported_directions,
-        is_default=bundle_info.is_default,
-        metrics=bundle_info.metrics,
-    )
-    return ModelsResponse(models=[model_item])
+    return ModelsResponse(models=[ModelItem.model_validate(info, from_attributes=True) for info in supervisor.model_list])

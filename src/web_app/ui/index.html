@@ -117,14 +117,11 @@
             </button>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span
-              id="active-model-badge"
-              class="badge badge--model"
-              title="Mô hình dịch đang phục vụ"
-            >
-              Đang tải thông tin mô hình...
-            </span>
+          <div class="direction-control-group">
+            <label for="model-select">Mô hình</label>
+            <select id="model-select" class="form-select" disabled>
+              <option value="">Đang tải…</option>
+            </select>
           </div>
         </section>
 
@@ -203,6 +200,11 @@
             </div>
           </div>
         </div>
+
+        <section id="comparison-result" class="meta-card hidden" aria-label="Kết quả để so sánh" aria-live="polite">
+          <strong id="comparison-name"></strong>
+          <span id="comparison-text"></span>
+        </section>
 
         <!-- Hàng nút hành động -->
         <div class="action-row">

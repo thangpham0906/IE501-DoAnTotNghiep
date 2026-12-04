@@ -29,6 +29,24 @@ def test_local_translation_bundle():
         models = client.get("/api/models").json()["models"]
         assert any(m["id"] == model_id and m["is_mock"] is False for m in models)
 
+        expected = {"victorpham0906/ViTay-translation", "mavietduc/ViTay-translation"}
+        assert {entry["id"] for entry in models} == expected
+        assert [entry["id"] for entry in models if entry["is_default"]] == [model_id]
+        for entry in models:
+            for direction, text in (("vi-tay", "chào bạn"), ("tay-vi", "Tuộng mầư.")):
+                response = client.post("/api/translate", json={
+                    "text": text, "direction": direction, "model_id": entry["id"],
+                })
+                assert response.status_code == 200, response.text
+                result = response.json()
+                assert result["model_metadata"]["model_id"] == entry["id"]
+                assert result["model_metadata"]["checkpoint_version"] == entry["bundle_version"]
+                assert result["direction"] == direction
+                assert result["translation"].strip()
+                if entry["id"] == "mavietduc/ViTay-translation" and text == "chào bạn":
+                    # Hồi quy giải mã trên checkpoint đã ghim, chưa phải nhãn dịch do người duyệt.
+                    assert result["translation"] == "tuộng mầư"
+
         text = "Hôm nay trời đẹp."
         for direction, source, target in (("vi-tay", "vi", "tyz"), ("tay-vi", "tyz", "vi")):
             response = client.post("/api/translate", json={

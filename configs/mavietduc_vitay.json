@@ -1,0 +1,11 @@
+{
+  "model_id": "mavietduc/ViTay-translation",
+  "revision": "fc6dcba2f001f739aabf4012f6d3ff0e8c602711",
+  "name": "ViTày · mavietduc",
+  "weights": "pytorch_model.bin",
+  "sha256": {
+    "config.json": "26e1f14a3d93abb94929bde9c5925f193c0ef91b9403f0ebc6cd5dec5d46fe61",
+    "pytorch_model.bin": "d68fa5b7aeb1f47a53eeb89c71dcd2a30441d37d2ae4dbc59aa2d672844021f8",
+    "spm.model": "bd2fa575aee9f09b9d95917125e4f1fe483a6db55527abd8a61bdf7fae54b68a"
+  }
+}

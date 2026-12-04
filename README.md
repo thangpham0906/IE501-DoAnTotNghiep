@@ -58,13 +58,15 @@ Pipeline còn lỗi phân loại kết quả kiểm thử, bảo vệ dữ liệ
 
 **Trạng thái review ngày 06/11/2026: Đạt phạm vi demo mock.** Codex đã đối chiếu mã, log kiểm thử và mở kiểm tra ảnh mobile/giọng nói; các phát hiện C01–C24 đã được xử lý. Kết quả chi tiết, bằng chứng 97 unit, 14 HTTP, 151 backend, 23 pipeline, 20 hồi quy PNG và 9 hành trình browser nằm trong [báo cáo nhóm](.agents/reports/web-demo.md).
 
-**Chạy checkpoint E0 của nhóm.** Tại gốc repo, kích hoạt môi trường Python 3.12 (trên máy demo dùng `source .venv-asr/bin/activate`). Khi khởi động ở chế độ `pipeline`, nếu thiếu `best_model.bin`, `config.json` hoặc `spm.model` trong `MODEL_BUNDLE_PATH`, web tự gọi `hf download` để lấy toàn bộ bản phát hành E0 (khoảng 1,44 GB, gồm checkpoint của 10 epoch). Khi đã có đủ ba tệp và chúng khớp SHA-256, web nạp model từ máy và có thể chạy offline.
+**Chạy hai mô hình để so sánh.** Tại gốc repo, kích hoạt môi trường Python 3.12 (trên máy demo dùng `source .venv-asr/bin/activate`). Khi khởi động ở chế độ `pipeline`, nếu thiếu `best_model.bin`, `config.json` hoặc `spm.model` trong `MODEL_BUNDLE_PATH`, web tự gọi `hf download` để lấy toàn bộ bản phát hành E0 (khoảng 1,44 GB, gồm checkpoint của 10 epoch). Khi đã có đủ ba tệp và chúng khớp SHA-256, web nạp model từ máy và có thể chạy offline.
 
 ```bash
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
 python -m pip install -r requirements-web-ml.txt
 make start-web
 ```
+
+Web cũng nạp `mavietduc/ViTay-translation` từ `models/mavietduc-vitay` (khoảng 168 MB, tự tải bằng `hf` nếu thiếu tệp). Trong tab **Văn bản**, nhập câu, chọn mô hình rồi bấm **Dịch văn bản**. Chuyển sang mô hình còn lại và bấm dịch lần nữa. Kết quả trước vẫn hiển thị để đối chiếu cùng câu và chiều dịch. Với mavietduc, khi đầu ra Việt → Tày lặp cụm trên câu nguồn tối đa bốn từ khác nhau, demo thử giải mã lại để tìm điểm kết thúc câu sớm hơn. Quy tắc này khiến kết quả demo có thể khác cách giải mã mặc định của tác giả.
 
 Sau khi cài xong, chạy `make start-web` (hoặc `make start web`) rồi mở `http://127.0.0.1:8000`. Script dùng môi trường Python đang kích hoạt, hoặc tìm `.venv-asr` rồi `.venv` trong repo. Để chọn cổng khác, chạy `./bin/start-web.sh --port 8080`. Nhấn Ctrl+C để dừng.
 

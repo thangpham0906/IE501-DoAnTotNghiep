@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 
 import torch
 import torch.nn as nn
@@ -11,6 +12,11 @@ import torch.nn.functional as F
 
 PAD, BOS, EOS, UNK = 0, 1, 2, 3
 LANG2ID = {"vi": 0, "ty": 1, "tyz": 1}
+
+
+def _has_repeated_pair(words: list[str]) -> bool:
+    pairs = list(zip(words, words[1:]))
+    return len(set(pairs)) < len(pairs)
 
 
 @dataclass
@@ -117,11 +123,15 @@ class Seq2SeqTransformer(nn.Module):
         eos_id: int = EOS,
         beam_size: int = 2,
         length_penalty: float = 0.8,
+        initial_beams: int = 1,
     ) -> tuple[torch.Tensor, float]:
         if src_ids.size(0) != 1:
             raise ValueError("ViTay generate hiện chỉ hỗ trợ batch_size=1")
         encoded, src_padding = self.encode(src_ids, src_lang_id)
-        beams = [{"tokens": torch.tensor([bos_id], device=src_ids.device), "logprob": 0.0, "finished": False}]
+        beams = [
+            {"tokens": torch.tensor([bos_id], device=src_ids.device), "logprob": 0.0, "finished": False}
+            for _ in range(initial_beams)
+        ]
 
         def rank(beam: dict[str, object]) -> float:
             length = len(beam["tokens"])  # type: ignore[arg-type]
@@ -152,11 +162,44 @@ class Seq2SeqTransformer(nn.Module):
         best = max(beams, key=rank)
         return best["tokens"], rank(best)  # type: ignore[return-value]
 
-    def translate(self, tokenizer, text: str, source: str, target: str) -> str | None:
-        """Giải mã giống lượt đánh giá E0 bằng BOS/EOS và beam search hai nhánh."""
-        ids = [BOS, *tokenizer.encode(text, out_type=int), EOS]
+    def translate(self, tokenizer, text: str, source: str, target: str, *, mavietduc: bool = False) -> str | None:
+        """Dùng quy ước token nguồn và giải mã của từng bản phát hành."""
+        ids = tokenizer.encode(text, out_type=int)
+        if not mavietduc:
+            ids = [BOS, *ids, EOS]
         if len(ids) > self.cfg.max_pos:
             return None
+        if not ids:
+            return ''
         tokens = torch.tensor([ids], dtype=torch.long, device=self.token_emb.weight.device)
-        generated, _ = self.generate(tokens, LANG2ID[source], LANG2ID[target])
-        return tokenizer.decode([i for i in generated.tolist() if i not in (BOS, EOS)]).strip()
+        # Bản mavietduc khởi tạo bốn beam giống nhau theo model.py của tác giả.
+        width = 4 if mavietduc else 2
+        generated, _ = self.generate(
+            tokens, LANG2ID[source], LANG2ID[target],
+            beam_size=width, initial_beams=width if mavietduc else 1,
+        )
+        special = (PAD, BOS, EOS) if mavietduc else (BOS, EOS)
+        result = tokenizer.decode([i for i in generated.tolist() if i not in special]).strip()
+        if not mavietduc or source != "vi":
+            return result
+
+        # Chỉ thử kết thúc sớm cho câu nguồn ngắn, không chủ ý lặp từ.
+        source_words = re.findall(r"\w+", text.casefold())
+        words = result.split()
+        if not (1 <= len(source_words) <= 4 and len(set(source_words)) == len(source_words)):
+            return result
+        if not _has_repeated_pair([word.casefold() for word in words]):
+            return result
+
+        # So sánh các giả thuyết khác nhau, ưu tiên chuỗi ngắn đã sinh EOS.
+        retry, _ = self.generate(tokens, LANG2ID[source], LANG2ID[target], beam_size=width, length_penalty=-2.0)
+        if retry[-1].item() != EOS:
+            return result
+        candidate = tokenizer.decode([i for i in retry.tolist() if i not in special]).strip()
+        prefix = candidate.split()
+        if not any(char.isalpha() for char in candidate) or prefix != words[:len(prefix)]:
+            return result
+        tail = words[len(prefix):]
+        if not tail or not set(tail).issubset(prefix):
+            return result
+        return result if _has_repeated_pair([word.casefold() for word in prefix]) else candidate

@@ -159,6 +159,36 @@ describe('TranslationController - Khởi tạo và kiểm soát nút Dịch', ()
 });
 
 describe('TranslationController - Dịch văn bản và hiển thị metadata', () => {
+  it('đổi mô hình giữ câu nhập và đối chiếu hai kết quả đúng cùng câu', async () => {
+    const elements = createMockElements();
+    elements.comparisonResult = { classList: { toggle() {} } };
+    elements.comparisonName = new MockElement();
+    elements.comparisonText = new MockElement();
+    const sent = [];
+    const controller = new TranslationController(elements, {
+      apiRequest: async (_, { json }) => {
+        sent.push(json.model_id);
+        return { translation: json.model_id === 'A' ? '.' : 'mẫu', model_metadata: { model_id: json.model_id } };
+      },
+      timeoutFor, normalizeText, codePointLength,
+    });
+    controller.models = [{id: 'A', name: 'Model A'}, {id: 'B', name: 'Model B'}];
+    controller.setHealth({translation: {state: 'ready', supported_directions: ['vi-tay']}});
+    elements.sourceText.value = 'chào bạn';
+    controller.selectModel('A');
+    await controller.translate();
+    controller.selectModel('B');
+    await controller.translate();
+    assert.deepEqual(sent, ['A', 'B']);
+    assert.equal(elements.sourceText.value, 'chào bạn');
+    assert.equal(elements.targetText.value, 'mẫu');
+    assert.equal(elements.comparisonName.textContent, 'Model A');
+    assert.equal(elements.comparisonText.textContent, '.');
+    elements.sourceText.value = 'câu khác';
+    elements.sourceText.dispatchEvent({type: 'input'});
+    assert.equal(elements.comparisonText.textContent, '');
+  });
+
   it('báo đầu ra chỉ có dấu câu và giữ thông tin mô hình cho câu xin chào', async () => {
     const elements = createMockElements();
     const controller = new TranslationController(elements, {

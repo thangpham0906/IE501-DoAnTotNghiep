@@ -5,5 +5,7 @@
     "config.json": "b93723df751fefaa21c707bea4a09938b2e00bf5230a4c5025d33c0deddc92b3",
     "best_model.bin": "9cc61220e2f8009981c6641b002ab53c60603a451068cf4e49468247d39b75c1",
     "spm.model": "cdf03ed0474d6f4c07ff137f9565d0b5d3d537775243f8f16ead9362adf12194"
-  }
+  },
+  "name": "ViTày E0 · victorpham0906",
+  "weights": "best_model.bin"
 }

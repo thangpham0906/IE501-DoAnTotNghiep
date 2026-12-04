@@ -1,5 +1,11 @@
 # Báo cáo nhóm web-demo
 
+## T19–T20 · Đối chiếu hai mô hình ngày 04/12/2026
+
+Từ commit `6205daa`, bổ sung bản phát hành mavietduc `fc6dcba` cạnh E0. Đã gửi yêu cầu dịch theo từng model ID ở cả hai chiều qua HTTP trên CPU. Trong tab Văn bản, với cùng đầu vào “chào bạn”, E0 trả `.` và mavietduc trả “tuộng mầư tuộng mầư tuộng”. Đã kiểm tra bằng trình duyệt việc giữ nguyên câu nguồn, hiện cả hai đầu ra và phiên bản của mô hình được chọn. Đánh giá độ đúng nghĩa còn chờ người duyệt.
+
+T19, kiểm tra tiếp trên cùng checkpoint. Đã bổ sung lượt giải mã chống lặp cho đầu vào Việt ngắn của mavietduc. API trả “tuộng mầư” cho “chào bạn” và “Tuộng mầư” cho “Chào bạn”. Đã đối chiếu bốn mẫu đối chứng gồm câu có dấu chấm, câu nguồn lặp, câu hỏi và câu dài. Điểm chất lượng trên tập đánh giá chưa được đo.
+
 ## T19–T20 · Tích hợp checkpoint E0 lịch sử ngày 04/12/2026
 
 Codex nối `victorpham0906/ViTay-translation` ở revision `ec2a294` vào hai chiều của API và tab Văn bản. Ba tệp cục bộ đã xác minh SHA-256. HTTP trên cổng 8000 trả `is_mock=false`; đầu ra của “Xin chào” (vi-tay) và “Mu₂ pụt” (tay-vi) đều là một dấu chấm, khớp giải mã của project IE400. Đã gửi “Xin chào” từ nút Dịch và kiểm tra tên checkpoint hiển thị trong kết quả. ASR trên phiên này dùng mock. T22 còn chờ đánh giá chất lượng mô hình nghiên cứu IE501. [Hướng dẫn chạy](../../README.md#web-demo-dịch-việt--tày)

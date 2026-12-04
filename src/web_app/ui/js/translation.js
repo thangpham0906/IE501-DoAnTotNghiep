@@ -22,6 +22,8 @@ export class TranslationController {
 
     this.health = null;
     this.models = [];
+    this.selectedModel = null;
+    this.outputs = new Map();
     this.currentDirection = 'vi-tay';
     this.maxTextLength = 1000;
 
@@ -47,6 +49,7 @@ export class TranslationController {
     if (this.elements.sourceText) {
       this.elements.sourceText.addEventListener('input', () => {
         this.invalidatePendingRequest();
+        this.clearComparison();
         this.checkSourceChanged();
         this.updateCharCount();
         this.updateTranslateButtonState();
@@ -70,6 +73,7 @@ export class TranslationController {
         if (newDirection !== this.currentDirection) {
           this.invalidatePendingRequest();
           this.currentDirection = newDirection;
+          this.clearComparison();
           // Đổi chiều làm mất hiệu lực kết quả và metadata của chiều cũ
           if (this.elements.targetText) {
             this.elements.targetText.value = '';
@@ -82,6 +86,10 @@ export class TranslationController {
         }
       });
     }
+
+    this.elements.modelSelect?.addEventListener('change', (event) => {
+      this.selectModel(event.target.value);
+    });
 
     // 3. Nút đảo chiều (Swap)
     if (this.elements.swapBtn) {
@@ -144,7 +152,15 @@ export class TranslationController {
    */
   setModels(modelsData) {
     this.models = modelsData?.models || [];
-    this.updateModelInfoDisplay();
+    const select = this.elements.modelSelect;
+    if (!select) return;
+    const selected = this.models.find(m => m.id === this.selectedModel)
+      || this.models.find(m => m.is_default) || this.models[0];
+    const options = this.models.map(m => new Option(m.name || m.id, m.id));
+    select.replaceChildren(...(options.length ? options : [new Option('Chưa có mô hình', '')]));
+    select.disabled = options.length < 2;
+    select.value = selected?.id || '';
+    this.selectModel(selected?.id || null);
   }
 
   /**
@@ -289,6 +305,7 @@ export class TranslationController {
    * "Swap chỉ dùng kết quả khớp snapshot; nếu không giữ nguồn, đổi chiều, xóa kết quả và không tự gửi."
    */
   handleSwap() {
+    this.clearComparison();
     this.invalidatePendingRequest();
 
     const raw = this.elements.sourceText ? this.elements.sourceText.value : '';
@@ -358,6 +375,7 @@ export class TranslationController {
    * Xóa nội dung văn bản nguồn và kết quả.
    */
   handleClear() {
+    this.clearComparison();
     this.invalidatePendingRequest();
     if (this.elements.sourceText) {
       this.elements.sourceText.value = '';
@@ -468,6 +486,7 @@ export class TranslationController {
         method: 'POST',
         json: {
           text: normalized,
+          ...(this.selectedModel ? { model_id: this.selectedModel } : {}),
           direction: this.currentDirection,
         },
         signal: this.activeAbortController.signal,
@@ -489,6 +508,10 @@ export class TranslationController {
       // Hiển thị kết quả bằng textContent/value an toàn
       const translation = res.translation || '';
       const notice = punctuationOnlyNotice(normalized, translation);
+      if (res.model_metadata?.model_id) {
+        this.outputs.set(res.model_metadata.model_id, translation);
+        this.renderComparison();
+      }
       if (notice) {
         this.renderMetadata(res);
         this.showError({ message: notice });
@@ -645,12 +668,30 @@ export class TranslationController {
   /**
    * Cập nhật thông tin mô hình hiển thị trên thanh điều khiển.
    */
-  updateModelInfoDisplay() {
-    if (!this.elements.activeModelBadge) return;
-    const activeModel = this.models.find((m) => m.is_default) || this.models[0];
-    if (activeModel) {
-      this.elements.activeModelBadge.textContent = activeModel.name || activeModel.id;
-    }
+  selectModel(id) {
+    if (id === this.selectedModel) return;
+    this.invalidatePendingRequest();
+    this.selectedModel = id;
+    this.lastCompletedSnapshot = null;
+    if (this.elements.targetText) this.elements.targetText.value = '';
+    this.clearMetadata();
+    this.clearError();
+    this.renderComparison();
+    this.updateTranslateButtonState();
+  }
+
+  clearComparison() {
+    this.outputs.clear();
+    this.renderComparison();
+  }
+
+  renderComparison() {
+    const { comparisonResult, comparisonName, comparisonText } = this.elements;
+    if (!comparisonResult) return;
+    const other = this.models.find(m => m.id !== this.selectedModel && this.outputs.has(m.id));
+    comparisonResult.classList.toggle('hidden', !other);
+    comparisonName.textContent = other?.name || '';
+    comparisonText.textContent = other ? this.outputs.get(other.id) : '';
   }
 
   /**

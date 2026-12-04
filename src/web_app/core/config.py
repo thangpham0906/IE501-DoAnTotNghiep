@@ -15,6 +15,7 @@ class WebSettings(BaseSettings):
     # Engine dịch
     TRANSLATION_ENGINE_TYPE: Literal["mock", "pipeline"] = "mock"
     MODEL_BUNDLE_PATH: str | None = None
+    MAVIETDUC_BUNDLE_PATH: str = "models/mavietduc-vitay"
     MODEL_DEVICE: Literal["cpu", "cuda"] = "cpu"
 
     # Engine ASR

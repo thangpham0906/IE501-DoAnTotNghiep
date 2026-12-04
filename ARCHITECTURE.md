@@ -178,7 +178,7 @@ Chỉ bật chiều dịch/ngôn ngữ âm thanh đã kiểm chứng. Backend c�
 
 Kết quả pipeline gồm `src_text`, `tgt_text`, `direction`, `model_version`, `latency_ms`, `status` và `error_message`. Adapter cung cấp `get_metadata()` và có thể báo lỗi đầu vào rỗng, quá dài, sai chiều hoặc mô hình chưa sẵn sàng. Giới hạn hiện tại của adapter là 2.000 ký tự. Giới hạn ở HTTP do `WebSettings` quản lý.
 
-Để dùng adapter trong web, `InferenceEngine` cần ánh xạ kết quả và lỗi của pipeline sang schema HTTP và kiểm tra bundle trước khi chuyển sang `ready`. Với checkpoint ViTày E0 tháng 8, factory chọn `ViTayTranslationEngine` khi cấu hình `pipeline` có đường dẫn. Engine xác minh ba tệp theo `configs/vitay_e0.json` rồi gọi kiến trúc và giải mã trong `src/models/vitay_e0.py`. Sai tệp khiến engine báo lỗi nạp. Chế độ `mock` có thể chọn riêng.
+Để dùng adapter trong web, `InferenceEngine` cần ánh xạ kết quả và lỗi của pipeline sang schema HTTP và kiểm tra bundle trước khi chuyển sang `ready`. Trong chế độ `pipeline`, web nạp hai checkpoint với manifest riêng (`configs/vitay_e0.json`, `configs/mavietduc_vitay.json`). `GET /api/models` liệt kê các mô hình đã nạp và xác minh. Mỗi yêu cầu dịch chọn checkpoint bằng `model_id`. Khi bỏ qua trường này, API dùng mô hình mặc định, ưu tiên E0. Bộ giải mã áp dụng tokenizer, token nguồn và cách khởi tạo beam của từng bản phát hành ở lượt đầu. Với mavietduc, demo thử lại khi đầu ra Việt → Tày lặp cặp từ và nguồn chỉ có 1–4 từ khác nhau. Lượt thử dùng bốn giả thuyết từ một beam ban đầu và length penalty −2. Chỉ nhận tiền tố đã sinh EOS khi phần bỏ đi chỉ chứa các từ đã xuất hiện trong tiền tố.
 
 ### Phân tách frontend để triển khai song song — 03/11/2026
 

@@ -4,6 +4,8 @@ import asyncio
 import anyio
 import logging
 import threading
+from dataclasses import replace
+from pathlib import Path
 from collections.abc import Callable
 from typing import Any, Literal
 
@@ -31,9 +33,15 @@ class EngineSupervisor:
         settings: WebSettings,
         translation_engine: InferenceEngine,
         asr_engine: ASREngine | None,
+        comparison_engine: InferenceEngine | None = None,
     ) -> None:
         self.settings = settings
         self.translation_engine = translation_engine
+        self.translation_bundles = [(translation_engine, settings.resolve_path(settings.MODEL_BUNDLE_PATH))]
+        if comparison_engine is not None:
+            self.translation_bundles.append((comparison_engine, settings.resolve_path(settings.MAVIETDUC_BUNDLE_PATH)))
+        self.ready_engines: dict[str, InferenceEngine] = {}
+        self.model_list: list[BundleModelInfo] = []
         self.asr_engine = asr_engine
 
         # Trạng thái ban đầu
@@ -48,7 +56,6 @@ class EngineSupervisor:
         self._translation_is_mock = settings.TRANSLATION_ENGINE_TYPE == "mock"
         self._validated_translation_meta: TranslationMetadata | None = None
         self._validated_translation_directions: list[str] = []
-        self._validated_bundle_info: BundleModelInfo | None = None
 
         self._asr_engine_type = settings.ASR_ENGINE_TYPE
         self._asr_is_mock = settings.ASR_ENGINE_TYPE == "mock"
@@ -166,9 +173,10 @@ class EngineSupervisor:
                         self._loader_finished_event.set()
             raise
 
-    def _validate_translation_contract(self) -> None:
+    @staticmethod
+    def _translation_contract(engine: InferenceEngine) -> tuple[TranslationMetadata, list[str], BundleModelInfo | None]:
         """Kiểm tra toàn bộ hợp đồng metadata bắt buộc cho translation engine (C12)."""
-        metadata = self.translation_engine.get_metadata()
+        metadata = engine.get_metadata()
         if not metadata:
             raise ModelNotReadyError("Translation metadata là None.")
         if not metadata.model_id or not metadata.model_id.strip():
@@ -187,14 +195,14 @@ class EngineSupervisor:
         if metadata.engine_type == "pipeline" and metadata.is_mock is not False:
             raise ModelNotReadyError("Engine type 'pipeline' phải có is_mock=False.")
 
-        directions = self.translation_engine.get_supported_directions()
+        directions = engine.get_supported_directions()
         if not directions:
             raise ModelNotReadyError("Translation engine không công bố chiều dịch nào.")
         for d in directions:
             if d not in SUPPORTED_DIRECTIONS:
                 raise ModelNotReadyError(f"Chiều dịch không hợp lệ trong supported_directions: {d}")
 
-        bundle_info = self.translation_engine.get_bundle_info()
+        bundle_info = engine.get_bundle_info()
         if bundle_info is not None:
             if not bundle_info.id or not bundle_info.id.strip():
                 raise ModelNotReadyError("Bundle id rỗng.")
@@ -216,17 +224,35 @@ class EngineSupervisor:
                 if bd not in directions:
                     raise ModelNotReadyError(f"Bundle chiều dịch {bd} không có trong supported_directions.")
 
-        self._validated_translation_meta = metadata
-        self._validated_translation_directions = list(directions)
-        self._validated_bundle_info = bundle_info
-        self._translation_engine_type = metadata.engine_type
-        self._translation_is_mock = metadata.is_mock
-        logger.info(
-            "Translation engine đã nạp thành công: model_id=%s engine_type=%s is_mock=%s",
-            metadata.model_id,
-            metadata.engine_type,
-            metadata.is_mock,
-        )
+        return metadata, list(directions), bundle_info
+
+    def _load_translation_models(self, bundles: list[tuple[InferenceEngine, Path | None]]) -> None:
+        errors = []
+        for engine, path in bundles:
+            with self._loader_lock:
+                if self._is_stopping:
+                    return
+            try:
+                engine.load(path)
+                if not engine.is_ready():
+                    raise ModelNotReadyError("Translation engine báo chưa sẵn sàng sau load().")
+                metadata, directions, info = self._translation_contract(engine)
+            except Exception as exc:
+                logger.error("Nạp mô hình dịch tại %s thất bại: %s", path, exc)
+                errors.append(str(exc))
+                continue
+            default = not self.ready_engines
+            self.ready_engines[metadata.model_id] = engine
+            if info is not None:
+                self.model_list.append(replace(info, is_default=default))
+            if default:
+                self.translation_engine = engine
+                self._validated_translation_meta = metadata
+                self._validated_translation_directions = directions
+                self._translation_engine_type = metadata.engine_type
+                self._translation_is_mock = metadata.is_mock
+        if not self.ready_engines:
+            raise ModelNotReadyError(" / ".join(errors))
 
     def _validate_asr_contract(self) -> None:
         """Kiểm tra toàn bộ hợp đồng metadata bắt buộc cho ASR engine (C12)."""
@@ -269,13 +295,12 @@ class EngineSupervisor:
                     return
                 self.translation_state = "loading"
 
-            bundle_path = self.settings.resolve_path(self.settings.MODEL_BUNDLE_PATH)
             translation_loaded = False
             try:
                 dispatched = await self._dispatch_load(
                     "translation",
-                    self.translation_engine.load,
-                    bundle_path,
+                    self._load_translation_models,
+                    self.translation_bundles,
                 )
                 if dispatched:
                     translation_loaded = True
@@ -299,18 +324,7 @@ class EngineSupervisor:
                     return
 
                 if translation_loaded:
-                    if not self.translation_engine.is_ready():
-                        self.translation_state = "failed"
-                        self.translation_error = "Translation engine báo chưa sẵn sàng sau load()."
-                        logger.error(self.translation_error)
-                    else:
-                        try:
-                            self._validate_translation_contract()
-                            self.translation_state = "ready"
-                        except Exception as val_err:
-                            self.translation_state = "failed"
-                            self.translation_error = str(val_err)
-                            logger.error("Xác thực metadata translation thất bại: %s", val_err)
+                    self.translation_state = "ready"
 
             # 2. Nạp ASR Engine (nếu được cấu hình)
             with self._loader_lock:
@@ -405,11 +419,11 @@ class EngineSupervisor:
             if runner_clean and not loader_still_running:
                 if not self._unloaded:
                     self._unloaded = True
-                    try:
-                        self.translation_engine.unload()
-                        logger.info("Đã unload translation engine thành công.")
-                    except Exception as e:
-                        logger.warning("Ngoại lệ khi unload translation engine: %s", e)
+                    for engine, _ in self.translation_bundles:
+                        try:
+                            engine.unload()
+                        except Exception as e:
+                            logger.warning("Ngoại lệ khi unload translation engine: %s", e)
 
                     if self.asr_engine is not None:
                         try:

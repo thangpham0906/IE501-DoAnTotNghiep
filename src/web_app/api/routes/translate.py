@@ -80,24 +80,17 @@ async def translate_text(
 
     # 6. Kiểm tra chiều dịch được hỗ trợ bởi active engine
     engine = supervisor.translation_engine
+    if payload.model_id is not None:
+        engine = supervisor.ready_engines.get(payload.model_id)
+        if engine is None:
+            raise ModelNotFoundError(f"Không tìm thấy mô hình với model_id: {payload.model_id}")
     supported_by_engine = engine.get_supported_directions()
     if payload.direction not in supported_by_engine:
         raise UnsupportedDirectionError(
             f"Chiều dịch '{payload.direction}' không có trong bundle đang phục vụ."
         )
 
-    # 7. Kiểm tra model_id khớp với bundle đang phục vụ
-    meta = engine.get_metadata()
-    bundle_info = engine.get_bundle_info()
-    active_id = meta.model_id
-    if payload.model_id is not None:
-        matches = payload.model_id == active_id or (
-            bundle_info is not None and payload.model_id == bundle_info.id
-        )
-        if not matches:
-            raise ModelNotFoundError(
-                f"Không tìm thấy mô hình với model_id: {payload.model_id}"
-            )
+    active_id = engine.get_metadata().model_id
 
     # 8. Thực thi qua InferenceRunner với Disconnect Monitoring
     def do_translate() -> TranslationResult:

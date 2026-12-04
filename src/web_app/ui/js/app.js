@@ -29,7 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
     metaMockBadge: document.getElementById('meta-mock-badge'),
     metaModelInfo: document.getElementById('meta-model-info'),
     metaTiming: document.getElementById('meta-timing'),
-    activeModelBadge: document.getElementById('active-model-badge'),
+    modelSelect: document.getElementById('model-select'),
+    comparisonResult: document.getElementById('comparison-result'),
+    comparisonName: document.getElementById('comparison-name'),
+    comparisonText: document.getElementById('comparison-text'),
   };
 
   // 2. Khởi tạo bộ điều khiển dịch văn bản
@@ -105,7 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 5. Quản lý vòng đời trang: dọn dẹp khi pagehide hoặc beforeunload
+  let refreshTimer;
   function cleanupApp() {
+    clearTimeout(refreshTimer);
     if (voiceInstance && typeof voiceInstance.destroy === 'function') {
       try {
         voiceInstance.destroy();
@@ -128,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnRefresh = document.getElementById('btn-refresh-status');
 
   async function loadHealthAndModels() {
+    clearTimeout(refreshTimer);
     if (btnRefresh) {
       btnRefresh.disabled = true;
       btnRefresh.textContent = '⟳ Đang tải...';
@@ -191,6 +197,9 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const modelsData = await apiRequest('/api/models');
         translation.setModels(modelsData);
+        if (health?.translation?.state === 'loading') {
+          refreshTimer = setTimeout(loadHealthAndModels, 1500);
+        }
       } catch (mErr) {
         console.warn('Không thể nạp danh sách models:', mErr);
       }
