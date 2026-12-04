@@ -62,5 +62,8 @@ def create_translation_engine(settings: WebSettings) -> InferenceEngine:
     if settings.TRANSLATION_ENGINE_TYPE == "mock":
         return MockTranslationEngine(mock_delay_ms=settings.MOCK_DELAY_MS)
     if settings.TRANSLATION_ENGINE_TYPE == "pipeline":
+        if settings.MODEL_BUNDLE_PATH:
+            from src.web_app.services.translation.vitay import ViTayTranslationEngine
+            return ViTayTranslationEngine(settings.MODEL_DEVICE)
         return UnavailableTranslationEngine()
     raise ValueError(f"Không hỗ trợ TRANSLATION_ENGINE_TYPE: {settings.TRANSLATION_ENGINE_TYPE}")

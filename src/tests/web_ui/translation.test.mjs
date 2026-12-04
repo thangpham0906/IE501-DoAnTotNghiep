@@ -159,6 +159,21 @@ describe('TranslationController - Khởi tạo và kiểm soát nút Dịch', ()
 });
 
 describe('TranslationController - Dịch văn bản và hiển thị metadata', () => {
+  it('báo đầu ra chỉ có dấu câu và giữ thông tin mô hình cho câu xin chào', async () => {
+    const elements = createMockElements();
+    const controller = new TranslationController(elements, {
+      apiRequest: async () => ({ translation: '.', model_metadata: { model_id: 'ViTay' } }),
+      timeoutFor, normalizeText, codePointLength,
+    });
+    controller.setHealth({ translation: { state: 'ready', supported_directions: ['vi-tay'] } });
+    elements.sourceText.value = 'xin chào';
+    await controller.translate();
+    assert.equal(elements.targetText.value, '');
+    assert.match(elements.errorBanner.textContent, /chỉ trả về dấu câu “\.”/u);
+    assert.equal(controller.lastCompletedSnapshot, null);
+    assert.equal(elements.metaModelInfo.textContent, 'ViTay');
+  });
+
   it('thực hiện dịch thành công, hiển thị bản dịch và metadata', async () => {
     const elements = createMockElements();
     let requestedBody = null;

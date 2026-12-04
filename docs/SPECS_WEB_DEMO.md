@@ -1,5 +1,8 @@
 # Đặc tả kỹ thuật và kế hoạch triển khai web demo
 
+**Cập nhật 04/12/2026.** Web có thể phục vụ checkpoint E0 tháng 8 của nhóm trên cả hai chiều theo [hướng dẫn khởi chạy](../README.md#web-demo-dịch-việt--tày). Các mốc dưới đây về chờ bundle áp dụng cho việc nghiệm thu mô hình nghiên cứu IE501.
+
+
 **Nhóm:** `web-demo` · **Mã việc:** T05, T19, T20, T21, T22 · **Cập nhật:** 03/12/2026.
 
 **Kiểm tra lại trên master ngày 03/12/2026.** ASR Whisper Tiny đã chạy offline trên 5 WAV FLEURS tiếng Việt. Đã thử sửa transcript và dịch mock qua trình duyệt, kiểm tra cài sạch CPU và tái tính WER. Dịch hai chiều vẫn chờ bundle đã chọn bằng validation; nghiệm thu toàn luồng và lưu trữ đặc tả còn mở. [Bằng chứng ASR](asr/fleurs-vi-tiny.json).

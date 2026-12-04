@@ -52,19 +52,33 @@ OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 
 Pipeline còn lỗi phân loại kết quả kiểm thử, bảo vệ dữ liệu thô và kiểm tra điều kiện duyệt/rò rỉ. Trạng thái tích hợp và các giới hạn đã ghi tại [báo cáo pipeline](.agents/reports/translation-pipeline.md). Việc huấn luyện và đánh giá thực nghiệm còn chờ corpus đủ điều kiện. Thông tin môi trường đã đo nằm tại [hồ sơ phần cứng](docs/HARDWARE_PROFILE.md).
 
-### Web Demo (Mock MVP — Tích hợp Backend & Giao diện Người dùng)
+### Web demo dịch Việt ↔ Tày
 
 Ứng dụng web phục vụ dịch máy hai chiều Việt - Tày và thử nghiệm giọng nói tiếng Việt với engine giả lập (Mock), tuân thủ đặc tả [SPECS_WEB_DEMO.md](docs/SPECS_WEB_DEMO.md) và hợp đồng [ARCHITECTURE.md](ARCHITECTURE.md). Giao diện người dùng chạy cùng origin với backend, phục vụ tĩnh không phụ thuộc CDN bên ngoài.
 
 **Trạng thái review ngày 06/11/2026: Đạt phạm vi demo mock.** Codex đã đối chiếu mã, log kiểm thử và mở kiểm tra ảnh mobile/giọng nói; các phát hiện C01–C24 đã được xử lý. Kết quả chi tiết, bằng chứng 97 unit, 14 HTTP, 151 backend, 23 pipeline, 20 hồi quy PNG và 9 hành trình browser nằm trong [báo cáo nhóm](.agents/reports/web-demo.md).
 
-Web mặc định dùng mock. Có thể bật riêng Whisper cho đầu vào tiếng Việt. Phần dịch Việt ↔ Tày chờ checkpoint được chọn bằng validation. Micro vật lý còn chờ kiểm tra.
+**Chạy checkpoint E0 của nhóm.** Tại gốc repo, kích hoạt môi trường Python 3.12 (trên máy demo dùng `source .venv-asr/bin/activate`). Lệnh `hf download` tải toàn bộ bản phát hành E0 (khoảng 1,44 GB) vào `models/vitay-e0/`, gồm cả checkpoint của 10 epoch. Khi dịch trên CPU, web dùng `best_model.bin` cùng `config.json` và `spm.model` trong thư mục này.
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
+python -m pip install -r requirements-web-ml.txt
+python -m pip install huggingface_hub==1.28.0
+hf download victorpham0906/ViTay-translation \
+  --revision ec2a2940086eb9e4a0cc57fcc0ca5fe6b1e8e5eb \
+  --local-dir models/vitay-e0
+export TRANSLATION_ENGINE_TYPE=pipeline MODEL_BUNDLE_PATH=models/vitay-e0 MODEL_DEVICE=cpu
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python -m uvicorn src.web_app.main:app --host 127.0.0.1 --port 8000
+```
+
+Các lần chạy sau dùng lại tệp cục bộ. Khi khởi động, web đối chiếu [SHA-256 bản phát hành](configs/vitay_e0.json). Mở `/api/health` để xem `active_model_id` và `is_mock`. Mô hình E0 tháng 8 có thể trả câu lặp hoặc chỉ có dấu câu. Whisper cho đầu vào giọng nói có cấu hình riêng. Chế độ mock dùng cho kiểm thử giao diện được mô tả bên dưới.
 
 #### 1. Yêu cầu môi trường
 - Python >= 3.11 (đã kiểm chứng trên Python 3.12.3)
 - Node.js >= 18 (đã kiểm chứng trên Node v24.21.0)
 
-#### 2. Cài đặt và khởi chạy máy chủ
+#### 2. Cài đặt và chạy chế độ mô phỏng
 ```bash
 # Thiết lập môi trường Python
 python3 -m venv .venv
@@ -94,7 +108,7 @@ API kiểm tra checksum khi nạp. Trong tab giọng nói, chọn WAV PCM 16-bit
 
 Khi server Whisper đang chạy và 5 WAV đã chuẩn bị theo [quy trình dữ liệu](docs/QUY_TRINH_XAY_DUNG_DU_LIEU.md#mẫu-âm-thanh-khảo-sát-web), chạy `python scripts/evaluate_web_asr.py` từ gốc repo để tái tính WER theo manifest. Lệnh kiểm tra SHA-256 từng WAV, phiên bản weights và nhãn engine, sau đó xuất transcript, số lỗi và mẫu số.
 
-Kiểm tra giao tiếp của bundle dịch qua `python -m pytest src/tests/web_app_integration/test_translation.py` khi đặt `TRANSLATION_ENGINE_TYPE=pipeline` và `MODEL_BUNDLE_PATH`. Test gửi yêu cầu ở cả hai chiều, kiểm tra metadata và trạng thái sẵn sàng. Hiện engine dịch báo thiếu bundle. Nghiệm thu chất lượng còn cần kết quả validation của pipeline.
+Kiểm tra giao tiếp của bundle dịch qua `python -m pytest src/tests/web_app_integration/test_translation.py` khi đặt `TRANSLATION_ENGINE_TYPE=pipeline` và `MODEL_BUNDLE_PATH`. Test gửi yêu cầu ở cả hai chiều, kiểm tra metadata và trạng thái sẵn sàng. Với E0 cũ, dùng `MODEL_BUNDLE_PATH=models/vitay-e0`. Kết quả chất lượng của đợt huấn luyện IE501 sẽ được đánh giá riêng.
 
 #### 3. Sử dụng ứng dụng trên trình duyệt
 Mở trình duyệt và truy cập: **`http://127.0.0.1:8000/`**

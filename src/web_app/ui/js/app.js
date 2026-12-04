@@ -178,14 +178,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Hiển thị nhãn MÔ PHỎNG chung nếu có ít nhất một engine mock
       if (globalMockBadge) {
-        const hasMock = Boolean(health?.translation?.is_mock || health?.asr?.is_mock);
-        if (hasMock) {
-          globalMockBadge.classList.remove('hidden');
-        } else {
-          globalMockBadge.classList.add('hidden');
-        }
+        const simulated = [];
+        if (health?.translation?.is_mock) simulated.push('Dịch');
+        if (health?.asr?.is_mock) simulated.push('ASR');
+        globalMockBadge.textContent = simulated.join(' và ') + ' mô phỏng';
+        globalMockBadge.title = globalMockBadge.textContent;
+        globalMockBadge.classList.toggle('hidden', simulated.length === 0);
       }
 
       // Tải GET /api/models

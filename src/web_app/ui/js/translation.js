@@ -7,6 +7,8 @@
  * - Đảm bảo an toàn XSS (dùng textContent / value).
  */
 
+import { punctuationOnlyNotice } from './text_utils.js';
+
 export class TranslationController {
   /**
    * Khởi tạo bộ điều khiển dịch văn bản.
@@ -486,6 +488,12 @@ export class TranslationController {
 
       // Hiển thị kết quả bằng textContent/value an toàn
       const translation = res.translation || '';
+      const notice = punctuationOnlyNotice(normalized, translation);
+      if (notice) {
+        this.renderMetadata(res);
+        this.showError({ message: notice });
+        return;
+      }
       if (this.elements.targetText) {
         this.elements.targetText.value = translation;
       }

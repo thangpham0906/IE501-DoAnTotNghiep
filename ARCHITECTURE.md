@@ -178,7 +178,7 @@ Chỉ bật chiều dịch/ngôn ngữ âm thanh đã kiểm chứng. Backend c�
 
 Kết quả pipeline gồm `src_text`, `tgt_text`, `direction`, `model_version`, `latency_ms`, `status` và `error_message`. Adapter cung cấp `get_metadata()` và có thể báo lỗi đầu vào rỗng, quá dài, sai chiều hoặc mô hình chưa sẵn sàng. Giới hạn hiện tại của adapter là 2.000 ký tự. Giới hạn ở HTTP do `WebSettings` quản lý.
 
-Để dùng adapter trong web, `InferenceEngine` cần ánh xạ kết quả và lỗi của pipeline sang schema HTTP và kiểm tra bundle trước khi chuyển sang `ready`. Factory của web hiện đánh dấu cấu hình `pipeline` chưa sẵn sàng. Luồng đang phục vụ chạy với `MockTranslationEngine`.
+Để dùng adapter trong web, `InferenceEngine` cần ánh xạ kết quả và lỗi của pipeline sang schema HTTP và kiểm tra bundle trước khi chuyển sang `ready`. Với checkpoint ViTày E0 tháng 8, factory chọn `ViTayTranslationEngine` khi cấu hình `pipeline` có đường dẫn. Engine xác minh ba tệp theo `configs/vitay_e0.json` rồi gọi kiến trúc và giải mã trong `src/models/vitay_e0.py`. Sai tệp khiến engine báo lỗi nạp. Chế độ `mock` có thể chọn riêng.
 
 ### Phân tách frontend để triển khai song song — 03/11/2026
 

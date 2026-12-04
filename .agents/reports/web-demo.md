@@ -1,5 +1,10 @@
 # Báo cáo nhóm web-demo
 
+## T19–T20 · Tích hợp checkpoint E0 lịch sử ngày 04/12/2026
+
+Codex nối `victorpham0906/ViTay-translation` ở revision `ec2a294` vào hai chiều của API và tab Văn bản. Ba tệp cục bộ đã xác minh SHA-256. HTTP trên cổng 8000 trả `is_mock=false`; đầu ra của “Xin chào” (vi-tay) và “Mu₂ pụt” (tay-vi) đều là một dấu chấm, khớp giải mã của project IE400. Đã gửi “Xin chào” từ nút Dịch và kiểm tra tên checkpoint hiển thị trong kết quả. ASR trên phiên này dùng mock. T22 còn chờ đánh giá chất lượng mô hình nghiên cứu IE501. [Hướng dẫn chạy](../../README.md#web-demo-dịch-việt--tày)
+
+
 ## Bàn giao trên master — 03/12/2026
 
 Worktree cũ đã được dọn. Codex khôi phục mã, cấu hình, weights và WAV trong thư mục chính, kiểm tra SHA-256 và chạy lại khảo sát offline. Kết quả [từng mẫu](../../docs/asr/fleurs-vi-tiny.json) được ghi lại trên `master`. HTTP Uvicorn trả 200 cho WAV → Whisper thật → dịch mock. Trên master, 152 kiểm thử backend, 111 UI/HTTP, 20 PNG và 1 ca tích hợp Whisper thật đều đạt. T19–T22 còn chờ bundle dịch đủ điều kiện.

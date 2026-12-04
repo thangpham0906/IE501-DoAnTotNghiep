@@ -101,6 +101,15 @@ class TestTranslationEngines:
         with pytest.raises(ModelNotReadyError):
             engine.translate("Xin chào", "vi-tay")
 
+    def test_vitay_rejects_unmatched_snapshot(self, tmp_path) -> None:
+        settings = WebSettings(TRANSLATION_ENGINE_TYPE="pipeline", MODEL_BUNDLE_PATH=str(tmp_path))
+        engine = create_translation_engine(settings)
+        (tmp_path / "config.json").write_text("{}", encoding="utf-8")
+        with pytest.raises(ModelNotReadyError, match="Checksum"):
+            engine.load(tmp_path)
+        assert not engine.is_ready()
+        assert engine.get_bundle_info() is None
+
     def test_create_translation_engine_factory(self) -> None:
         settings_mock = WebSettings(TRANSLATION_ENGINE_TYPE="mock")
         engine_mock = create_translation_engine(settings_mock)

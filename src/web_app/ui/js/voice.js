@@ -7,6 +7,7 @@
  * Thu âm / Tải WAV -> ASR -> Transcript chỉnh sửa được -> Người dùng bấm "Dịch sang tiếng Tày" -> Dịch snapshot (vi-tay).
  */
 
+import { punctuationOnlyNotice } from './text_utils.js';
 import { AudioRecorder, checkRecordingSupport } from './audio.js';
 
 /**
@@ -963,6 +964,14 @@ export function initVoice(root, dependencies = {}) {
         return;
       }
 
+      const notice = punctuationOnlyNotice(snapshotText, response.translation || '');
+      if (notice) {
+        lastTranslationResult = null;
+        clearTranslationView();
+        if (resultBox) resultBox.textContent = '';
+        showTranslationError(notice);
+        return;
+      }
       lastTranslationResult = response;
       displayTranslationResult(response);
     } catch (err) {

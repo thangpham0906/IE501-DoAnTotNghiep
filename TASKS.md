@@ -11,7 +11,7 @@ Cập nhật ngày **03/12/2026**.
 - Đã có 97 ứng viên tài liệu, 174 câu đơn ngữ ở `interim/`, log crawl và 100 bản dịch ngược bị loại ở `quarantine/`. Không cộng các tầng này thành số mẫu độc lập.
 - Đã có pipeline dữ liệu dùng Python standard library. Mã mô hình, tăng cường và đánh giá đã được tích hợp, với 172/173 ca pipeline đạt trên fixture. Chưa có train/validation/test chính thức hoặc checkpoint nghiên cứu đủ điều kiện.
 - Đã có hướng dẫn từng bước với lệnh, đầu vào/đầu ra và bằng chứng để báo cáo giảng viên. Hai file tái tạo tại `interim/replay-2026-11-01/` là bản kiểm tra, không làm tăng số mẫu độc lập.
-- Web demo đã kiểm thử dịch mock và ASR Whisper Tiny thật trên CPU. Dịch thật còn chờ bundle được chọn bằng validation.
+- Web demo đã nối checkpoint E0 tháng 8 của nhóm và kiểm tra dịch thật cả hai chiều trên CPU. Đã thử riêng ASR Whisper Tiny. Nghiệm thu mô hình huấn luyện trong IE501 còn chờ validation.
 
 Đọc phạm vi và các quyết định D01–D04 tại [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), tiêu chí F/Q tại [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md), thiết kế tại [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -97,7 +97,7 @@ T24–T26, phần dữ liệu của T06 và bước kiểm tra cấu trúc của
 
 | Mã | Công việc / đầu ra cần có | Liên quan | Phụ thuộc | Trạng thái |
 | --- | --- | --- | --- | --- |
-| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Bị chặn ở tích hợp dịch thật sau T11/T12; backend mock đã đạt |
+| T19 | Backend suy luận: kiểm tra đầu vào, chiều dịch, phiên bản mô hình và lỗi | F08, Q05, Q06 | T11, T12 | Đã tích hợp checkpoint E0 lịch sử; còn chờ mô hình IE501 từ T11/T12 |
 | T20 | Giao diện dịch văn bản và kiểm tra tích hợp với backend | F08, Q06 | T19 | Bị chặn ở nghiệm thu với T19; giao diện và HTTP mock đã đạt |
 | T21 | Tích hợp âm thanh → transcript → bản dịch; ghi phạm vi và mẫu demo | F09, Q06 | T05, T19, T20 | Bị chặn ở nghiệm thu toàn luồng; đã thử WAV → sửa transcript Whisper → dịch mock trên trình duyệt, còn thiếu dịch thật và kiểm tra micro |
 | T22 | Chọn checkpoint theo validation, hoàn thiện demo và hướng dẫn vận hành/tái hiện | F08, F09, F10, Q05 | T16, T17, T20, T21 | Bị chặn ở bundle dịch được chọn bằng validation; đã kiểm tra cài sạch CPU và ASR offline |

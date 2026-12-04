@@ -76,3 +76,11 @@ export function codePointLength(text) {
   }
   return Array.from(text).length;
 }
+
+/** Phát hiện trường hợp câu có chữ/số nhưng mô hình chỉ sinh dấu câu. */
+export function punctuationOnlyNotice(source, output) {
+  if (/[\p{L}\p{N}]/u.test(source) && /^[\p{P}\s]+$/u.test(output) && /\p{P}/u.test(output)) {
+    return `Mô hình chỉ trả về dấu câu “${output.trim()}”. Chưa tạo được bản dịch cho câu này.`;
+  }
+  return '';
+}

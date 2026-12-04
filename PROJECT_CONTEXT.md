@@ -62,6 +62,8 @@ Theo yêu cầu người dùng, **để phần adapter/checkpoint làm sau khi n
 
 Ngày 02/12/2026, theo yêu cầu người dùng, mã pipeline tại `865bf30` được merge vào `master` với trạng thái đang làm. Điều kiện bàn giao bundle đủ tiêu chuẩn vẫn áp dụng. Web hiện phục vụ bằng engine mock. Xem [báo cáo tích hợp](.agents/reports/translation-pipeline.md#tích-hợp-vào-master--02122026).
 
+Ngày 04/12/2026, theo yêu cầu của nhóm, web demo sử dụng lại checkpoint lịch sử `victorpham0906/ViTay-translation` để trình diễn hai chiều. Mô hình nghiên cứu huấn luyện trên dữ liệu IE501 vẫn chờ D01/D02. [Cách bật checkpoint E0](README.md#web-demo-dịch-việt--tày)
+
 ## Thời gian thực hiện
 
 Khung thời gian sử dụng cho dự án: **05/11/2026–17/01/2027**, được người dùng thống nhất ngày **01/11/2026**. Kế hoạch gồm **11 tuần công việc**: 10 tuần đủ 7 ngày và tuần cuối từ 14–17/01/2027 (4 ngày), không phải 11 tuần trọn vẹn.
